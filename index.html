@@ -350,7 +350,7 @@ html.night .cord .rope{background:repeating-linear-gradient(155deg,#8a7a64 0 3px
       
       <div class="dh-face" id="dhFace">
         <div class="bubble" id="bubble">hey there!</div>
-        <div class="stamp" data-stamp tabindex="0" role="button" aria-label="Illustrated portrait of Nikhil. Click to stamp it."><div class="card"><div class="tk-head"><img class="tk-idle" src="img/tk/idle.webp" alt="Illustrated portrait of Nikhil with curly hair and sunglasses" draggable="false"><img class="tk-peek" src="img/tk/peek.webp" alt="" draggable="false"><img class="alt" src="img/tk/laugh-center.webp" alt="" draggable="false"><img class="alt" src="img/tk/laugh-left.webp" alt="" draggable="false"><img class="alt" src="img/tk/laugh-right.webp" alt="" draggable="false"><img class="alt" src="img/tk/laugh-up.webp" alt="" draggable="false"><img class="alt" src="img/tk/laugh-down.webp" alt="" draggable="false"><i class="glint" id="glint"></i></div></div></div>
+        <div class="stamp" data-stamp tabindex="0" role="button" aria-label="Illustrated portrait of Nikhil. Click to make him laugh."><div class="card"><div class="tk-head"><img class="tk-idle" src="img/tk/idle.webp" alt="Illustrated portrait of Nikhil with curly hair and sunglasses" draggable="false"><img class="tk-peek" src="img/tk/peek.webp" alt="" draggable="false"><img class="alt" src="img/tk/laugh-center.webp" alt="" draggable="false"><img class="alt" src="img/tk/laugh-left.webp" alt="" draggable="false"><img class="alt" src="img/tk/laugh-right.webp" alt="" draggable="false"><img class="alt" src="img/tk/laugh-up.webp" alt="" draggable="false"><img class="alt" src="img/tk/laugh-down.webp" alt="" draggable="false"><i class="glint" id="glint"></i></div></div></div>
       </div>
       
       <span class="dh-hint" id="dhHint">Scroll <svg viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 1v10M1 7l4 4 4-4"/></svg></span>
@@ -820,7 +820,8 @@ const lines=['hey there!','that tickles','postmarked ✓','let’s build somethi
 const stamps=$$('[data-stamp]').map(el=>({el,card:el.querySelector('.card'),rx:0,ry:0}));
 stamps.forEach(s=>{const hit=e=>{s.el.classList.remove('hit');void s.el.offsetWidth;s.el.classList.add('hit');
   const r=s.el.getBoundingClientRect();const x=e&&e.clientX?e.clientX:r.left+r.width/2,y=e&&e.clientY?e.clientY:r.top+r.height/2;
-  const m=document.createElement('div');m.className='mark';m.innerHTML=markSVG;m.style.left=(x-r.left)+'px';m.style.top=(y-r.top)+'px';m.style.setProperty('--r',(Math.random()*40-20)+'deg');s.el.appendChild(m);setTimeout(()=>m.remove(),2700);
+  /* the dated postmark is left off the home face: clicking it there only makes him laugh */
+  if(!s.el.closest('.home')){const m=document.createElement('div');m.className='mark';m.innerHTML=markSVG;m.style.left=(x-r.left)+'px';m.style.top=(y-r.top)+'px';m.style.setProperty('--r',(Math.random()*40-20)+'deg');s.el.appendChild(m);setTimeout(()=>m.remove(),2700)}
   burst(x,y,14);if(s.el.closest('.home'))laugh(1600)};
  s.el.addEventListener('click',hit);s.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}});s.el.addEventListener('mousedown',e=>e.preventDefault())});
 
