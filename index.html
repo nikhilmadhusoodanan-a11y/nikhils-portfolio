@@ -86,6 +86,9 @@ html.night .wf{border-color:#3a4170}
 @media(max-width:860px){.status time,.status .sep{display:none}}
 @media(max-width:660px){.nl small,.status{display:none}.nl{padding:0 8px;font-size:13px}.cta{padding:0 12px}.cta .lbl{display:none}}
 @media(max-width:480px){.nl[data-r=home]{display:none}.nl{padding:0 7px}}
+/* phones: the Contact link becomes the blue "Let's talk" button, so it fits beside the cord */
+.nl .nl-talk{display:none}
+@media(max-width:660px){.top .cta{display:none}.nl[data-r=contact]{background:var(--blue);color:#fff;margin-left:2px}.nl[data-r=contact] small{display:none}.nl[data-r=contact] .nl-long{display:none}.nl[data-r=contact] .nl-talk{display:inline-flex}}
 
 .cordwrap{position:relative;width:28px;height:42px;flex:none}
 .cord{position:absolute;left:0;top:calc(-1*(var(--inset) + 12px));z-index:45;width:28px;height:150px;touch-action:none;cursor:grab;transform-origin:50% 0;outline:0}
@@ -119,7 +122,7 @@ html.night .cord .rope{background:repeating-linear-gradient(155deg,#8a7a64 0 3px
     <a class="nl" href="#about" data-r="about"><small>2</small><span class="roll" data-t="About"></span></a>
     <a class="nl" href="#works" data-r="works"><small>3</small><span class="roll" data-t="Works"></span></a>
     <a class="nl" href="#playground" data-r="playground"><small>4</small><span class="roll" data-t="Playground"></span></a>
-    <a class="nl" href="#contact" data-r="contact"><small>5</small><span class="roll" data-t="Contact"></span></a>
+    <a class="nl" href="#contact" data-r="contact"><small>5</small><span class="roll nl-long" data-t="Contact"></span><span class="roll nl-talk" data-t="Let’s talk"></span></a>
   </nav>
   <div class="right">
     <div class="cordwrap"><button class="cord" id="cord" aria-label="Pull cord: switch to night"><span class="rope"></span><span class="knob"></span></button><span class="cord-hint" id="cordHint">pull for night</span></div>
@@ -463,7 +466,7 @@ html.night .hk-end :is(.hk-card,.hk-tile){background:var(--blue-2)}
 .dock div::after{content:attr(data-n);position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:500;padding:4px 8px;border-radius:7px;background:var(--ink);opacity:0;transition:opacity .2s;pointer-events:none}
 .dock div:hover::after{opacity:1}
 .ph{font-size:11px;color:var(--ink-40)}
-@media(max-width:760px){.story{grid-template-columns:1fr}.do{height:480px}#ahead{width:108px}.chip{padding:10px 16px;font-size:14px}.aslot{width:108px}.it b{white-space:normal;width:40vw}.it{white-space:normal}.row{height:64px}}
+@media(max-width:760px){.story{grid-template-columns:1fr}.do{height:480px}#ahead{width:108px}.chip{padding:10px 16px;font-size:14px}.aslot{width:108px}.it b{white-space:normal;width:31vw;font-size:13px;line-height:1.3}.it span{font-size:11.5px}.row.l .it{right:calc(50% + 6px)}.row.r .it{left:calc(50% + 6px)}.it{white-space:normal}.row{height:64px}}
 </style>
 <section class="page about" data-page="about" aria-label="About">
   <div class="ahero">
@@ -1005,7 +1008,7 @@ function aboutFrame(){const vh=innerHeight,hh=ahead.offsetHeight||150;
  ahead.style.transform=`translate(-50%,${(y-hh/2).toFixed(1)}px)`;
  const R=hh*.72,maxPush=innerWidth/2-40;
  its.forEach(o=>{const r=o.el.getBoundingClientRect();const dy=r.top+r.height/2-y;const push=Math.sqrt(Math.max(0,R*R-dy*dy))*.9;
-  const want=Math.min(push,Math.max(0,maxPush-r.width))*o.side;o.x+=(want-o.x)*.16;o.el.style.transform=`translateX(${o.x.toFixed(1)}px)`;
+  const restL=r.left-o.x,room=o.side<0?restL-12:innerWidth-12-(restL+r.width);const want=Math.min(push,Math.max(0,room))*o.side;o.x+=(want-o.x)*.16;o.el.style.transform=`translateX(${o.x.toFixed(1)}px)`;
   if(!o.el.classList.contains('v')&&r.top<vh*.92)o.el.classList.add('v')});
  const dr=split.getBoundingClientRect();const f=cl(1-Math.abs(dr.top+dr.height/2-y)/(vh*.42));const want=(hh*.5+18)*sm(f);aOpen+=(want-aOpen)*.14;
  split.children[0].style.transform=`translateX(${(-aOpen).toFixed(1)}px)`;split.children[1].style.transform=`translateX(${aOpen.toFixed(1)}px)`}
