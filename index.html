@@ -822,7 +822,7 @@ stamps.forEach(s=>{const hit=e=>{s.el.classList.remove('hit');void s.el.offsetWi
   const r=s.el.getBoundingClientRect();const x=e&&e.clientX?e.clientX:r.left+r.width/2,y=e&&e.clientY?e.clientY:r.top+r.height/2;
   /* the dated postmark is left off the home face: clicking it there only makes him laugh */
   if(!s.el.closest('.home')){const m=document.createElement('div');m.className='mark';m.innerHTML=markSVG;m.style.left=(x-r.left)+'px';m.style.top=(y-r.top)+'px';m.style.setProperty('--r',(Math.random()*40-20)+'deg');s.el.appendChild(m);setTimeout(()=>m.remove(),2700)}
-  burst(x,y,14);if(s.el.closest('.home'))laugh(1600)};
+  burst(x,y,14);if(s.el.closest('.home')&&!(e&&e.pointerType==='touch')&&performance.now()-tkTouchT>800)laugh(1600)};
  s.el.addEventListener('click',hit);s.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}});s.el.addEventListener('mousedown',e=>e.preventDefault())});
 
 /* ---------- smooth scroll ---------- */
@@ -915,9 +915,14 @@ const dhFaceEl=$('#dhFace'),homeStamp=dhFaceEl.querySelector('.stamp');let laugh
 function setBub(t){if(bubble.textContent===t)return;bubble.classList.remove('v');setTimeout(()=>{bubble.textContent=t;bubble.classList.add('v')},110)}
 function laughOn(){clearTimeout(laughT);if(!dhFaceEl.classList.contains('laugh')){dhFaceEl.classList.add('laugh');setBub('that tickles')}}
 function laughOff(){clearTimeout(laughT);if(dhFaceEl.classList.contains('laugh')){dhFaceEl.classList.remove('laugh');setBub(tkNear?'hmm… don’t you dare':'hey there!')}}
-function laugh(ms){laughOn();laughT=setTimeout(()=>{if(!homeStamp.matches(':hover'))laughOff()},ms)}
+/* phones keep :hover stuck after a tap, so only a real mouse can hold the laugh */
+const canHover=matchMedia('(hover:hover)').matches;let tkTouchT=0;
+function laugh(ms){laughOn();laughT=setTimeout(()=>{if(!(canHover&&homeStamp.matches(':hover')))laughOff()},ms)}
 homeStamp.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')laughOn()});
 homeStamp.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')laughOff()});
+/* on touch he laughs while the finger is on him and stops shortly after it lifts */
+homeStamp.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){tkTouchT=performance.now();laughOn()}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>homeStamp.addEventListener(t,e=>{if(e.pointerType!=='touch')return;tkTouchT=performance.now();clearTimeout(laughT);laughT=setTimeout(laughOff,300)}));
 /* the laughing face is one springy character: it turns toward the cursor, squashes, giggles and jiggles (one pose shows at a time) */
 const tkHead=homeStamp.querySelector('.tk-head'),tkIdle=tkHead.querySelector('.tk-idle'),tkImgs=[...tkHead.querySelectorAll('img.alt')],TKK=['center','left','right','up','down'];
 const T={tx:0,ty:0,lx:0,ly:0,vx:0,vy:0,h:0,hv:0,sq:0,sqv:0,shake:0,dom:'center',lpx:0,lpy:0,lt:0,prev:0},TW={center:1,left:0,right:0,up:0,down:0};
