@@ -138,7 +138,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 @keyframes grow{from{width:0}}
 .toggle{width:34px;height:20px;border-radius:99px;background:var(--violet);position:relative;flex:none}
 .toggle::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
 .step{text-align:left;font-size:12.5px;line-height:1.3;color:var(--ink-55);padding-top:10px;border-top:2px solid var(--line);position:relative;min-height:44px}
 .step::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--violet)}
 .step.on{color:var(--ink)}
@@ -384,6 +384,39 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 
 /* walkthrough scrollytelling */
 .walk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;margin-top:48px;align-items:start}
+/* real product screens */
+.shot{display:block;width:100%;height:auto;aspect-ratio:1440/900;object-fit:cover;object-position:top;background:#fbfbfc}
+.hero .app,.wdev .app{display:block;min-height:0}
+.hero .main,.wdev .main{padding:0}
+.phonebox{aspect-ratio:1440/900;position:relative;background:linear-gradient(180deg,#f3f5ff,#fbfbfc)}
+.phonebox img{position:absolute;top:4%;left:50%;transform:translateX(-50%);height:92%;width:auto;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(18,20,51,.45)}
+.screen-in{animation:scr .5s var(--ease)}
+.wshot{display:none}
+.figwide{margin:40px 0 0}
+.figwide img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 30px 70px -40px rgba(18,20,51,.3);background:#fbfbfc}
+.figwide figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-55);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.figwide figcaption a{color:var(--violet-2)}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:44px}
+.pair figure{margin:0}
+.pair img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 24px 50px -30px rgba(18,20,51,.35)}
+.pair figcaption{margin-top:10px;font-size:13.5px;color:var(--ink-55)}
+.pair .arw{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:18px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.trio figure{margin:0}
+.trio img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 30px 60px -34px rgba(18,20,51,.45);transition:transform .5s var(--ease)}
+.trio figure:hover img{transform:translateY(-4px)}
+.trio .pill{margin-top:18px}
+.trio h3{font-size:17px;letter-spacing:-.01em;margin:10px 0 6px;line-height:1.25}
+.trio p{font-size:14px;color:var(--ink-70);line-height:1.5}
+.brand{display:grid;gap:14px;margin-top:40px}
+.brand img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+@media (max-width:860px){
+ .wshot{display:block;margin-top:16px;border-radius:12px;box-shadow:0 0 0 1px var(--line);width:100%;height:auto}
+ .wshot.ph{width:56%;border-radius:18px}
+ .pair{grid-template-columns:1fr}.pair .arw{justify-self:center;transform:rotate(90deg)}
+ .trio{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+ .trio figure{scroll-snap-align:start}
+}
 .wsteps{display:grid;gap:0}
 .wstep{min-height:62vh;padding:20px 0 20px 22px;border-left:2px solid var(--line);transition:border-color .4s,opacity .4s;opacity:.45;display:flex;flex-direction:column;justify-content:center}
 .wstep.on{border-color:var(--violet);opacity:1}
@@ -579,23 +612,15 @@ footer a:hover{color:var(--ink)}
    </div>
   </div>
   <div class="rv" style="--d:.2s">
-   <div class="device" aria-label="Payloop app, splitting a monthly rent bill">
-    <div class="dtop"><b></b><b></b><b></b><span>payloop.app/splits/studio-rent</span></div>
-    <div class="app">
-     <aside class="side" aria-hidden="true">
-      <div class="lg"><svg><use href="#mark"/></svg>Payloop</div>
-      <span class="on">Splits</span><span>Payouts</span><span>Wallets</span><span>Activity</span>
-      <div class="wal">Paying from<strong>0x8f…3a2c</strong></div>
-     </aside>
-     <div class="main" id="screen" aria-live="polite"></div>
-    </div>
+   <div class="device" aria-label="Payloop app screens">
+    <div class="dtop"><b></b><b></b><b></b><span id="durl">payloop.app/splits</span></div>
+    <div class="app"><div class="main" id="screen" aria-live="polite"></div></div>
    </div>
-   <div class="steps" id="steps" role="tablist" aria-label="Walk through one split">
-    <button class="step" role="tab"><em>01</em>Add the bill</button>
-    <button class="step" role="tab"><em>02</em>Split it</button>
-    <button class="step" role="tab"><em>03</em>Agree the fee</button>
-    <button class="step" role="tab"><em>04</em>Everyone pays</button>
-    <button class="step" role="tab"><em>05</em>Repeat monthly</button>
+   <div class="steps" id="steps" role="tablist" aria-label="Walk through the product">
+    <button class="step" role="tab"><em>01</em>See what you owe</button>
+    <button class="step" role="tab"><em>02</em>Agree the fee</button>
+    <button class="step" role="tab"><em>03</em>Everyone pays</button>
+    <button class="step" role="tab"><em>04</em>Twelve to one</button>
    </div>
   </div>
  </div>
@@ -614,7 +639,7 @@ footer a:hover{color:var(--ink)}
 </div>
 
 <!-- ===== FULL CASE ===== -->
-<div class="fullhead" id="full"><div class="wrap"><p class="rv">THE FULL CASE STUDY · 14 CHAPTERS · ABOUT 10 MINUTES</p></div></div>
+<div class="fullhead" id="full"><div class="wrap"><p class="rv">THE FULL CASE STUDY · 15 CHAPTERS · ABOUT 10 MINUTES</p></div></div>
 <div class="wrap">
  <div class="full">
   <nav class="toc" id="toc" aria-label="Chapters">
@@ -622,7 +647,7 @@ footer a:hover{color:var(--ink)}
    <div class="grp"><i></i><a class="item" href="#c-problem">The problem</a><a class="item" href="#c-journey">Where it breaks</a></div>
    <div class="grp"><i></i><a class="item" href="#c-research">Research</a><a class="item" href="#c-bench">Competitors</a><a class="item" href="#c-asks">Ten asks</a></div>
    <div class="grp"><i></i><a class="item" href="#c-users">Users and jobs</a><a class="item" href="#c-rules">Principles</a></div>
-   <div class="grp"><i></i><a class="item" href="#c-decision">The key decision</a><a class="item" href="#c-payouts">Twelve to one</a><a class="item" href="#c-walk">Walkthrough</a><a class="item" href="#c-states">Edge states</a></div>
+   <div class="grp"><i></i><a class="item" href="#c-decision">The key decision</a><a class="item" href="#c-payouts">Twelve to one</a><a class="item" href="#c-walk">Walkthrough</a><a class="item" href="#c-states">Edge states</a><a class="item" href="#c-brand">Identity</a></div>
    <div class="grp"><i></i><a class="item" href="#c-cut">What I cut</a><a class="item" href="#c-measure">Measuring success</a><a class="item" href="#c-reflect">Reflection</a></div>
    <a class="bot" href="#top">↑ Back to top</a>
   </nav>
@@ -895,21 +920,29 @@ footer a:hover{color:var(--ink)}
      <div class="card lane good"><header><h3>One send</h3><span>with Payloop</span></header><div class="one" id="one"><div class="bundle" id="bundle" aria-hidden="true"></div><div class="done"><div><b>12 people paid</b><span class="mono" style="font-size:12.5px">in one transaction</span></div></div></div><div class="tally"><div>Signatures<strong id="sigB">0</strong></div><div>Transactions<strong id="txB">0</strong></div><div>Fees paid<strong id="feeB">$0.00</strong></div></div></div>
     </div>
     <div class="replay rv"><button type="button" id="replay">Run it again</button><span>Same 12 people, same 4,800 USDC.</span></div>
+    <div class="pair rv">
+     <figure><img src="img/confirm.webp" alt="Confirm payout screen: 4,800 USDC to twelve contributors, network fee $0.42 under a $0.60 ceiling, one Confirm and send button" loading="lazy" width="2000" height="1250"><figcaption>Before: twelve names, one fee, agreed before anyone signs.</figcaption></figure>
+     <span class="arw" aria-hidden="true">→</span>
+     <figure><img src="img/sent.webp" alt="Payout sent screen: twelve people paid in one transaction, fee $0.46 under the $0.60 ceiling" loading="lazy" width="2000" height="1250"><figcaption>After: one transaction, one fee, a receipt for the DAO.</figcaption></figure>
+    </div>
    </section>
 
    <!-- 10 WALKTHROUGH -->
    <section class="ch" id="c-walk" data-chap="10 · Walkthrough">
     <p class="label rv"><b>10</b>Walkthrough</p>
     <h2 class="split">One bill, start to finish. <span class="g">Scroll through it.</span></h2>
+    <figure class="figwide rv">
+     <img src="img/flow.webp" alt="User flow in three lanes. Member: connect, splits home, new split, agree the fee, status; paying a share goes through wallet ready and fee under ceiling checks, with wrong network, short on ETH and holding for fees as recoverable states. Treasurer: build payout, confirm, three of five approve, fee check, sending, sent. Signer: approve, sign, approval counted." loading="lazy" width="2400" height="1721">
+     <figcaption><span>The map first: three people, one loop. Orange boxes are where a payment can stall, and how it recovers.</span><a href="img/flow.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+    </figure>
     <div class="walk">
      <div class="wsteps" id="wsteps">
-      <div class="wstep" data-s="0"><em>Step 01</em><h3>Add the bill</h3><p>Amount, who it's paid to, which wallet pays, when it's due. Saved payees mean no pasting addresses.</p><p class="why"><svg><use href="#info"/></svg><span>The wallet balance sits next to "Pay from", so you know it's covered before you start.</span></p></div>
-      <div class="wstep" data-s="1"><em>Step 02</em><h3>Split it</h3><p>Equal, custom or by percentage. Shares always add up to the bill, and the rest rebalance as you edit one.</p><p class="why"><svg><use href="#info"/></svg><span>No "it doesn't add up" error. The maths can't be wrong.</span></p></div>
-      <div class="wstep" data-s="2"><em>Step 03</em><h3>Agree the fee</h3><p>Today's fee as one number, plus your ceiling. This is the screen the whole product is built around.</p><p class="why"><svg><use href="#info"/></svg><span>"You pay at most" is written out in full, fee included.</span></p></div>
-      <div class="wstep" data-s="3"><em>Step 04</em><h3>Everyone pays</h3><p>Each member sees their share and due date in the app. The treasurer sees who's paid and nudges the rest.</p><p class="why"><svg><use href="#info"/></svg><span>"Nudge" replaces chasing people in the group chat.</span></p></div>
-      <div class="wstep" data-s="4"><em>Step 05</em><h3>Repeat monthly</h3><p>Turn it on once. Same people, same shares, a heads-up five days before each bill.</p><p class="why"><svg><use href="#info"/></svg><span>Editing one month never quietly rewrites the others.</span></p></div>
+      <div class="wstep" data-s="0"><em>Step 01</em><h3>See what you owe</h3><p>Your share, when it's due and one button to pay it, before anything else. Holding and settled bills sit in the same list, each saying why.</p><p class="why"><svg><use href="#info"/></svg><span>Filter counts come from the rows, so "Waiting 1" always means one row.</span></p><img class="wshot" src="img/splits.webp" alt="Splits home" loading="lazy"></div>
+      <div class="wstep" data-s="1"><em>Step 02</em><h3>Agree the fee</h3><p>Today's fee as one number, plus your ceiling. This is the screen the whole product is built around.</p><p class="why"><svg><use href="#info"/></svg><span>"You pay at most" is written out in full, so nobody has to add it up.</span></p><img class="wshot" src="img/fee.webp" alt="Agree the fee" loading="lazy"></div>
+      <div class="wstep" data-s="2"><em>Step 03</em><h3>Pay from your phone</h3><p>Each member gets their share, not the whole bill. The ring shows how much of the rent is already in.</p><p class="why"><svg><use href="#info"/></svg><span>The wallet it pays from and its balance sit right above the button.</span></p><img class="wshot ph" src="img/owe.webp" alt="You owe, on a phone" loading="lazy"></div>
+      <div class="wstep" data-s="3"><em>Step 04</em><h3>Everyone pays</h3><p>Who has paid and when, on a timeline against the due date. The treasurer nudges the rest instead of chasing in a group chat.</p><p class="why"><svg><use href="#info"/></svg><span>It repeats on the 1st. Editing one month never quietly rewrites the others.</span></p><img class="wshot" src="img/status.webp" alt="Split status" loading="lazy"></div>
      </div>
-     <div class="wdev"><div class="device"><div class="dtop"><b></b><b></b><b></b><span>payloop.app/splits</span></div><div class="app"><div class="main" id="wscreen"></div></div></div></div>
+     <div class="wdev"><div class="device"><div class="dtop"><b></b><b></b><b></b><span id="wurl">payloop.app/splits</span></div><div class="app"><div class="main" id="wscreen"></div></div></div></div>
     </div>
    </section>
 
@@ -930,19 +963,30 @@ footer a:hover{color:var(--ink)}
       </svg>
      </div>
     </div>
-    <div class="states">
-     <div class="card st rv"><span class="ic"><svg><use href="#i-pen"/></svg></span><div><span class="pill v">Waiting for signature</span><h3>The wallet opened in another window</h3><blockquote>"Check your wallet. It's asking you to approve 310 USDC."</blockquote><p>Say where to look. Keep the amount on screen.</p></div></div>
-     <div class="card st rv" style="--d:.06s"><span class="ic a"><svg><use href="#i-net"/></svg></span><div><span class="pill a">Wrong network</span><h3>Funds are on a different chain</h3><blockquote>"Your USDC is on Arbitrum. This split is on Ethereum. Switch?"</blockquote><p>Name both networks. Never just grey out the button.</p></div></div>
-     <div class="card st rv" style="--d:.12s"><span class="ic r"><svg><use href="#i-coins"/></svg></span><div><span class="pill r">Short by a little</span><h3>Not enough to cover the fee</h3><blockquote>"You're $0.21 short once the fee is included."</blockquote><p>Show the exact gap before confirm, not after a failed send.</p></div></div>
-     <div class="card st rv" style="--d:.18s"><span class="ic a"><svg><use href="#i-timer"/></svg></span><div><span class="pill a">Holding for fees</span><h3>The network is above your ceiling</h3><blockquote>"Holding. Fees are high right now. We'll send when they drop."</blockquote><p>The key decision from chapter 08. Calm words, three choices, no red.</p></div></div>
+    <div class="trio">
+     <figure class="rv"><img src="img/holding.webp" alt="Holding for fees: the network is at $0.84, above the $0.60 ceiling. Options: wait for lower fees, raise the ceiling to $0.90, or cancel." loading="lazy" width="780" height="1688"><figcaption><span class="pill a">Holding for fees</span><h3>The network went above your ceiling</h3><p>"Fees are high right now. We will send when they drop." The key decision from chapter 08, kept: calm words, three choices, nothing sent.</p></figcaption></figure>
+     <figure class="rv" style="--d:.06s"><img src="img/short.webp" alt="Short by a little: USDC covers the share, but the wallet has $0.18 of the $0.39 of ETH the fee needs. Add $1 of ETH, or ask the studio to cover the fee." loading="lazy" width="780" height="1688"><figcaption><span class="pill r">Short by a little</span><h3>Enough USDC, not enough ETH for the fee</h3><p>"You're $0.21 short for the network fee." Show the exact gap before confirming, not after a failed send.</p></figcaption></figure>
+     <figure class="rv" style="--d:.12s"><img src="img/network.webp" alt="Wrong network: the wallet is on Arbitrum, this split pays on Ethereum. Switch to Ethereum, or pay from another wallet." loading="lazy" width="780" height="1688"><figcaption><span class="pill a">Wrong network</span><h3>The wallet is on a different chain</h3><p>"Your wallet is on Arbitrum. This split pays on Ethereum." Name both networks, and say nothing has been sent.</p></figcaption></figure>
     </div>
    </section>
 
-   <!-- 12 CUT -->
-   <section class="ch" id="c-cut" data-chap="12 · What I cut">
+   <!-- 12 IDENTITY -->
+   <section class="ch" id="c-brand" data-chap="12 · Identity">
+    <p class="label rv"><b>12</b>Identity</p>
+    <h2 class="split">A name with a loop in it. <span class="g">So the logo is the oo.</span></h2>
+    <p class="intro rv">The first mark was three stacked bars that could belong to any fintech. The new one takes the two o's in the name and links them: the people who pay, the person paid. They're drawn to the same weight as the letters, so the logo is just the word. The rings on their own become the app icon, and the same ring shows progress in the product.</p>
+    <div class="brand">
+     <img class="rv" src="img/logo.webp" alt="The Payloop wordmark, with the two o's drawn as linked rings in ink and blue" loading="lazy" width="1800" height="551">
+     <img class="rv" src="img/logo-build.webp" alt="Construction of the linked rings, and the app icon on ink, blue and white" loading="lazy" width="1800" height="537">
+     <img class="rv" src="img/logo-colour.webp" alt="The wordmark on light, dark, brand blue and in one colour" loading="lazy" width="1800" height="344">
+    </div>
+   </section>
+
+   <!-- 13 CUT -->
+   <section class="ch" id="c-cut" data-chap="13 · What I cut">
     <div class="chhead">
      <div>
-      <p class="label rv"><b>12</b>What I cut</p>
+      <p class="label rv"><b>13</b>What I cut</p>
       <h2 class="split">My first build did everything. <em class="s">This one does less.</em></h2>
       <p class="intro rv">The first build, still live, has royalty pools, NFT collection balances and an analytics page. None of them help anyone pay a shared bill. <strong>Deleting them was the best design decision in the project.</strong></p>
      </div>
@@ -962,8 +1006,8 @@ footer a:hover{color:var(--ink)}
    </section>
 
    <!-- 13 MEASURE -->
-   <section class="ch" id="c-measure" data-chap="13 · Measuring success">
-    <p class="label rv"><b>13</b>Measuring success</p>
+   <section class="ch" id="c-measure" data-chap="14 · Measuring success">
+    <p class="label rv"><b>14</b>Measuring success</p>
     <h2 class="split">Not launched. <em class="s">So no made-up numbers.</em></h2>
     <p class="intro rv">There are no users yet, so there's nothing honest to report. Here's what I'd watch from day one, and what good would look like.</p>
     <div class="card north rv"><span class="ic"><svg><use href="#i-star"/></svg></span><div><small>North star</small><p>Every shared bill paid on time, at a fee the payer agreed to, without anyone asking "who owes what?"</p></div></div>
@@ -976,8 +1020,8 @@ footer a:hover{color:var(--ink)}
    </section>
 
    <!-- 14 REFLECTION -->
-   <section class="ch" id="c-reflect" data-chap="14 · Reflection">
-    <p class="label rv"><b>14</b>Reflection</p>
+   <section class="ch" id="c-reflect" data-chap="15 · Reflection">
+    <p class="label rv"><b>15</b>Reflection</p>
     <h2 class="split">Three things <span class="g">I'd tell myself at the start.</span></h2>
     <ol class="learn rv">
      <li><div>Listen for pain, not for features.<span>Half the asks were solutions in disguise. The useful ones described a cost someone had already paid.</span></div></li>
@@ -1063,45 +1107,24 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 /* app screens, shared by the hero and the walkthrough */
 const ppl=[['AS','Asha','#6a2ee8'],['RM','Rahul','#0f8a5f'],['JO','Jo','#b4540f'],['NK','You','#121433']];
 const rws=st=>`<div class="rows">${ppl.map((p,i)=>`<div class="row"><span class="av" style="background:${p[2]}">${p[0]}</span><span>${p[1]}</span><span class="v">310.00</span>${st?st(i):''}</div>`).join('')}</div>`;
-const S=[
-`<div class="screen"><div class="sh"><div><small>New split</small><h4>Studio rent · January</h4></div><span class="pill v">Draft</span></div>
- <div class="amt">1,240.00<span>USDC</span></div>
- <div class="field"><div><small>Paid to</small>Landlord</div><span class="pill g">Saved payee</span></div>
- <div class="field"><div><small>Pay from</small>Studio treasury</div><span class="mono" style="font-size:12px;white-space:nowrap">4,912 USDC</span></div>
- <div class="field"><div><small>Due</small>1 January</div><span style="font-size:12px;color:var(--ink-55)">Monthly</span></div>
- <span class="btn">Next: who's paying</span></div>`,
-`<div class="screen"><div class="sh"><div><small>Who's paying</small><h4>Split 1,240.00 USDC four ways</h4></div></div>
- <div class="seg"><span class="on">Equal</span><span>Custom</span><span>By %</span></div>
- ${rws(()=>'<span class="pill">25%</span>')}
- <p class="note"><svg><use href="#info"/></svg>Shares always add up to the bill. Change one and watch the rest rebalance.</p>
- <span class="btn">Next: agree the fee</span></div>`,
-`<div class="screen"><div class="sh"><div><small>Before you confirm</small><h4>Network fee</h4></div><span class="pill v">Live estimate</span></div>
- <div class="amt">$0.42<span>right now</span></div>
- <div class="meter" aria-hidden="true"><i style="width:35%"></i><b style="left:50%"></b></div>
- <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-55)"><span>Now $0.42</span><span>Your ceiling $0.60</span></div>
- <div class="field"><div><small>You pay at most</small><span class="mono">1,240.00 USDC + $0.60</span></div><span class="pill g">Agreed</span></div>
- <p class="note"><svg><use href="#info"/></svg>If fees climb past $0.60, we wait and tell you. We never send above what you agreed.</p>
- <span class="btn">Confirm split</span></div>`,
-`<div class="screen"><div class="sh"><div><small>Studio rent · January</small><h4>2 of 4 paid</h4></div><span class="pill a">Due in 3 days</span></div>
- ${rws(i=>i<2?'<span class="pill g">Paid</span>':'<span class="pill a">Not yet</span>')}
- <div class="meter" aria-hidden="true"><i style="width:50%;background:var(--green)"></i></div>
- <span class="btn ghost">Nudge Jo and you</span></div>`,
-`<div class="screen"><div class="sh"><div><small>Studio rent</small><h4>Paid in full</h4></div><span class="pill g">Settled</span></div>
- <div class="amt">1,240.00<span>USDC sent · fee $0.39</span></div>
- <div class="field"><div><small>Repeat every month</small>Same 4 people, same shares</div><div class="toggle" aria-hidden="true"></div></div>
- <div class="field"><div><small>Next bill</small>1 February · everyone hears 5 days before</div></div>
- <p class="note"><svg><use href="#info"/></svg>Edit one month's share without touching the rest.</p></div>`];
+const shot=(f,alt)=>`<img class="shot screen-in" src="img/${f}.webp" alt="${alt}" width="2000" height="1250">`;
+const phone=(f,alt)=>`<div class="phonebox screen-in"><img src="img/${f}.webp" alt="${alt}" width="780" height="1688"></div>`;
+const HS=[[shot('splits','Splits home: you owe 310.00 with a Pay my share button, network fee $0.42 under the $0.60 ceiling, and four bills with who has paid'),'payloop.app/splits'],
+ [shot('fee','Agree the fee: network fee now $0.46, your ceiling $0.60, you pay at most 1,240 plus $0.60'),'payloop.app/splits/new/fee'],
+ [shot('status','Split status: 2 of 4 paid, Asha and Rahul paid, Jo and you still to pay, with a timeline to the due date'),'payloop.app/splits/studio-rent'],
+ [shot('sent','Payout sent: twelve people paid in one transaction'),'payloop.app/payouts/0412']];
+const WS=[HS[0],HS[1],[phone('owe','You owe 310.00 on a phone, with the rent 2 of 4 paid and a Pay my share button'),'payloop.app'],HS[2]];
 
 /* hero stepper */
 const screen=$('#screen'),stepsEl=$('#steps'),steps=$$('#steps .step');let si=0,timer=null,held=false;
-function show(i){si=i;screen.innerHTML=S[i];steps.forEach((s,k)=>{s.classList.remove('on');void s.offsetWidth;s.classList.toggle('on',k===i);s.classList.toggle('done',k<i);s.setAttribute('aria-selected',k===i)});
- clearTimeout(timer);if(!held&&!reduce)timer=setTimeout(()=>show((si+1)%S.length),4200)}
+function show(i){si=i;screen.innerHTML=HS[i][0];$('#durl').textContent=HS[i][1];steps.forEach((s,k)=>{s.classList.remove('on');void s.offsetWidth;s.classList.toggle('on',k===i);s.classList.toggle('done',k<i);s.setAttribute('aria-selected',k===i)});
+ clearTimeout(timer);if(!held&&!reduce)timer=setTimeout(()=>show((si+1)%HS.length),4200)}
 steps.forEach((s,i)=>s.addEventListener('click',()=>{held=true;stepsEl.classList.add('held');show(i)}));
 if(reduce){held=true;stepsEl.classList.add('held')}show(0);
 
 /* walkthrough: sticky screen follows the step in view */
 const wscreen=$('#wscreen'),wsteps=$$('.wstep');let wi=-1;
-const showW=i=>{if(i===wi)return;wi=i;wscreen.innerHTML=S[i];wsteps.forEach((s,k)=>s.classList.toggle('on',k===i))};
+const showW=i=>{if(i===wi)return;wi=i;wscreen.innerHTML=WS[i][0];$("#wurl").textContent=WS[i][1];wsteps.forEach((s,k)=>s.classList.toggle('on',k===i))};
 showW(0);
 const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)showW(+e.target.dataset.s)}),{rootMargin:'-45% 0px -45% 0px'});wsteps.forEach(s=>wio.observe(s));
 
