@@ -527,19 +527,19 @@ html.night .hk-end :is(.hk-card,.hk-tile){background:var(--blue-2)}
             <div class="pa" aria-label="Payloop split screen, sample data">
               <div class="pa-side"><div class="pa-logo"><i></i>Payloop</div><span class="on">Splits</span><span>Payouts</span><span>Wallets</span><span>Activity</span></div>
               <div class="pa-main">
-                <div class="pa-top"><h4>Split a bill</h4><span class="pa-chip" id="paWallet">Treasury · 0x8f…3a2c</span></div>
+                <div class="pa-top"><h4>Split a bill</h4><span class="pa-chip" id="paWallet">Each pays a share</span></div>
                 <div class="pa-card" id="paMembers"><h5>Studio rent · December</h5><div class="pa-big">1,240.00 USDC</div>
                   <div class="pa-row"><u>AK</u>Asha<em>310.00</em><small>paid</small></div>
                   <div class="pa-row"><u>RM</u>Rahul<em>310.00</em><small>paid</small></div>
                   <div class="pa-row"><u>JS</u>Jo<em>310.00</em><small class="p">pending</small></div>
                   <div class="pa-row"><u>NK</u>You<em>310.00</em><small class="p">pending</small></div></div>
                 <div class="pa-card" id="paDao"><h5>DAO payout · 12 contributors</h5>
-                  <div class="pa-step"><b>✓</b>Proposal approved</div><div class="pa-step"><b>✓</b>Funds locked</div><div class="pa-step">Paying 8 of 12, one transaction</div><div class="pa-bar"><i></i></div></div>
-                <div class="pa-foot"><span class="pa-chip" id="paGas">Network fee ≈ $0.42, locked at confirm</span><span class="pa-tog" id="paRepeat"><i></i>Repeat monthly</span><span class="pa-btn">Confirm split</span></div>
+                  <div class="pa-step"><b>✓</b>Ceiling agreed</div><div class="pa-step"><b>✓</b>3 of 5 signers approved</div><div class="pa-step">Paying 12, one transaction</div><div class="pa-bar"><i></i></div></div>
+                <div class="pa-foot"><span class="pa-chip" id="paGas">Fee $0.42 · ceiling $0.60</span><span class="pa-tog" id="paRepeat"><i></i>Repeat monthly</span><span class="pa-btn">Confirm split</span></div>
               </div>
             </div>
             <pre class="dj-code" id="djCode" aria-label="Code for the split"></pre>
-            <div class="dj-live"><i></i>Live at payloop-omega.vercel.app<a href="https://payloop-omega.vercel.app/" target="_blank" rel="noopener">Open it ↗</a></div>
+            <div class="dj-live"><i></i>The full case study<a href="/work/payloop/">Read it ↗</a></div>
           </div>
         </div>
         <svg class="dj-lines" id="djLines" aria-hidden="true"></svg>
@@ -788,7 +788,7 @@ const P=[
 const INTRO={
  unblock:{title:'Unblock',sub:'B2B invoice disputes',ov:'Big buyers pay suppliers less than the invoice and explain later. Unblock helps a small finance team prove, or accept, each deduction, with every fact traced to its source.',svc:'Product design / B2B fintech',yr:'2026',tl:'3 weeks',about:'The evidence layer for B2B invoice disputes. A solo concept project, taken from research to prototype: each disputed line on an invoice sits beside the documents that prove or disprove it, so the team can answer every deduction with confidence.',link:'https://nikhilkrishnam.framer.website/unblock',linkLabel:'Full case study',deep:1},
  surreal:{title:'Surreal',sub:'Building a sensory lifestyle brand',ov:'Surreal is a contemporary candle brand created around a simple idea: a fragrance can be more than a scent. It can become a memory, a mood, a place, or a moment.',svc:'Product design / Website / Branding',yr:'2026',tl:'6 weeks',about:'Surreal is a contemporary candle brand built around the idea that fragrance can become a feeling, memory, or imagined moment. The project involved creating the brand from the ground up, from strategy and visual identity to candle packaging, product art direction, photography, and a fully developed WooCommerce e-commerce experience.',link:'https://surrealsensorycandles.framer.website/',live:'https://surrealsensorycandles.framer.website/',web:'https://surrealstudios.in/'},
- payloop:{title:'Payloop',sub:'Web3',ov:'Payloop is a crypto bill-splitting and payout app that helps teams, DAOs, and communities manage shared expenses and payments with ease.',svc:'Product design / Web3 / crypto',yr:'2026',tl:'6 weeks',about:'Splitting payments in crypto is painful: unpredictable gas fees, lack of recurring payment support, and clunky DAO team payouts. Existing solutions are either too technical or lack clarity on wallet balances and execution flows.',link:'https://memorable-emojis-482705.framer.app/page',live:'https://payloop-omega.vercel.app/'},
+ payloop:{title:'Payloop',sub:'Web3',ov:'Payloop is a crypto bill-splitting and payout app that helps teams, DAOs, and communities manage shared expenses and payments with ease.',svc:'Product design / Web3 / crypto',yr:'2026',tl:'6 weeks',about:'Splitting payments in crypto is painful: unpredictable gas fees, lack of recurring payment support, and clunky DAO team payouts. Existing solutions are either too technical or lack clarity on wallet balances and execution flows.',link:'/work/payloop/',linkLabel:'Full case study'},
  myfuse:{title:'MyFuse',sub:'AI resume builder',ov:'We partnered with MyFuse, an AI-powered and ATS-friendly resume builder, to create a custom website that communicates its value to job seekers. Our role covered full-stack web design and development, blending a functional user experience with emotional engagement.',svc:'Web design / Branding',yr:'2026',tl:'4 weeks',about:'Our design work focused on specific outcomes to strengthen MyFuse’s web presence and user engagement. Each goal was shaped to address user needs and drive business objectives.',link:'https://different-journey-285823.framer.app/'},
  ojo:{title:'OJO',sub:'Business platform',ov:'Product design for Lumen Systems, focused on usability, clear navigation, and a refined interface built for everyday use.',svc:'Product design',yr:'2026',tl:'6 weeks',about:'OJO helps organisations cut manual tasks through automation. Automated workflows make assigning tasks, tracking deadlines and sharing updates effortless. Built-in chat, document sharing and notifications bring communication into one place, and resource management with real-time analytics helps teams plan time and budget.',link:'https://www.figma.com/design/HHKpDvhWqOx5kS7eHRUMbq/OJO-business-platform?node-id=0-1&p=f&t=x19v6snCgiqBun39-0'},
  bytes:{title:'College Bytes',sub:'Food app',ov:'This app helps students and their peers order canteen food easily, and notifies them when it’s ready, so no time is wasted waiting for food.',svc:'Product design',yr:'2025',tl:'3 weeks',about:'',link:'https://drive.google.com/file/d/1Ea3lvdcpMsyVkhAnr808BZVfnYPPv4-l/view'}
@@ -882,8 +882,8 @@ const CAPS2=['<b>Listen.</b> Ten asks from members, ops and the money people. On
  '<b>Think.</b> Strike out the noise. Keep what costs people time or money.',
  '<b>Design.</b> One screen that answers all five, mapped before anything is styled.',
  '<b>Build.</b> I prototype it in code, so the feel gets tested, not just the look.',
- '<b>Ship.</b> Payloop is live. Open it and split a bill.'];
-const CHIPS=['10 asks','5 that matter','wireframe','in code','live ✓'];
+ '<b>Ship.</b> Every flow and edge case, in the full case study.'];
+const CHIPS=['10 asks','5 that matter','wireframe','in code','case study ✓'];
 const CODE2=`split({\n  total: 1240,\n  members: 4,\n  token: "USDC",\n  repeat: "monthly",\n  fee: "locked"\n})`;
 let djS=-1,codeT2=0;
 function typeCode2(){clearTimeout(codeT2);if(reduce){djCode.textContent=CODE2;return}let k=0;const st=()=>{djCode.textContent=CODE2.slice(0,k);if(k++<CODE2.length)codeT2=setTimeout(st,18)};st()}
@@ -900,7 +900,7 @@ function djLinesDraw(){if(djS<2)return;const sr=djStage.getBoundingClientRect();
   p.setAttribute('d',`M${x1.toFixed(1)} ${y1.toFixed(1)}C${mx.toFixed(1)} ${y1.toFixed(1)} ${mx.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`)})}
 /* selected work list removed */
 if(0){const hwList=null,hprev=null,hpImg=null;
-hwList.innerHTML=P.map(p=>{const d=INTRO[p.id];const ext=p.id==='unblock';return `<a class="wr" data-id="${p.id}" href="${ext?UNB:'#work-'+p.id}"${ext?' target="_blank" rel="noopener"':''}><span class="wn">${esc(d.title)}</span><span class="ws">${esc(d.sub)}</span><span class="wc">${esc(d.svc)}</span><span class="wy">${esc(d.yr)} <i>${ext?'↗':'→'}</i></span></a>`}).join('');
+hwList.innerHTML=P.map(p=>{const d=INTRO[p.id];const ext=p.id==='unblock';return `<a class="wr" data-id="${p.id}" href="${ext?UNB:p.id==='payloop'?'/work/payloop/':'#work-'+p.id}"${ext?' target="_blank" rel="noopener"':''}><span class="wn">${esc(d.title)}</span><span class="ws">${esc(d.sub)}</span><span class="wc">${esc(d.svc)}</span><span class="wy">${esc(d.yr)} <i>${ext?'↗':'→'}</i></span></a>`}).join('');
 const pv={x:0,y:0,tx:0,ty:0};
 $$('.wr').forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;hpImg.src=img(a.dataset.id);if(!hprev.classList.contains('v')){pv.x=e.clientX;pv.y=e.clientY}hprev.classList.add('v')});
  a.addEventListener('pointerleave',()=>hprev.classList.remove('v'))});
@@ -1148,9 +1148,9 @@ let cur=null,firstLoad=true;
 /* Unblock opens its full case study on Framer, with no intro page in between */
 const UNBLOCK_URL='https://nikhilkrishnam.framer.website/unblock';
 function openExt(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
-function go(h){if(h==='work-unblock'){openExt(UNBLOCK_URL);setTimeout(()=>{$$('#board .loose,#board .hole').forEach(x=>x.remove());$$('.entry').forEach(c=>{c.classList.remove('tear');const pn=c.querySelector('.pin');if(pn)pn.style.visibility=''})},700);return}location.hash=h}
+function go(h){if(h==='work-payloop'){location.href='/work/payloop/';return}if(h==='work-unblock'){openExt(UNBLOCK_URL);setTimeout(()=>{$$('#board .loose,#board .hole').forEach(x=>x.remove());$$('.entry').forEach(c=>{c.classList.remove('tear');const pn=c.querySelector('.pin');if(pn)pn.style.visibility=''})},700);return}location.hash=h}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target);}}),{threshold:.15});
-function route(){let h=(location.hash||'#home').slice(1);if(h==='work-unblock'){h='works';try{history.replaceState(null,'','#works')}catch(e){}}let key=h,p=null;
+function route(){let h=(location.hash||'#home').slice(1);if(h==='work-payloop'){location.replace('/work/payloop/');return}if(h==='work-unblock'){h='works';try{history.replaceState(null,'','#works')}catch(e){}}let key=h,p=null;
  if(h.startsWith('work-')&&byId[h.slice(5)]){key='project';p=byId[h.slice(5)]}else if(!pages[h])key='home';
  const next=pages[key];
  $$('.nl').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===key||(key==='project'&&a.dataset.r==='works')));

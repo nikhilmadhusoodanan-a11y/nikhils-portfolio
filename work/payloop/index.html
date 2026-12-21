@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payloop - Crypto bill-splitting case study | Nikhil Krishna</title>
+<meta name="description" content="How I designed and built Payloop, a crypto bill-splitting and payout app for small teams and DAOs: research, a competitor benchmark, ten asks cut to five problems, and a network fee you agree before you pay.">
+<meta property="og:title" content="Payloop - Crypto bill-splitting case study | Nikhil Krishna">
+<meta property="og:description" content="Split the bill. Know the fee. Pay once. A solo concept, from research to every edge case.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+ --font:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif;
+ --ink:#0b0d12;--ink-70:rgba(11,13,18,.74);--ink-55:rgba(11,13,18,.6);--ink-35:rgba(11,13,18,.36);--line:rgba(11,13,18,.1);
+ --bg:#f3f3f1;--card:#fff;--tint:#ececea;--violet:#2448ff;--violet-2:#1a35c7;--violet-soft:#eef2ff;--violet-mid:#b9c7ff;
+ --green:#0f8a5f;--green-2:#0b5c40;--green-soft:#e3f6ee;--amber:#a86200;--amber-2:#7a4700;--amber-soft:#fff2db;--red:#c0362c;--red-soft:#fde9e7;
+ --night:#0b0d12;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.64,1);--r:20px;--max:1240px
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.03;font-weight:600}
+p{margin:0}
+.mono{font-family:var(--mono)}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,border-color .3s,color .3s;border-bottom:1px solid transparent}
+.bar.s{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.bar.dk{color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+.crumb{display:flex;align-items:center;gap:10px;font-size:14px}
+.crumb a{opacity:.75}.crumb a:hover{opacity:1}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-.02em}
+.logo svg{width:20px;height:20px;color:var(--violet)}
+.bar.dk .logo svg{color:#7d9bff}
+.chap{font:12px var(--mono);opacity:.6;margin-left:8px}
+.nav{display:flex;align-items:center;gap:24px;font-size:14px}
+.nav a{opacity:.75}.nav a:hover{opacity:1}
+.nav .hello{opacity:1;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;transition:background .2s,transform .25s var(--spring)}
+.bar.dk .hello{background:#fff;color:var(--ink)}
+.nav .hello:hover{background:var(--violet);color:#fff;transform:translateY(-1px)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--violet);width:0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.v{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split .w>span{display:inline-block;transform:translateY(108%);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*40ms)}
+.split.v .w>span{transform:none}
+
+/* cold open */
+.cold{min-height:100svh;background:var(--night);color:#e9e8ff;display:flex;align-items:center;position:relative;overflow:hidden}
+.cold::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 75%)}
+.cold .wrap{position:relative;width:100%;padding-top:96px;padding-bottom:72px}
+.cold .tag{font:12px var(--mono);color:rgba(233,232,255,.55);letter-spacing:.06em;text-transform:uppercase}
+.log{margin-top:28px;display:grid;gap:14px;font:clamp(16px,1.9vw,21px)/1.35 var(--mono);max-width:780px}
+.log div{display:grid;grid-template-columns:76px 1fr auto;gap:18px;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.log div.on{opacity:1;transform:none}
+.log .t{color:rgba(233,232,255,.45)}
+.log .f{color:#9be7c4;font-variant-numeric:tabular-nums}
+.log .f.bad{color:#ff8a7e}
+.punch{margin-top:56px;font-size:clamp(40px,6.4vw,88px);font-weight:600;letter-spacing:-.04em;line-height:1;color:#fff;max-width:12.5em}
+.punch em.s{color:#7d9bff}
+.cold .foot{margin-top:46px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;font-size:14px}
+.cue{display:inline-flex;align-items:center;gap:12px;color:#fff;font-weight:500;min-height:44px}
+.cue i{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-style:normal;animation:bob 2.2s var(--ease) infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.cold .fine{font-size:12.5px;color:rgba(233,232,255,.5)}
+
+/* hero */
+.hero{padding:120px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:start}
+.eyebrow{font-size:13px;color:var(--ink-55);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eyebrow b{font:500 11px var(--mono);background:var(--violet-soft);color:var(--violet-2);padding:4px 9px;border-radius:99px}
+.hero h1{font-size:clamp(44px,5.6vw,72px)}
+.hero h1 em.s{color:var(--violet)}
+.lede{margin-top:22px;font-size:18px;color:var(--ink-70);max-width:30em}
+.lede strong{color:var(--ink);font-weight:500}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:34px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.meta dt{font-size:12px;color:var(--ink-55)}
+.meta dd{margin:3px 0 0;font-size:15px;font-weight:500}
+.ctas{display:flex;align-items:center;gap:22px;margin-top:32px;flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-size:14px;font-weight:500;transition:background .2s,transform .25s var(--spring)}
+.btn-p:hover{background:var(--violet);transform:translateY(-2px)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--violet);font-weight:500;min-height:44px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(15,138,95,.5)}70%,100%{box-shadow:0 0 0 8px rgba(15,138,95,0)}}
+
+/* device + app screens */
+.device{background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(11,13,18,.35);overflow:hidden}
+.hero .device{transform:perspective(1400px) rotateY(-6deg) rotateX(3deg);transition:transform 1s var(--ease)}
+.hero .device:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.dtop{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dtop b{width:9px;height:9px;border-radius:50%;background:#e4e4ea}
+.dtop span{margin-left:10px;font:12px var(--mono);color:var(--ink-55)}
+.app{display:grid;grid-template-columns:140px 1fr;min-height:404px}
+.side{border-right:1px solid var(--line);padding:16px 12px;font-size:12.5px;color:var(--ink-70)}
+.side .lg{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);margin:2px 6px 18px}
+.side .lg svg{width:16px;height:16px;color:var(--violet)}
+.side span{display:block;padding:7px 8px;border-radius:8px;margin-bottom:2px}
+.side span.on{background:var(--violet-soft);color:var(--violet-2);font-weight:500}
+.side .wal{margin-top:22px;padding:10px 8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-55)}
+.side .wal strong{display:block;color:var(--ink);font:500 12px var(--mono);margin-top:2px}
+.main{padding:20px 22px 22px}
+.screen{animation:scr .5s var(--ease)}
+@keyframes scr{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sh small{font-size:11.5px;color:var(--ink-55)}
+.sh h4{margin:3px 0 0;font-size:17px;letter-spacing:-.01em}
+.amt{font:600 28px/1 var(--font);letter-spacing:-.03em;margin:16px 0 4px}
+.amt span{font-size:14px;color:var(--ink-55);font-weight:500;margin-left:4px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:4px 9px;border-radius:999px;white-space:nowrap;background:#efeff4;color:var(--ink-70)}
+.pill.g{background:var(--green-soft);color:var(--green-2)}.pill.a{background:var(--amber-soft);color:var(--amber-2)}.pill.v{background:var(--violet-soft);color:var(--violet-2)}.pill.r{background:var(--red-soft);color:var(--red)}
+.field{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.field small{color:var(--ink-55);font-size:11.5px;display:block}
+.rows{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:28px 1fr auto auto;gap:10px;align-items:center;padding:9px 12px;font-size:13px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;color:#fff}
+.row .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--violet);color:#fff;font-size:13px;font-weight:500;padding:10px 14px;border-radius:10px;margin-top:14px;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{margin-top:10px;font-size:12px;color:var(--ink-55);display:flex;gap:7px;align-items:flex-start}
+.note svg{flex:none;width:14px;height:14px;margin-top:2px;color:var(--violet)}
+.seg{display:inline-flex;background:#efefec;border-radius:9px;padding:3px;font-size:12px;margin-top:12px}
+.seg span{padding:5px 10px;border-radius:7px;color:var(--ink-55)}.seg span.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.meter{height:6px;border-radius:9px;background:#efeff4;margin:10px 0 6px;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--violet);border-radius:9px;animation:grow 1s var(--ease)}
+.meter b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+@keyframes grow{from{width:0}}
+.toggle{width:34px;height:20px;border-radius:99px;background:var(--violet);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.step{text-align:left;font-size:12.5px;line-height:1.3;color:var(--ink-55);padding-top:10px;border-top:2px solid var(--line);position:relative;min-height:44px}
+.step::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--violet)}
+.step.on{color:var(--ink)}
+.step.on::before{animation:fill 4.2s linear forwards}
+.step.done::before,.steps.held .step.on::before{width:100%;animation:none}
+@keyframes fill{to{width:100%}}
+.step em{font-style:normal;display:block;font:11px var(--mono);color:var(--violet);margin-bottom:3px}
+
+/* tl;dr */
+.tldr{padding:0 0 90px}
+.tldr .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.tldr .grid>div{background:var(--card);padding:22px 22px 26px}
+.tldr small{font:12px var(--mono);color:var(--violet)}
+.tldr p{margin-top:10px;font-size:15.5px;line-height:1.45}
+.tldr .k{font-size:13px;color:var(--ink-55);margin-bottom:14px;display:flex;justify-content:space-between;gap:12px}
+.tldr .readfull{margin-top:26px;display:flex;justify-content:center}
+
+/* ===== full case: left chapter stepper ===== */
+.fullhead{border-top:1px solid var(--line);padding:80px 0 10px}
+.fullhead p{font:12px var(--mono);color:var(--violet);letter-spacing:.04em}
+.full{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;align-items:start;padding-bottom:40px}
+.toc{position:sticky;top:96px;font-size:13.5px;padding:8px 0 20px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:30px;color:var(--ink-55);transition:color .25s}
+.toc a:hover{color:var(--ink)}
+.toc .top{color:var(--violet);font-size:13px;margin-bottom:12px}
+.toc .bot{margin-top:16px;font-size:13px}
+.toc .grp{position:relative;padding-left:16px;margin-bottom:14px}
+.toc .grp::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1.5px;background:var(--line);border-radius:2px}
+.toc .grp i{position:absolute;left:0;top:6px;width:1.5px;height:0;background:var(--violet);border-radius:2px;transition:height .4s var(--ease)}
+.toc .item{position:relative}
+.toc .item::before{content:"";position:absolute;left:-20.5px;width:8px;height:8px;border-radius:50%;background:var(--violet);transform:scale(0);transition:transform .35s var(--spring);box-shadow:0 0 0 4px var(--violet-soft)}
+.toc .item.on{color:var(--ink);font-weight:500}
+.toc .item.on::before{transform:scale(1)}
+.toc .item.done{color:var(--ink-70)}
+.tocm{display:none}
+
+.ch{padding:0 0 120px;scroll-margin-top:84px}
+.ch+.ch{padding-top:0}
+.chhead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:center}
+.label{font-size:13px;color:var(--ink-55);margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.label b{font:500 12px var(--mono);color:var(--violet)}
+.ch h2{font-size:clamp(34px,4vw,52px);letter-spacing:-.035em}
+.ch h2 em.s{color:var(--violet)}
+.ch h2 .g{color:var(--ink-35)}
+.intro{font-size:18px;color:var(--ink-70);max-width:34em;margin-top:22px}
+.intro strong{color:var(--ink);font-weight:500}
+.illo{background:var(--tint);border-radius:26px;aspect-ratio:6/5;display:grid;place-items:center;overflow:hidden;position:relative}
+.illo svg{width:78%;height:auto;overflow:visible}
+.illo .fl{animation:float 6s ease-in-out infinite}
+.illo .fl2{animation:float 6s ease-in-out -3s infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.cap{font-size:12.5px;color:var(--ink-55);margin-top:12px}
+.sub{font-size:13px;color:var(--ink-55);margin:56px 0 14px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sub b{color:var(--ink);font-weight:500;font-size:15px}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line)}
+.ic{width:40px;height:40px;border-radius:12px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;flex:none}
+.ic svg{width:20px;height:20px}
+.ic.g{background:var(--green-soft);color:var(--green)}.ic.a{background:var(--amber-soft);color:var(--amber)}.ic.r{background:var(--red-soft);color:var(--red)}
+
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+.pain{padding:24px;display:grid;grid-template-columns:auto 1fr;gap:16px;transition:transform .4s var(--ease),box-shadow .4s,opacity .9s var(--ease)}
+.pain:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 24px 40px -28px rgba(11,13,18,.35)}
+.pain h3{font-size:18px;letter-spacing:-.015em;line-height:1.25}
+.pain p{margin-top:6px;color:var(--ink-70);font-size:15px}
+
+/* journey chart */
+.journey{padding:24px 24px 18px}
+.journey{overflow-x:auto}.journey svg{width:100%;min-width:640px;height:auto;display:block}
+.journey .curve{fill:none;stroke:var(--violet);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.2s var(--ease)}
+.journey.v .curve{stroke-dashoffset:0}
+.journey .areaJ{fill:url(#gj);opacity:0;transition:opacity 1s 1s}
+.journey.v .areaJ{opacity:1}
+.journey .pt{opacity:0;transition:opacity .4s}
+.journey.v .pt{opacity:1;transition-delay:calc(.4s + var(--k)*.25s)}
+.journey text{font-family:var(--font)}
+
+/* research */
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.method{padding:20px;display:flex;gap:14px;align-items:flex-start}
+.method h3{font-size:16px;letter-spacing:-.01em;line-height:1.25}
+.method p{font-size:14px;color:var(--ink-70);margin-top:4px}
+.gantt{padding:22px 24px}
+.grow{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
+.grow:first-of-type{border-top:0}
+.grow small{display:block;color:var(--ink-55);font-size:12px}
+.track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),var(--line) calc(100%/6 - 1px) calc(100%/6))}
+.track i{position:absolute;top:4px;bottom:4px;border-radius:8px;background:var(--violet);left:var(--a);width:0;transition:width 1s var(--ease);transition-delay:calc(var(--k)*.2s);display:flex;align-items:center;padding:0 10px;font:500 11.5px var(--mono);color:#fff;white-space:nowrap;overflow:hidden}
+.gantt.v .track i{width:var(--w)}
+.axis{display:grid;grid-template-columns:200px 1fr;gap:16px;font:11px var(--mono);color:var(--ink-55);margin-top:6px}
+.axis div{display:grid;grid-template-columns:repeat(6,1fr)}
+.ev3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.evc{padding:18px}
+.evc .tag{display:inline-block;font:500 11px var(--mono);padding:4px 9px;border-radius:99px;margin-bottom:12px}
+.tag.heard{background:var(--violet-soft);color:var(--violet-2)}.tag.seen{background:var(--green-soft);color:var(--green-2)}.tag.hyp{background:var(--amber-soft);color:var(--amber-2)}
+.evc p{font-size:15px;line-height:1.45}
+.fa{display:grid;gap:10px}
+.farow{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;gap:12px}
+.farow .card{padding:16px 18px;display:flex;gap:14px;align-items:center;font-size:15px}
+.farow .card small{display:block;font:11px var(--mono);color:var(--ink-55);margin-bottom:2px}
+.farow .arw{color:var(--violet);display:grid;place-items:center}
+.farow .arw svg{width:24px;height:24px}
+
+/* benchmark matrix */
+.matrix{overflow-x:auto;padding:6px}
+.matrix table{width:100%;border-collapse:separate;border-spacing:0;min-width:560px;font-size:14px}
+.matrix th{font-weight:500;font-size:13px;padding:14px 10px;text-align:center;color:var(--ink-70)}
+.matrix th:first-child{text-align:left}
+.matrix th.me{color:var(--violet-2)}
+.matrix td{padding:11px 10px;border-top:1px solid var(--line);text-align:center}
+.matrix td:first-child{text-align:left;color:var(--ink)}
+.matrix td.me,.matrix th.me{background:var(--violet-soft)}
+.matrix tr:last-child td.me{border-radius:0 0 12px 12px}
+.matrix th.me{border-radius:12px 12px 0 0}
+.matrix tr.hl td:first-child{font-weight:500}
+.matrix tr.hl td:first-child::after{content:"gap";font:500 10.5px var(--mono);margin-left:8px;padding:2px 7px;border-radius:99px;background:var(--amber-soft);color:var(--amber-2)}
+.yes,.nope{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;transform:scale(0);transition:transform .4s var(--spring);transition-delay:calc(var(--k)*30ms)}
+.matrix.v .yes,.matrix.v .nope{transform:scale(1)}
+.yes{background:var(--green-soft);color:var(--green)}
+.nope{background:#efefec;color:var(--ink-35)}
+.yes svg,.nope svg{width:13px;height:13px}
+.callout{margin-top:16px;padding:18px 20px;border-radius:16px;background:var(--ink);color:#fff;display:flex;gap:14px;align-items:flex-start;font-size:15.5px}
+.callout svg{flex:none;width:22px;height:22px;color:#7d9bff;margin-top:1px}
+.callout b{font-weight:600}
+
+/* asks */
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.col{border-radius:var(--r);padding:20px;transition:background .5s}
+.asks:not(.mixed) .col.keep{background:var(--violet-soft)}
+.asks:not(.mixed) .col.later{background:#ececea}
+.colhead h3{font-size:15px;letter-spacing:-.01em;display:flex;justify-content:space-between}
+.colhead h3 span{font:12px var(--mono);color:var(--ink-55);font-weight:400}
+.colhead p{font-size:13px;color:var(--ink-55);margin:4px 0 6px}
+.asks.mixed .colhead{display:none}
+.asks.mixed .col{padding-top:0}
+.ask{background:#fff;border-radius:14px;padding:13px 15px;margin-top:10px;box-shadow:0 1px 0 var(--line),0 0 0 1px rgba(11,13,18,.05);display:block}
+.asks.mixed .ask{transform:rotate(var(--rot))}
+.ask small{font-size:11.5px;color:var(--ink-55);display:flex;justify-content:space-between}
+.ask q{quotes:none;display:block;font-size:15px;font-weight:500;line-height:1.35;margin-top:3px}
+.ask .why{display:block;font-size:12.5px;color:var(--violet-2);max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .6s,margin .6s}
+.asks:not(.mixed) .ask .why{max-height:60px;opacity:1;margin-top:6px}
+.asks:not(.mixed) .col.later .ask .why,.asks:not(.mixed) .col.later .ask q{color:var(--ink-55)}
+.sortbar{display:flex;align-items:center;gap:18px;margin-top:26px;flex-wrap:wrap}
+.sortbtn{background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-size:14px;font-weight:500;display:inline-flex;gap:10px;align-items:center;transition:background .2s,transform .25s var(--spring)}
+.sortbtn:hover{background:var(--violet);transform:translateY(-2px)}
+.sortbar>span{font-size:14px;color:var(--ink-55)}
+
+/* users */
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.job{padding:20px;display:flex;flex-direction:column;gap:14px;transition:transform .4s var(--ease),opacity .9s var(--ease)}
+.job:hover{transform:translateY(-4px)}
+.who{display:flex;gap:12px;align-items:center}
+.who .av{width:38px;height:38px;font-size:12px}
+.who b{display:block;font-size:15.5px;font-weight:600}
+.who small{font-size:12.5px}
+.jtbd{background:#f3f3f1;border-radius:14px;padding:14px;font-size:14.5px;line-height:1.45}
+.jtbd strong{font-weight:600}
+.job .acc{font-size:12px;color:var(--ink-55);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.touch{padding:20px 22px;overflow-x:auto}
+.touch table{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px}
+.touch th{font-weight:500;color:var(--ink-55);font-size:12.5px;padding:8px;text-align:center}
+.touch th:first-child,.touch td:first-child{text-align:left}
+.touch td{padding:10px 8px;border-top:1px solid var(--line);text-align:center}
+.dotc{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--violet)}
+.dotc.o{background:transparent;border:1.5px solid var(--violet-mid)}
+
+/* rules */
+.rules{margin-top:48px;display:grid;gap:12px}
+.rule{display:grid;grid-template-columns:70px 1fr 1fr;gap:24px;align-items:center;padding:24px 26px}
+.rule .no{font:500 40px/1 var(--mono);color:var(--violet);letter-spacing:-.04em}
+.rule h3{font-size:clamp(19px,2vw,24px);letter-spacing:-.02em;line-height:1.15}
+.rule p{color:var(--ink-70);font-size:15px;margin-top:6px}
+.rule .was{font-size:14px;color:var(--ink-55);padding-left:22px;border-left:1px dashed var(--line)}
+.rule .was s{text-decoration-color:var(--red);text-decoration-thickness:1.5px;color:var(--ink-70)}
+.rule .was small{display:block;font:11px var(--mono);margin-bottom:4px;color:var(--ink-55)}
+
+/* dark decision panel */
+.darkp{background:var(--night);color:#e9e8ff;border-radius:30px;padding:48px 44px 44px;margin-bottom:120px}
+.darkp .label{color:rgba(233,232,255,.6)}.darkp .label b{color:#7d9bff}
+.darkp h2{color:#fff}.darkp h2 em.s{color:#7d9bff}
+.darkp .intro{color:rgba(233,232,255,.74)}.darkp .intro strong{color:#fff}
+.darkp .illo{background:#16132f}
+.sim{margin-top:40px;display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.panel{background:#16132f;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px}
+.panel>h4{margin:0;font-size:13px;font-weight:500;color:rgba(233,232,255,.65);display:flex;justify-content:space-between;align-items:center}
+.panel>h4 .mono{font-size:15px;color:#fff}
+.chart{width:100%;height:auto;display:block;margin-top:14px;overflow:visible}
+.chart .grid line{stroke:rgba(255,255,255,.06)}
+.chart .fee{fill:none;stroke:#9be7c4;stroke-width:2.2;stroke-linejoin:round}
+.chart .area{fill:url(#ga)}
+.chart .ceil{stroke:#ffcf7a;stroke-width:1.5;stroke-dasharray:6 6}
+.chart .over{fill:rgba(255,138,126,.08)}
+.chart text{font:11px var(--mono);fill:#ffcf7a}
+.ctl{display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.ctl label{font-size:13px;color:rgba(233,232,255,.75);display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
+.ctl input[type=range]{flex:1;accent-color:#ffcf7a;min-height:44px}
+.ctl output{font:500 14px var(--mono);color:#ffcf7a;min-width:46px}
+.ctl button{font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:9px 16px;min-height:44px}
+.ctl button:hover{border-color:#fff}
+.payc{background:#fff;color:var(--ink);border-radius:18px;padding:18px}
+.payc .sh h4{font-size:16px}
+.status{margin-top:14px;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start;transition:background .35s,color .35s;font-size:13.5px;min-height:96px}
+.status.ok{background:var(--green-soft);color:var(--green-2)}
+.status.wait{background:var(--amber-soft);color:var(--amber-2)}
+.status svg{flex:none;width:20px;height:20px}
+.status b{display:block;font-size:14px}
+.events{margin-top:14px;display:grid;gap:8px;font:12.5px var(--mono);min-height:104px;align-content:start}
+.ev{display:flex;justify-content:space-between;color:rgba(233,232,255,.72);animation:evin .5s var(--ease)}
+.ev .ok{color:#9be7c4}.ev .w{color:#ffcf7a}
+@keyframes evin{from{opacity:0;transform:translateX(-8px)}}
+.score{margin-top:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score div{font-size:12px;color:rgba(233,232,255,.6)}
+.score strong{display:block;font:600 28px/1.1 var(--font);color:#fff;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.score .zero strong{color:#9be7c4}
+.fine{margin-top:22px;font-size:14px;color:rgba(233,232,255,.6);max-width:56em}
+
+/* race */
+.race{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.lane{padding:20px;display:flex;flex-direction:column}
+.lane header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lane h3{font-size:17px;letter-spacing:-.015em}
+.lane header span{font-size:12.5px;color:var(--ink-55)}
+.tx{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:14px}
+.tx div{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:7px 10px;border-radius:9px;background:#f3f3f1;color:var(--ink-55);transition:background .3s,color .3s}
+.tx div span:last-child{font-family:var(--mono)}
+.tx div.sent{background:var(--red-soft);color:var(--red)}
+.one{margin-top:14px;flex:1;display:grid;place-items:center;border-radius:14px;background:#f3f3f1;min-height:214px;position:relative;overflow:hidden}
+.bundle{display:flex;flex-wrap:wrap;width:150px;gap:6px;justify-content:center;transition:transform .9s var(--ease),opacity .6s}
+.bundle i{width:18px;height:18px;border-radius:50%;background:var(--violet);opacity:.2;transition:opacity .25s;transition-delay:calc(var(--k)*40ms)}
+.one.go .bundle i{opacity:1}
+.one.sent .bundle{transform:translateX(240px) scale(.5);opacity:0}
+.one .done{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;transform:scale(.95);transition:opacity .5s .4s,transform .5s .4s var(--spring);color:var(--green-2)}
+.one.sent .done{opacity:1;transform:none}
+.one .done b{display:block;font-size:22px;letter-spacing:-.02em}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tally div{font-size:12px;color:var(--ink-55)}
+.tally strong{display:block;font:600 26px/1.1 var(--font);color:var(--ink);letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums}
+.lane.bad .tally strong{color:var(--red)}
+.lane.good .tally strong{color:var(--green)}
+.replay{margin-top:18px;display:flex;gap:16px;align-items:center;font-size:13.5px;color:var(--ink-55);flex-wrap:wrap}
+.replay button{border:1px solid var(--line);border-radius:99px;padding:10px 18px;min-height:44px;font-size:13.5px;color:var(--ink);background:#fff}
+.replay button:hover{border-color:var(--ink)}
+
+/* walkthrough scrollytelling */
+.walk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;margin-top:48px;align-items:start}
+/* real product screens */
+.shot{display:block;width:100%;height:auto;aspect-ratio:1440/900;object-fit:cover;object-position:top;background:#fbfbfc}
+.hero .app,.wdev .app{display:block;min-height:0}
+.hero .main,.wdev .main{padding:0}
+.phonebox{aspect-ratio:1440/900;position:relative;background:linear-gradient(180deg,#f3f5ff,#fbfbfc)}
+.phonebox img{position:absolute;top:4%;left:50%;transform:translateX(-50%);height:92%;width:auto;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(11,13,18,.45)}
+.screen-in{animation:scr .5s var(--ease)}
+.wshot{display:none}
+.figwide{margin:40px 0 0}
+.figwide img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 30px 70px -40px rgba(11,13,18,.3);background:#fbfbfc}
+.figwide figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-55);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.figwide figcaption a{color:var(--violet-2)}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:44px}
+.pair figure{margin:0}
+.pair img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 24px 50px -30px rgba(11,13,18,.35)}
+.pair figcaption{margin-top:10px;font-size:13.5px;color:var(--ink-55)}
+.pair .arw{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:18px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.trio figure{margin:0}
+.trio img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 30px 60px -34px rgba(11,13,18,.45);transition:transform .5s var(--ease)}
+.trio figure:hover img{transform:translateY(-4px)}
+.trio .pill{margin-top:18px}
+.trio h3{font-size:17px;letter-spacing:-.01em;margin:10px 0 6px;line-height:1.25}
+.trio p{font-size:14px;color:var(--ink-70);line-height:1.5}
+.brand{display:grid;gap:14px;margin-top:40px}
+.brand img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+@media (max-width:860px){
+ .wshot{display:block;margin-top:16px;border-radius:12px;box-shadow:0 0 0 1px var(--line);width:100%;height:auto}
+ .wshot.ph{width:56%;border-radius:18px}
+ .pair{grid-template-columns:1fr}.pair .arw{justify-self:center;transform:rotate(90deg)}
+ .trio{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+ .trio figure{scroll-snap-align:start}
+}
+.film{padding:40px 0 96px}
+.filmhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.filmhead h2{font-size:clamp(32px,4.4vw,56px)}
+.filmhead p{max-width:34em;color:var(--ink-70);margin:0}
+.filmbox{border-radius:28px;overflow:hidden;background:#f3f3f1;box-shadow:0 0 0 1px var(--line),0 50px 100px -50px rgba(11,13,18,.35)}
+.filmbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f3f3f1}
+.pair.three{grid-template-columns:1fr auto 1fr auto 1fr}
+@media (max-width:860px){.pair.three{grid-template-columns:1fr}.film{padding:24px 0 64px}}
+.wsteps{display:grid;gap:0}
+.wstep{min-height:62vh;padding:20px 0 20px 22px;border-left:2px solid var(--line);transition:border-color .4s,opacity .4s;opacity:.45;display:flex;flex-direction:column;justify-content:center}
+.wstep.on{border-color:var(--violet);opacity:1}
+.wstep em{font:500 12px var(--mono);font-style:normal;color:var(--violet)}
+.wstep h3{font-size:24px;letter-spacing:-.02em;margin:8px 0 10px;line-height:1.15}
+.wstep p{font-size:15.5px;color:var(--ink-70)}
+.wstep .why{margin-top:14px;font-size:13.5px;padding:12px 14px;background:var(--card);border-radius:12px;box-shadow:0 0 0 1px var(--line);display:flex;gap:10px}
+.wstep .why svg{flex:none;width:16px;height:16px;color:var(--violet);margin-top:2px}
+.wdev{position:sticky;top:110px}
+.wdev .app{grid-template-columns:1fr}
+.wdev .side{display:none}
+
+/* states */
+.states{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px}
+.st{padding:20px;transition:transform .4s var(--ease),opacity .9s var(--ease);display:grid;grid-template-columns:auto 1fr;gap:16px}
+.st:hover{transform:translateY(-4px)}
+.st .pill{margin-bottom:10px}
+.st h3{font-size:16px;letter-spacing:-.01em;line-height:1.25}
+.st blockquote{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#f3f3f1;font-size:13.5px;line-height:1.4}
+.st p{font-size:13px;color:var(--ink-55);margin-top:8px}
+
+/* cut */
+.cut{margin-top:44px;border-top:1px solid var(--line)}
+.cutrow{display:grid;grid-template-columns:1fr 1.3fr 100px;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cutrow h3{font-size:clamp(17px,1.8vw,21px);letter-spacing:-.015em;line-height:1.3}
+.cutrow h3 span{background:linear-gradient(var(--red),var(--red)) no-repeat 0 58%/0 2px;transition:background-size .8s var(--ease) .2s,color .5s .5s}
+.cutrow.v h3 span{background-size:100% 2px;color:var(--ink-55)}
+.cutrow p{font-size:15px;color:var(--ink-70)}
+.cutrow .pill{justify-self:end}
+
+/* measure */
+.north{padding:22px 24px;margin-top:44px;display:flex;gap:16px;align-items:flex-start}
+.north small{font:12px var(--mono);color:var(--violet)}
+.north p{font-size:19px;margin-top:4px;line-height:1.4;letter-spacing:-.01em}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.mcard{padding:20px}
+.mcard h3{font-size:16px;margin:14px 0 6px;letter-spacing:-.01em}
+.mcard p{font-size:14px;color:var(--ink-70)}
+.mcard .tgt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font:12px var(--mono);color:var(--ink-55);display:flex;justify-content:space-between}
+.mcard .tgt b{color:var(--ink);font-weight:500}
+.spark{margin-top:12px;height:46px;width:100%}
+.spark path{fill:none;stroke:var(--violet);stroke-width:2;stroke-dasharray:4 4}
+
+/* reflection */
+.learn{list-style:none;margin:44px 0 0;padding:0;counter-reset:l}
+.learn li{counter-increment:l;display:grid;grid-template-columns:44px 1fr;padding:22px 0;border-top:1px solid var(--line);font-size:21px;line-height:1.3;letter-spacing:-.015em;font-weight:500}
+.learn li::before{content:"0" counter(l);font:12px var(--mono);color:var(--violet);padding-top:8px}
+.learn li span{color:var(--ink-55);display:block;font-size:15.5px;margin-top:6px;font-weight:400;letter-spacing:0;line-height:1.5}
+.next2{margin-top:44px;padding:22px 24px}
+.next2 h3{font-size:16px;margin-bottom:10px}
+.next2 ul{margin:0;padding-left:18px;color:var(--ink-70);font-size:15px;display:grid;gap:6px}
+
+/* close */
+.close{padding:120px 0 100px;border-top:1px solid var(--line);text-align:center}
+.close .big{font-size:clamp(34px,5vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1.05;max-width:15em;margin:0 auto}
+.close .big em.s{color:var(--violet)}
+.close .subl{margin-top:22px;color:var(--ink-55);font-size:16px}
+.next{margin-top:64px}
+.next a{display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--ink);color:#fff;border-radius:24px;padding:32px 36px;text-align:left;transition:background .3s}
+.next a:hover{background:var(--violet-2)}
+.next a:hover .arr{transform:translateX(8px)}
+.next small{font-size:13px;opacity:.65}
+.next h3{font-size:clamp(24px,3vw,34px);margin-top:6px}
+.next .arr{font-size:28px;transition:transform .4s var(--spring)}
+footer{padding:28px 0 60px;font-size:14px;color:var(--ink-55)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:1100px){
+ .full{grid-template-columns:1fr;gap:0}
+ .toc{display:none}
+ .tocm{display:flex;gap:8px;overflow-x:auto;position:sticky;top:66px;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px 32px;margin:0 -32px 30px;border-bottom:1px solid var(--line);scrollbar-width:none}
+ .tocm a{flex:none;font-size:13px;padding:8px 13px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--line);color:var(--ink-70);min-height:36px;display:flex;align-items:center}
+ .tocm a.on{background:var(--ink);color:#fff;box-shadow:none}
+}
+@media (max-width:980px){
+ .hero .wrap,.chhead,.walk{grid-template-columns:1fr;gap:36px}
+ .hero .device,.hero .device:hover{transform:none}
+ .tldr .grid{grid-template-columns:1fr 1fr}
+ .pains,.sim,.race,.jobs,.methods,.ev3,.mgrid{grid-template-columns:1fr}
+ .rule{grid-template-columns:52px 1fr;gap:16px}
+ .rule .was{grid-column:2;padding:12px 0 0;border-left:0;border-top:1px dashed var(--line)}
+ .nav a:not(.hello){display:none}
+ .illo{aspect-ratio:16/9}.illo svg{width:52%}
+ .wdev{position:relative;top:0;order:-1}
+ .wstep{min-height:auto;opacity:1;padding:18px 0 18px 20px}
+ .walk .wdev{display:none}
+}
+@media (max-width:640px){
+ .wrap{padding:0 20px}
+ .tocm{padding:10px 20px;margin:0 -20px 24px}
+ .log div{grid-template-columns:50px 1fr;gap:4px 10px}.log .f{grid-column:2}
+ .app{grid-template-columns:1fr}.side{display:none}
+ .step{font-size:0}.step em{font-size:11px;margin:0}
+ .tldr .grid,.asks,.states{grid-template-columns:1fr}
+ .cutrow{grid-template-columns:1fr;gap:8px}.cutrow .pill{justify-self:start}
+ .pain,.st{grid-template-columns:1fr}
+ .chap,.crumb .w{display:none}
+ .grow,.axis{grid-template-columns:110px 1fr}
+ .farow{grid-template-columns:1fr;gap:6px}.farow .arw{transform:rotate(90deg);height:24px}
+ .darkp{padding:32px 20px;border-radius:24px;margin-left:-8px;margin-right:-8px}
+ .tally strong{font-size:22px}
+ .matrix table{min-width:0;font-size:12.5px}.matrix th,.matrix td{padding:9px 4px}.matrix th{font-size:11px}
+ .yes,.nope{width:20px;height:20px}
+ .track i{font-size:9.5px;padding:0 5px}
+ .next a{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rv,.log div{opacity:1;transform:none}
+ .split .w>span{transform:none}
+ .journey .curve{stroke-dashoffset:0}.journey .areaJ,.journey .pt{opacity:1}
+ .track i{width:var(--w)}
+ .yes,.nope{transform:scale(1)}
+ .hero .device,.hero .device:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5.2" transform="rotate(-28 12 12)" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></symbol>
+ <symbol id="info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 5v.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+ <symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.3 10.3l2.4 2.4 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="tick" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="cross" viewBox="0 0 16 16"><path d="M5 5l6 6M11 5l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8M15 7h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4M12 17v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h17M9.5 3.5v17" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4zM4 7l11-3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="13.5" r="1.2" fill="currentColor"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c1.9.8 3 2.9 3 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-calm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 14.5c1.8 1.6 5.2 1.6 7 0M9 9.5v.01M15 9.5v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+ <symbol id="i-net" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7v5c0 1.4 2.7 2.5 6 2.5M15 7v2" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="15" cy="13" rx="6" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 13v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+ <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2.5 2M9.5 2.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="bar dk" id="bar">
+ <div class="wrap">
+  <div class="crumb"><a class="w" href="/#works">Work</a><span class="w" aria-hidden="true">/</span><span class="logo"><svg aria-hidden="true"><use href="#mark"/></svg>Payloop</span><span class="chap" id="chap" aria-hidden="true"></span></div>
+  <nav class="nav" aria-label="Site"><a href="/#works">Work</a><a href="#full">Full case study</a><a class="hello" href="/#contact">Say hello</a></nav>
+ </div>
+ <div class="prog" id="prog"></div>
+</header>
+
+<main>
+<!-- COLD OPEN -->
+<section class="cold" data-chap="" aria-label="Opening story">
+ <div class="wrap">
+  <p class="tag">A Tuesday in a small studio's group chat</p>
+  <div class="log" id="log">
+   <div><span class="t">10:02</span><span>Asha approves the studio rent.</span><span class="f">fee $0.38</span></div>
+   <div><span class="t">10:41</span><span>Rahul finally signs.</span><span class="f">waiting</span></div>
+   <div><span class="t">10:44</span><span>It sends. The network got busy.</span><span class="f bad" id="coldFee">fee $0.38</span></div>
+   <div><span class="t">10:45</span><span>"Wait, who still owes for rent?"</span><span class="f">chat</span></div>
+  </div>
+  <p class="punch split" id="punch">Same payment. Nearly <em class="s">8× the fee.</em> Nobody chose that.</p>
+  <div class="foot">
+   <a class="cue" href="#top"><i aria-hidden="true">↓</i>This is the problem Payloop fixes</a>
+   <span class="fine">A typical rent day for a four-person studio.</span>
+  </div>
+ </div>
+</section>
+
+<!-- SUMMARY HERO -->
+<div class="hero" id="top" data-chap="Summary">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow rv"><b>Case study</b>Payloop · 2026</p>
+   <h1 class="split">Split the bill. Know the fee. <em class="s">Pay once.</em></h1>
+   <p class="lede rv" style="--d:.25s">Payloop is a crypto bill-splitting and payout app for small teams and DAOs. It turns a shared bill into one clear payment, and it settles the network fee <strong>before</strong> anyone signs.</p>
+   <dl class="meta rv" style="--d:.35s">
+    <div><dt>Role</dt><dd>Product designer, solo</dd></div>
+    <div><dt>Timeline</dt><dd>6 weeks</dd></div>
+    <div><dt>Scope</dt><dd>Research to product design</dd></div>
+    <div><dt>Type</dt><dd>Concept · Web3 payments</dd></div>
+   </dl>
+   <div class="ctas rv" style="--d:.45s">
+    <a class="btn-p" href="#full">Read the full case study <span aria-hidden="true">↓</span></a>
+    
+   </div>
+  </div>
+  <div class="rv" style="--d:.2s">
+   <div class="device" aria-label="Payloop app screens">
+    <div class="dtop"><b></b><b></b><b></b><span id="durl">payloop.app/splits</span></div>
+    <div class="app"><div class="main" id="screen" aria-live="polite"></div></div>
+   </div>
+   <div class="steps" id="steps" role="tablist" aria-label="Walk through the product">
+    <button class="step" role="tab"><em>01</em>See what you owe</button>
+    <button class="step" role="tab"><em>02</em>Agree the fee</button>
+    <button class="step" role="tab"><em>03</em>Everyone pays</button>
+    <button class="step" role="tab"><em>04</em>Twelve to one</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="tldr">
+ <div class="wrap">
+  <p class="k rv"><span>In 30 seconds</span><span class="mono">for the skimmers. Hi.</span></p>
+  <div class="grid rv">
+   <div><small>The problem</small><p>Crypto teams can split a bill in a spreadsheet. Paying it is where fees jump, payouts take a dozen transactions, and nobody knows who owes.</p></div>
+   <div><small>What I did</small><p>Researched the space, benchmarked three tools, cut ten asks down to five problems, designed the flows and tested them in a coded prototype.</p></div>
+   <div><small>The key decision</small><p>You agree a fee ceiling when you confirm. If the network goes above it, the payment waits. It never overpays.</p></div>
+   <div><small>Where it is</small><p>Designed end to end, edge cases included, with a plan for what to measure first.</p></div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== FULL CASE ===== -->
+<section class="film" aria-label="The journey film">
+ <div class="wrap">
+  <div class="filmhead rv"><h2 class="split">The whole journey, <span class="g">in fifty seconds.</span></h2><p>From four people and one rent to twelve contributors and one send. The real screens, in order.</p></div>
+  <div class="filmbox rv">
+   <video id="film" src="img/journey.mp4" poster="img/journey-poster.webp" controls muted playsinline loop preload="none" width="1920" height="1080" aria-label="Payloop journey film: see what you owe, agree the ceiling, pay from your phone, the three problem states, who has paid, and a payout of twelve people in one send"></video>
+  </div>
+ </div>
+</section>
+<div class="fullhead" id="full"><div class="wrap"><p class="rv">THE FULL CASE STUDY · 15 CHAPTERS · ABOUT 10 MINUTES</p></div></div>
+<div class="wrap">
+ <div class="full">
+  <nav class="toc" id="toc" aria-label="Chapters">
+   <a class="top" href="#top">← Summary</a>
+   <div class="grp"><i></i><a class="item" href="#c-problem">The problem</a><a class="item" href="#c-journey">Where it breaks</a></div>
+   <div class="grp"><i></i><a class="item" href="#c-research">Research</a><a class="item" href="#c-bench">Competitors</a><a class="item" href="#c-asks">Ten asks</a></div>
+   <div class="grp"><i></i><a class="item" href="#c-users">Users and jobs</a><a class="item" href="#c-rules">Principles</a></div>
+   <div class="grp"><i></i><a class="item" href="#c-decision">The key decision</a><a class="item" href="#c-payouts">Twelve to one</a><a class="item" href="#c-walk">Walkthrough</a><a class="item" href="#c-states">Edge states</a><a class="item" href="#c-brand">Identity</a></div>
+   <div class="grp"><i></i><a class="item" href="#c-cut">What I cut</a><a class="item" href="#c-measure">Measuring success</a><a class="item" href="#c-reflect">Reflection</a></div>
+   <a class="bot" href="#top">↑ Back to top</a>
+  </nav>
+
+  <div class="content">
+   <nav class="tocm" id="tocm" aria-label="Chapters"></nav>
+
+   <!-- 01 PROBLEM -->
+   <section class="ch" id="c-problem" data-chap="01 · The problem">
+    <div class="chhead">
+     <div>
+      <p class="label rv"><b>01</b>The problem</p>
+      <h2 class="split">Splitting is easy. <span class="g">Paying is where it breaks.</span></h2>
+      <p class="intro rv">A small team shares real costs: rent, tools, contributor pay. Working out the shares takes a minute. Getting the money to move takes a week of chat messages.</p>
+     </div>
+     <div class="illo rv" aria-hidden="true">
+      <svg viewBox="0 0 240 200">
+       <ellipse cx="96" cy="168" rx="56" ry="12" fill="#dcdcd8"/>
+       <g class="fl">
+        <g><ellipse cx="96" cy="150" rx="44" ry="13" fill="#8fd3ff"/><rect x="52" y="139" width="88" height="11" fill="#8fd3ff"/><ellipse cx="96" cy="139" rx="44" ry="13" fill="#dfe6ff" stroke="#8fd3ff"/></g>
+        <g><ellipse cx="96" cy="128" rx="44" ry="13" fill="#8fd3ff"/><rect x="52" y="117" width="88" height="11" fill="#8fd3ff"/><ellipse cx="96" cy="117" rx="44" ry="13" fill="#dfe6ff" stroke="#8fd3ff"/></g>
+        <g><ellipse cx="96" cy="106" rx="44" ry="13" fill="#8fd3ff"/><rect x="52" y="95" width="88" height="11" fill="#8fd3ff"/><ellipse cx="96" cy="95" rx="44" ry="13" fill="#dfe6ff" stroke="#8fd3ff"/><ellipse cx="96" cy="95" rx="24" ry="6.5" fill="none" stroke="#8fd3ff"/></g>
+       </g>
+       <g class="fl2">
+        <rect x="150" y="30" width="64" height="86" rx="8" fill="#fff" stroke="#dcdcd8"/>
+        <path d="M162 48h40M162 60h28M162 72h34" stroke="#dcdcd8" stroke-width="5" stroke-linecap="round"/>
+        <path d="M164 102l12-10 10 6 18-18" fill="none" stroke="#c0362c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M194 80h10v10" fill="none" stroke="#c0362c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+       </g>
+       <g class="fl"><circle cx="40" cy="58" r="16" fill="#fff" stroke="#dcdcd8"/><text x="40" y="63" text-anchor="middle" font-family="Geist,sans-serif" font-weight="600" font-size="14" fill="#2448ff">$</text></g>
+      </svg>
+     </div>
+    </div>
+    <div class="pains">
+     <article class="card pain rv"><span class="ic r"><svg><use href="#i-trend"/></svg></span><div><h3>The fee moves while you wait.</h3><p>Approve at one fee, send at another. The real cost shows up after the money's gone.</p></div></article>
+     <article class="card pain rv" style="--d:.08s"><span class="ic"><svg><use href="#i-list"/></svg></span><div><h3>Twelve people, twelve transactions.</h3><p>Twelve signatures, twelve fees, twelve chances to paste the wrong address.</p></div></article>
+     <article class="card pain rv" style="--d:.16s"><span class="ic a"><svg><use href="#i-loop"/></svg></span><div><h3>The same bill, rebuilt every month.</h3><p>Rent doesn't change. Someone still re-splits it and chases everyone again.</p></div></article>
+     <article class="card pain rv" style="--d:.24s"><span class="ic g"><svg><use href="#i-q"/></svg></span><div><h3>Nobody knows what they owe.</h3><p>They find out in the group chat, not in the tool that holds the money.</p></div></article>
+    </div>
+   </section>
+
+   <!-- 02 JOURNEY -->
+   <section class="ch" id="c-journey" data-chap="02 · Where it breaks">
+    <p class="label rv"><b>02</b>Where it breaks</p>
+    <h2 class="split">Six steps to pay a bill. <span class="g">Two of them hurt.</span></h2>
+    <p class="intro rv">I mapped one shared payment from "we owe rent" to "everyone's paid". Frustration isn't spread evenly. It spikes in the wait between approving and sending, and again when someone has to chase.</p>
+    <div class="card journey" id="journey" style="margin-top:44px">
+     <svg viewBox="0 0 880 300" role="img" aria-label="Journey chart. Frustration is low when creating and splitting the bill, spikes while waiting for signers and when the fee changes at send, drops, then rises again when chasing who still owes.">
+      <defs><linearGradient id="gj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2448ff" stop-opacity=".18"/><stop offset="1" stop-color="#2448ff" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="rgba(11,13,18,.08)"><line x1="40" y1="60" x2="860" y2="60"/><line x1="40" y1="130" x2="860" y2="130"/><line x1="40" y1="200" x2="860" y2="200"/></g>
+      <text x="40" y="46" font-size="11" fill="rgba(11,13,18,.55)" font-family="Geist Mono,monospace">FRUSTRATED</text>
+      <text x="40" y="226" font-size="11" fill="rgba(11,13,18,.55)" font-family="Geist Mono,monospace">FINE</text>
+      <path class="areaJ" d="M80,190 C150,190 170,180 220,175 S330,160 360,120 S430,62 500,58 S580,150 640,170 S740,90 800,80 L800,240 L80,240Z"/>
+      <path class="curve" d="M80,190 C150,190 170,180 220,175 S330,160 360,120 S430,62 500,58 S580,150 640,170 S740,90 800,80"/>
+      <g class="pt" style="--k:0"><circle cx="80" cy="190" r="7" fill="#fff" stroke="#2448ff" stroke-width="2.5"/></g>
+      <g class="pt" style="--k:1"><circle cx="220" cy="175" r="7" fill="#fff" stroke="#2448ff" stroke-width="2.5"/></g>
+      <g class="pt" style="--k:2"><circle cx="360" cy="120" r="7" fill="#fff" stroke="#a86200" stroke-width="2.5"/></g>
+      <g class="pt" style="--k:3"><circle cx="500" cy="58" r="9" fill="#c0362c"/><rect x="420" y="12" width="162" height="28" rx="14" fill="#c0362c"/><text x="501" y="30" text-anchor="middle" font-size="12.5" font-weight="500" fill="#fff">The fee changed. Again.</text></g>
+      <g class="pt" style="--k:4"><circle cx="640" cy="170" r="7" fill="#fff" stroke="#2448ff" stroke-width="2.5"/></g>
+      <g class="pt" style="--k:5"><circle cx="800" cy="80" r="9" fill="#a86200"/><rect x="706" y="34" width="150" height="28" rx="14" fill="#a86200"/><text x="781" y="52" text-anchor="middle" font-size="12.5" font-weight="500" fill="#fff">"Who still owes?"</text></g>
+      <g font-size="13" fill="#0b0d12" text-anchor="middle" font-weight="500"><text x="80" y="272">Add the bill</text><text x="220" y="272">Split it</text><text x="360" y="272">Approve</text><text x="500" y="272">Wait, then send</text><text x="640" y="272">Pay shares</text><text x="800" y="272">Chase</text></g>
+     </svg>
+    </div>
+    <p class="cap rv">Synthesised from informal chats. A qualitative map, not measured data.</p>
+   </section>
+
+   <!-- 03 RESEARCH -->
+   <section class="ch" id="c-research" data-chap="03 · Research">
+    <div class="chhead">
+     <div>
+      <p class="label rv"><b>03</b>Research</p>
+      <h2 class="split">I started with the people <span class="g">who move the money.</span></h2>
+      <p class="intro rv">Before drawing anything, I talked to people who handle payments for small crypto teams and DAOs: who pays, from which wallet, and what goes wrong. I set those conversations against a feature benchmark of three tools, then tested the flows in a coded prototype. Each finding below shows where it came from.</p>
+     </div>
+     <div class="illo rv" aria-hidden="true">
+      <svg viewBox="0 0 240 200">
+       <g class="fl2"><rect x="28" y="38" width="118" height="46" rx="14" fill="#fff" stroke="#dcdcd8"/><path d="M48 84l-6 14 18-14" fill="#fff" stroke="#dcdcd8" stroke-linejoin="round"/><path d="M46 56h70M46 68h46" stroke="#dcdcd8" stroke-width="6" stroke-linecap="round"/></g>
+       <g class="fl"><rect x="86" y="100" width="118" height="46" rx="14" fill="#dfe6ff" stroke="#8fd3ff"/><path d="M184 146l6 14-18-14" fill="#dfe6ff" stroke="#8fd3ff" stroke-linejoin="round"/><path d="M104 118h70M104 130h40" stroke="#8fd3ff" stroke-width="6" stroke-linecap="round"/></g>
+       <g class="fl2"><circle cx="168" cy="62" r="28" fill="rgba(255,255,255,.6)" stroke="#0b0d12" stroke-width="6"/><path d="M188 82l22 22" stroke="#0b0d12" stroke-width="9" stroke-linecap="round"/><path d="M156 52a14 14 0 0 1 16-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+      </svg>
+     </div>
+    </div>
+    <div class="methods">
+     <div class="card method rv"><span class="ic"><svg><use href="#i-chat"/></svg></span><div><h3>Conversations</h3><p>People who handle money for small crypto teams and DAOs, about the last payment that went wrong.</p></div></div>
+     <div class="card method rv" style="--d:.08s"><span class="ic g"><svg><use href="#i-grid"/></svg></span><div><h3>Feature benchmark</h3><p>Three payment tools compared feature by feature, against nine things teams need.</p></div></div>
+     <div class="card method rv" style="--d:.16s"><span class="ic a"><svg><use href="#i-code"/></svg></span><div><h3>Prototype testing</h3><p>Walking through a coded prototype showed where the designs fell short.</p></div></div>
+    </div>
+
+    <p class="sub rv"><b>How the six weeks went</b><span class="mono">from my project plan</span></p>
+    <div class="card gantt rv" id="gantt">
+     <div class="grow"><div>Research<small>chats, benchmark</small></div><div class="track"><i style="--a:0%;--w:11%;--k:0">4 days</i></div></div>
+     <div class="grow"><div>Ideation<small>wireframes, user flows</small></div><div class="track"><i style="--a:11%;--w:17%;--k:1">1 week</i></div></div>
+     <div class="grow"><div>Prototype<small>and test it</small></div><div class="track"><i style="--a:26%;--w:33%;--k:2;background:#0f8a5f">2 weeks</i></div></div>
+     <div class="grow"><div>UI and visuals<small>refining, 3D assets</small></div><div class="track"><i style="--a:50%;--w:50%;--k:3;background:#0b0d12">3 weeks</i></div></div>
+     <div class="axis"><span>Weeks</span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></div>
+    </div>
+
+    <p class="sub rv"><b>What the research said</b><span class="mono">each one tagged by source</span></p>
+    <div class="ev3">
+     <div class="card evc rv"><span class="tag heard">Heard</span><p>The fee people approve is often not the fee they end up paying. Nobody could say in advance what a payment would cost.</p></div>
+     <div class="card evc rv" style="--d:.08s"><span class="tag seen">Observed</span><p>None of the three tools I benchmarked showed your wallet balance before you split, or explained what a contract would do.</p></div>
+     <div class="card evc rv" style="--d:.16s"><span class="tag hyp">Betting on</span><p>If the fee is agreed up front, signers will approve faster and nobody will need to ask. The next round of testing with teams will prove it or kill it.</p></div>
+    </div>
+
+    <p class="sub rv"><b>Four findings, four design answers</b><span class="mono">finding → what I did about it</span></p>
+    <div class="fa">
+     <div class="farow rv"><div class="card"><span class="ic r"><svg><use href="#i-doc"/></svg></span><div><small>Finding</small>Smart contracts feel complex and risky.</div></div><span class="arw" aria-hidden="true"><svg><use href="#arrow"/></svg></span><div class="card"><span class="ic"><svg><use href="#i-pen"/></svg></span><div><small>Answer</small>Plain-language copy at every step. No jargon on the confirm screen.</div></div></div>
+     <div class="farow rv"><div class="card"><span class="ic r"><svg><use href="#i-wallet"/></svg></span><div><small>Finding</small>People got confused about who pays, and from which wallet.</div></div><span class="arw" aria-hidden="true"><svg><use href="#arrow"/></svg></span><div class="card"><span class="ic"><svg><use href="#i-wallet"/></svg></span><div><small>Answer</small>The balance and a "Pay from" line on every payment.</div></div></div>
+     <div class="farow rv"><div class="card"><span class="ic r"><svg><use href="#i-users"/></svg></span><div><small>Finding</small>DAO payouts are too technical for most treasurers.</div></div><span class="arw" aria-hidden="true"><svg><use href="#arrow"/></svg></span><div class="card"><span class="ic"><svg><use href="#i-shield"/></svg></span><div><small>Answer</small>Payouts built on the multisig wallets teams already use, like Safe.</div></div></div>
+     <div class="farow rv"><div class="card"><span class="ic r"><svg><use href="#i-net"/></svg></span><div><small>Finding</small>Crypto UI fatigue: neon, charts and noise everywhere.</div></div><span class="arw" aria-hidden="true"><svg><use href="#arrow"/></svg></span><div class="card"><span class="ic"><svg><use href="#i-calm"/></svg></span><div><small>Answer</small>A calm, light interface that looks like it handles money.</div></div></div>
+    </div>
+   </section>
+
+   <!-- 04 BENCHMARK -->
+   <section class="ch" id="c-bench" data-chap="04 · Competitors">
+    <div class="chhead">
+     <div>
+      <p class="label rv"><b>04</b>Competitors</p>
+      <h2 class="split">Everyone moves money. <span class="g">Almost nobody explains it.</span></h2>
+      <p class="intro rv">I compared Payloop with three crypto payment tools, Superfluid, Sablier and Conshift, on nine things teams need. Moving money was well covered. Understanding it before you pay was not.</p>
+     </div>
+     <div class="illo rv" aria-hidden="true">
+      <svg viewBox="0 0 240 200">
+       <ellipse cx="120" cy="172" rx="92" ry="12" fill="#dcdcd8"/>
+       <g class="fl"><path d="M36 150v-40l18-8 18 8v40l-18 8z" fill="#dcdcd8"/><path d="M36 110l18-8 18 8-18 8z" fill="#ececea"/><path d="M54 118v40l18-8v-40z" fill="#c9c9c4"/></g>
+       <g class="fl2"><path d="M80 150v-60l18-8 18 8v60l-18 8z" fill="#dcdcd8"/><path d="M80 90l18-8 18 8-18 8z" fill="#ececea"/><path d="M98 98v60l18-8V90z" fill="#c9c9c4"/></g>
+       <g class="fl"><path d="M124 150v-50l18-8 18 8v50l-18 8z" fill="#dcdcd8"/><path d="M124 100l18-8 18 8-18 8z" fill="#ececea"/><path d="M142 108v50l18-8v-50z" fill="#c9c9c4"/></g>
+       <g class="fl2"><path d="M168 150V56l18-8 18 8v94l-18 8z" fill="#8fd3ff"/><path d="M168 56l18-8 18 8-18 8z" fill="#dfe6ff"/><path d="M186 64v94l18-8V56z" fill="#2448ff"/><circle cx="186" cy="30" r="10" fill="#2448ff"/><path d="M181 30l4 4 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </svg>
+     </div>
+    </div>
+    <div class="card matrix rv" id="matrix" style="margin-top:44px"></div>
+    <div class="callout rv"><svg><use href="#i-star"/></svg><span><b>The gap:</b> wallet balances, readable names instead of raw addresses, and help understanding what you're signing. No benchmarked tool covered them. That gap became the product.</span></div>
+    <p class="cap rv">From my 2025 benchmark of each tool's features at the time. Royalty splits were later cut from Payloop (chapter 12).</p>
+   </section>
+
+   <!-- 05 ASKS -->
+   <section class="ch" id="c-asks" data-chap="05 · Ten asks">
+    <p class="label rv"><b>05</b>Ten asks</p>
+    <h2 class="split">Ten asks. <em class="s">Five</em> were problems.</h2>
+    <p class="intro rv">In those conversations, I wrote down every request people made. <strong>Everyone has an idea. Only some people have a problem.</strong> My test for each one: has someone already paid for this problem, in money or in time?</p>
+    <div class="asks mixed" id="asks">
+     <div class="col keep"><div class="colhead"><h3>The problem <span>5</span></h3><p>A cost someone has already paid.</p></div></div>
+     <div class="col later"><div class="colhead"><h3>Not now <span>5</span></h3><p>An idea about the product, not a pain.</p></div></div>
+    </div>
+    <div class="sortbar rv"><button class="sortbtn" id="sort" type="button"><span id="sortlbl">Sort them the way I did</span><span aria-hidden="true">⇄</span></button><span id="sorthint" aria-live="polite">Press it. Each card gets a reason.</span></div>
+   </section>
+
+   <!-- 06 USERS -->
+   <section class="ch" id="c-users" data-chap="06 · Users and jobs">
+    <div class="chhead">
+     <div>
+      <p class="label rv"><b>06</b>Users and jobs to be done</p>
+      <h2 class="split">Three people, one payment. <span class="g">Different jobs.</span></h2>
+      <p class="intro rv">The treasurer owns the payment, but everyone else touches it. The product only works if each of them can do their part without learning the whole thing.</p>
+     </div>
+     <div class="illo rv" aria-hidden="true">
+      <svg viewBox="0 0 240 200">
+       <path d="M30 150l90-40 90 40-90 40z" fill="#fff" stroke="#dcdcd8"/>
+       <g class="fl"><path d="M58 142V98l20-9 20 9v44l-20 9z" fill="#8fd3ff"/><path d="M58 98l20-9 20 9-20 9z" fill="#dfe6ff"/><path d="M78 107v44l20-9V98z" fill="#2448ff"/><circle cx="78" cy="72" r="14" fill="#2448ff"/></g>
+       <g class="fl2"><path d="M100 160v-36l20-9 20 9v36l-20 9z" fill="#ffd0a8"/><path d="M100 124l20-9 20 9-20 9z" fill="#ffe6d2"/><path d="M120 133v36l20-9v-36z" fill="#d0661c"/><circle cx="120" cy="98" r="14" fill="#d0661c"/></g>
+       <g class="fl"><path d="M142 142V86l20-9 20 9v56l-20 9z" fill="#9fdcbf"/><path d="M142 86l20-9 20 9-20 9z" fill="#d4f2e4"/><path d="M162 95v56l20-9V86z" fill="#0f8a5f"/><circle cx="162" cy="60" r="14" fill="#0f8a5f"/></g>
+       <g class="fl2"><rect x="176" y="22" width="44" height="22" rx="11" fill="#fff" stroke="#dcdcd8"/><text x="198" y="37" text-anchor="middle" font-family="Geist Mono,monospace" font-size="11" fill="#0b0d12">$310</text></g>
+      </svg>
+     </div>
+    </div>
+    <div class="jobs">
+     <article class="card job rv"><div class="who"><span class="av" style="background:#2448ff">TR</span><div><b>The treasurer</b><small style="color:var(--violet)">Runs payday</small></div></div><p class="jtbd"><strong>When</strong> payday comes, <strong>I want to</strong> pay every contributor in one go, <strong>so I can</strong> stop spending an afternoon signing transactions.</p><p class="acc">Can <span class="pill v">Create</span><span class="pill v">Propose payouts</span></p></article>
+     <article class="card job rv" style="--d:.08s"><div class="who"><span class="av" style="background:#0f8a5f">ME</span><div><b>The member</b><small style="color:var(--green)">Pays a share</small></div></div><p class="jtbd"><strong>When</strong> a shared bill is due, <strong>I want to</strong> see what I owe and from which wallet, <strong>so I can</strong> pay before anyone has to chase me.</p><p class="acc">Can <span class="pill g">See own share</span><span class="pill g">Pay</span></p></article>
+     <article class="card job rv" style="--d:.16s"><div class="who"><span class="av" style="background:#d0661c">FO</span><div><b>The founder</b><small style="color:var(--amber)">Signs and sets up</small></div></div><p class="jtbd"><strong>When</strong> I'm asked to approve, <strong>I want to</strong> see exactly what I'm signing, fee included, <strong>so I can</strong> approve without a single question.</p><p class="acc">Can <span class="pill a">Approve</span><span class="pill a">Set up repeats</span></p></article>
+    </div>
+    <p class="sub rv"><b>Who touches which step</b><span class="mono">● does it · ○ sees it</span></p>
+    <div class="card touch rv">
+     <table>
+      <thead><tr><th scope="col">Step</th><th scope="col">Treasurer</th><th scope="col">Member</th><th scope="col">Founder</th></tr></thead>
+      <tbody>
+       <tr><td>Add the bill</td><td><span class="dotc" aria-label="does it"></span></td><td></td><td><span class="dotc o" aria-label="sees it"></span></td></tr>
+       <tr><td>Split it</td><td><span class="dotc" aria-label="does it"></span></td><td><span class="dotc o" aria-label="sees it"></span></td><td><span class="dotc o" aria-label="sees it"></span></td></tr>
+       <tr><td>Agree the fee</td><td><span class="dotc" aria-label="does it"></span></td><td></td><td><span class="dotc o" aria-label="sees it"></span></td></tr>
+       <tr><td>Approve</td><td><span class="dotc o" aria-label="sees it"></span></td><td></td><td><span class="dotc" aria-label="does it"></span></td></tr>
+       <tr><td>Pay a share</td><td><span class="dotc o" aria-label="sees it"></span></td><td><span class="dotc" aria-label="does it"></span></td><td><span class="dotc" aria-label="does it"></span></td></tr>
+       <tr><td>Repeat monthly</td><td><span class="dotc o" aria-label="sees it"></span></td><td><span class="dotc o" aria-label="sees it"></span></td><td><span class="dotc" aria-label="does it"></span></td></tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+
+   <!-- 07 PRINCIPLES -->
+   <section class="ch" id="c-rules" data-chap="07 · Principles">
+    <p class="label rv"><b>07</b>Principles</p>
+    <h2 class="split">Build the payment, <em class="s">not another wallet.</em></h2>
+    <p class="intro rv">Wallets already show balances, and analytics tools already draw charts. Nobody owned the moment money leaves: who pays, how much, at what cost, and whether it worked. So every screen answers to three rules.</p>
+    <div class="rules">
+     <div class="card rule rv"><span class="no">01</span><div><h3>Know the cost before you confirm.</h3><p>The fee is part of what you agree to, not a surprise on the block explorer.</p></div><div class="was"><small>Instead of</small><s>An estimate that can change after you sign.</s></div></div>
+     <div class="card rule rv"><span class="no">02</span><div><h3>One approval. One transaction.</h3><p>Paying twelve people is one proposal and one send, signed once.</p></div><div class="was"><small>Instead of</small><s>Twelve sends, twelve fees, twelve chances to slip.</s></div></div>
+     <div class="card rule rv"><span class="no">03</span><div><h3>Set it once. See it always.</h3><p>Repeating bills keep their people and shares. Members see what they owe, and when.</p></div><div class="was"><small>Instead of</small><s>Rebuilding the split and chasing people in chat.</s></div></div>
+    </div>
+   </section>
+
+   <!-- 08 KEY DECISION -->
+   <section class="ch darkp" id="c-decision" data-chap="08 · The key decision" data-dark>
+    <div class="chhead">
+     <div>
+      <p class="label rv"><b>08</b>The key decision</p>
+      <h2 class="split">The fee is agreed when you confirm. <em class="s">Or the payment waits.</em></h2>
+      <p class="intro rv">No app can promise what the network will charge. It can promise <strong>never to pay more than you agreed.</strong> You set a ceiling when you confirm. If the network goes above it, Payloop holds the payment and says why. <strong>Drag the ceiling and watch.</strong></p>
+     </div>
+     <div class="illo rv" aria-hidden="true">
+      <svg viewBox="0 0 240 200">
+       <path d="M40 150a80 80 0 0 1 160 0" fill="none" stroke="#2a2550" stroke-width="22" stroke-linecap="round"/>
+       <path d="M40 150a80 80 0 0 1 118-70" fill="none" stroke="#9be7c4" stroke-width="22" stroke-linecap="round"/>
+       <path d="M171 88l18-14" stroke="#ffcf7a" stroke-width="3" stroke-dasharray="5 5"/>
+       <text x="186" y="66" font-family="Geist Mono,monospace" font-size="11" fill="#ffcf7a">ceiling</text>
+       <g class="fl" style="transform-origin:120px 150px"><path d="M120 150L92 98" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+       <circle cx="120" cy="150" r="10" fill="#fff"/>
+       <text x="120" y="186" text-anchor="middle" font-family="Geist Mono,monospace" font-size="14" fill="#9be7c4">$0.42 ≤ $0.60</text>
+      </svg>
+     </div>
+    </div>
+    <div class="sim">
+     <div class="panel rv">
+      <h4><span>Network fee, live (simulated)</span><span class="mono" id="nowFee">$0.42</span></h4>
+      <svg class="chart" viewBox="0 0 560 230" role="img" aria-label="A line chart of the network fee moving over time, with a dashed line marking your fee ceiling">
+       <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be7c4" stop-opacity=".25"/><stop offset="1" stop-color="#9be7c4" stop-opacity="0"/></linearGradient></defs>
+       <g class="grid"><line x1="0" y1="50" x2="560" y2="50"/><line x1="0" y1="100" x2="560" y2="100"/><line x1="0" y1="150" x2="560" y2="150"/><line x1="0" y1="200" x2="560" y2="200"/></g>
+       <rect class="over" id="over" x="0" y="0" width="560" height="0"/>
+       <path class="area" id="area" d=""/>
+       <path class="fee" id="line" d=""/>
+       <line class="ceil" id="ceil" x1="0" x2="560" y1="0" y2="0"/>
+       <text id="ceilT" x="6" y="0">your ceiling</text>
+       <circle id="dot" r="5" cx="0" cy="0" fill="#9be7c4"/>
+      </svg>
+      <div class="ctl">
+       <label for="ceilR">Your fee ceiling <input id="ceilR" type="range" min="0.25" max="1.20" step="0.05" value="0.60"><output id="ceilO" for="ceilR">$0.60</output></label>
+       <button type="button" id="pause">Pause</button>
+      </div>
+     </div>
+     <div class="panel rv" style="--d:.1s">
+      <div class="payc">
+       <div class="sh"><div><small>Confirm payout</small><h4>Contributor pay · December</h4></div><span class="pill v">12 people</span></div>
+       <div class="field"><div><small>Total</small><span class="mono">4,800.00 USDC</span></div><div style="text-align:right"><small>Fee ceiling</small><span class="mono" id="ceilC">$0.60</span></div></div>
+       <div class="status ok" id="status" aria-live="polite"></div>
+      </div>
+      <div class="events" id="events" aria-hidden="true"></div>
+      <div class="score"><div>Payouts sent<strong id="sentN">0</strong></div><div class="zero">Sent above your ceiling<strong>0</strong></div></div>
+     </div>
+    </div>
+    <p class="fine rv">Why a ceiling, not a "locked" fee: "locked" sounded better, and it would have been a lie. Networks that support it let a transaction carry a maximum fee, so this promise maps to something real.</p>
+   </section>
+
+   <!-- 09 TWELVE TO ONE -->
+   <section class="ch" id="c-payouts" data-chap="09 · Twelve to one">
+    <div class="chhead">
+     <div>
+      <p class="label rv"><b>09</b>Twelve to one</p>
+      <h2 class="split">Twelve sends became <em class="s">one.</em></h2>
+      <p class="intro rv">A DAO paying contributors today signs and sends one payment per person. In Payloop, the signers approve one list and it goes out as one transaction. Watch both run. <span class="mono" style="font-size:13px">Example fees.</span></p>
+     </div>
+     <div class="illo rv" aria-hidden="true">
+      <svg viewBox="0 0 240 200">
+       <g fill="#8fd3ff"><circle cx="34" cy="40" r="8"/><circle cx="58" cy="40" r="8"/><circle cx="34" cy="64" r="8"/><circle cx="58" cy="64" r="8"/><circle cx="34" cy="88" r="8"/><circle cx="58" cy="88" r="8"/><circle cx="34" cy="112" r="8"/><circle cx="58" cy="112" r="8"/><circle cx="34" cy="136" r="8"/><circle cx="58" cy="136" r="8"/><circle cx="34" cy="160" r="8"/><circle cx="58" cy="160" r="8"/></g>
+       <g fill="none" stroke="#b9c7ff" stroke-width="2"><path d="M68 40C120 40 120 100 150 100"/><path d="M68 64C110 64 120 100 150 100"/><path d="M68 88C100 88 120 100 150 100"/><path d="M68 112C100 112 120 100 150 100"/><path d="M68 136C110 136 120 100 150 100"/><path d="M68 160C120 160 120 100 150 100"/></g>
+       <g class="fl"><circle cx="172" cy="100" r="26" fill="#2448ff"/><path d="M162 100h20M176 92l8 8-8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+       <text x="172" y="150" text-anchor="middle" font-family="Geist Mono,monospace" font-size="12" fill="#0b0d12">1 send</text>
+      </svg>
+     </div>
+    </div>
+    <div class="race" id="race">
+     <div class="card lane bad"><header><h3>One at a time</h3><span>how it works today</span></header><div class="tx" id="tx"></div><div class="tally"><div>Signatures<strong id="sigA">0</strong></div><div>Transactions<strong id="txA">0</strong></div><div>Fees paid<strong id="feeA">$0.00</strong></div></div></div>
+     <div class="card lane good"><header><h3>One send</h3><span>with Payloop</span></header><div class="one" id="one"><div class="bundle" id="bundle" aria-hidden="true"></div><div class="done"><div><b>12 people paid</b><span class="mono" style="font-size:12.5px">in one transaction</span></div></div></div><div class="tally"><div>Signatures<strong id="sigB">0</strong></div><div>Transactions<strong id="txB">0</strong></div><div>Fees paid<strong id="feeB">$0.00</strong></div></div></div>
+    </div>
+    <div class="replay rv"><button type="button" id="replay">Run it again</button><span>Same 12 people, same 4,800 USDC.</span></div>
+    <div class="pair three rv">
+     <figure><img src="img/confirm.webp" alt="Confirm payout screen: 4,800 USDC to twelve contributors, network fee $0.42 under a $0.60 ceiling, and a Confirm and ask signers button" loading="lazy" width="2000" height="1250"><figcaption>Before: twelve names and one ceiling, set before any signer is asked.</figcaption></figure>
+     <span class="arw" aria-hidden="true">→</span>
+     <figure><img src="img/sending.webp" alt="Payout sending screen: approved by 3 of 5 signers, sent to the network, confirming" loading="lazy" width="2000" height="1250"><figcaption>During: three of five approve, then one send confirms.</figcaption></figure>
+     <span class="arw" aria-hidden="true">→</span>
+     <figure><img src="img/sent.webp" alt="Payout sent screen: twelve people paid in one transaction, approved by 3 of 5 signers, fee $0.46 under the $0.60 ceiling" loading="lazy" width="2000" height="1250"><figcaption>After: one transaction, one fee, a receipt for the DAO.</figcaption></figure>
+    </div>
+   </section>
+
+   <!-- 10 WALKTHROUGH -->
+   <section class="ch" id="c-walk" data-chap="10 · Walkthrough">
+    <p class="label rv"><b>10</b>Walkthrough</p>
+    <h2 class="split">One bill, start to finish. <span class="g">Scroll through it.</span></h2>
+    <figure class="figwide rv">
+     <img src="img/flow.webp" alt="User flow in three lanes. Member: connect, splits home, new split, agree the fee, status; paying a share goes through wallet ready and fee under ceiling checks, with wrong network, short on ETH and holding for fees as recoverable states. Treasurer: build payout, confirm, three of five approve, fee check, sending, sent. Signer: approve, sign, approval counted." loading="lazy" width="2400" height="1721">
+     <figcaption><span>The map first: three people, one loop. Orange boxes are where a payment can stall, and how it recovers.</span><a href="img/flow.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+    </figure>
+    <div class="walk">
+     <div class="wsteps" id="wsteps">
+      <div class="wstep" data-s="0"><em>Step 01</em><h3>See what you owe</h3><p>Your share, when it's due and one button to pay it, before anything else. Holding and settled bills sit in the same list, each saying why.</p><p class="why"><svg><use href="#info"/></svg><span>Filter counts come from the rows, so "Waiting 1" always means one row.</span></p><img class="wshot" src="img/splits.webp" alt="Splits home" loading="lazy"></div>
+      <div class="wstep" data-s="1"><em>Step 02</em><h3>Agree the fee</h3><p>Today's fee as one number, plus your ceiling. This is the screen the whole product is built around.</p><p class="why"><svg><use href="#info"/></svg><span>"You pay at most" is written out in full, so nobody has to add it up.</span></p><img class="wshot" src="img/fee.webp" alt="Agree the fee" loading="lazy"></div>
+      <div class="wstep" data-s="2"><em>Step 03</em><h3>Pay from your phone</h3><p>Each member gets their share, not the whole bill. The ring shows how much of the rent is already in.</p><p class="why"><svg><use href="#info"/></svg><span>The wallet it pays from and its balance sit right above the button.</span></p><img class="wshot ph" src="img/owe.webp" alt="You owe, on a phone" loading="lazy"></div>
+      <div class="wstep" data-s="3"><em>Step 04</em><h3>Everyone pays</h3><p>Who has paid and when, on a timeline against the due date. The treasurer nudges the rest instead of chasing in a group chat.</p><p class="why"><svg><use href="#info"/></svg><span>It repeats on the 1st. Editing one month never quietly rewrites the others.</span></p><img class="wshot" src="img/status.webp" alt="Split status" loading="lazy"></div>
+     </div>
+     <div class="wdev"><div class="device"><div class="dtop"><b></b><b></b><b></b><span id="wurl">payloop.app/splits</span></div><div class="app"><div class="main" id="wscreen"></div></div></div></div>
+    </div>
+   </section>
+
+   <!-- 11 STATES -->
+   <section class="ch" id="c-states" data-chap="11 · Edge states">
+    <div class="chhead">
+     <div>
+      <p class="label rv"><b>11</b>Edge states</p>
+      <h2 class="split">My design file had two states. <span class="g">The real wallet had more.</span></h2>
+      <p class="intro rv">I prototyped the flow in code. In a design file, a payment is "about to send" or "sent". Running it showed the states in between, and each one needed words that keep people calm while money is in the air.</p>
+     </div>
+     <div class="illo rv" aria-hidden="true">
+      <svg viewBox="0 0 240 200">
+       <g class="fl"><rect x="78" y="14" width="84" height="172" rx="16" fill="#0b0d12"/><rect x="85" y="24" width="70" height="152" rx="10" fill="#fff"/></g>
+       <g class="fl"><rect x="92" y="40" width="56" height="14" rx="7" fill="#eef2ff"/><rect x="92" y="62" width="40" height="14" rx="7" fill="#fff2db"/><rect x="92" y="84" width="50" height="14" rx="7" fill="#fde9e7"/><rect x="92" y="106" width="44" height="14" rx="7" fill="#e3f6ee"/></g>
+       <g class="fl2"><circle cx="186" cy="60" r="20" fill="#fff" stroke="#dcdcd8"/><path d="M186 48a12 12 0 1 1-12 12" fill="none" stroke="#2448ff" stroke-width="4" stroke-linecap="round"/></g>
+       <g class="fl2"><circle cx="52" cy="130" r="18" fill="#fff" stroke="#dcdcd8"/><path d="M52 122v8l5 4" fill="none" stroke="#a86200" stroke-width="3.5" stroke-linecap="round"/></g>
+      </svg>
+     </div>
+    </div>
+    <div class="trio">
+     <figure class="rv"><img src="img/holding.webp" alt="Holding for fees: the network is at $0.84, above the $0.60 ceiling. Options: wait for lower fees, raise the ceiling to $0.90, or cancel." loading="lazy" width="780" height="1688"><figcaption><span class="pill a">Holding for fees</span><h3>The network went above your ceiling</h3><p>"Fees are high right now. We will send when they drop." The key decision from chapter 08, kept: calm words, three choices, nothing sent.</p></figcaption></figure>
+     <figure class="rv" style="--d:.06s"><img src="img/short.webp" alt="Short by a little: USDC covers the share, but the wallet has $0.18 of the $0.39 of ETH the fee needs. Add $1 of ETH, or ask the studio to cover the fee." loading="lazy" width="780" height="1688"><figcaption><span class="pill r">Short by a little</span><h3>Enough USDC, not enough ETH for the fee</h3><p>"You're $0.21 short for the network fee." Show the exact gap before confirming, not after a failed send.</p></figcaption></figure>
+     <figure class="rv" style="--d:.12s"><img src="img/network.webp" alt="Wrong network: the wallet is on Arbitrum, this split pays on Ethereum. Switch to Ethereum, or pay from another wallet." loading="lazy" width="780" height="1688"><figcaption><span class="pill a">Wrong network</span><h3>The wallet is on a different chain</h3><p>"Your wallet is on Arbitrum. This split pays on Ethereum." Name both networks, and say nothing has been sent.</p></figcaption></figure>
+    </div>
+   </section>
+
+   <!-- 12 IDENTITY -->
+   <section class="ch" id="c-brand" data-chap="12 · Identity">
+    <p class="label rv"><b>12</b>Identity</p>
+    <h2 class="split">A name with a loop in it. <span class="g">So the logo is the oo.</span></h2>
+    <p class="intro rv">The first mark was three stacked bars that could belong to any fintech. The new one takes the two o's in the name and links them: the people who pay, the person paid. They're drawn to the same weight as the letters, so the logo is just the word. The rings on their own become the app icon, and the same ring shows progress in the product.</p>
+    <div class="brand">
+     <img class="rv" src="img/logo.webp" alt="The Payloop wordmark, with the two o's drawn as linked rings in ink and blue" loading="lazy" width="1800" height="551">
+     <img class="rv" src="img/logo-build.webp" alt="Construction of the linked rings, and the app icon on ink, blue and white" loading="lazy" width="1800" height="537">
+     <img class="rv" src="img/logo-colour.webp" alt="The wordmark on light, dark, brand blue and in one colour" loading="lazy" width="1800" height="344">
+    </div>
+   </section>
+
+   <!-- 13 CUT -->
+   <section class="ch" id="c-cut" data-chap="13 · What I cut">
+    <div class="chhead">
+     <div>
+      <p class="label rv"><b>13</b>What I cut</p>
+      <h2 class="split">My first draft did everything. <em class="s">This one does less.</em></h2>
+      <p class="intro rv">The first draft had royalty pools, NFT collection balances and an analytics page. None of them help anyone pay a shared bill. <strong>Deleting them was the best design decision in the project.</strong></p>
+     </div>
+     <div class="illo rv" aria-hidden="true">
+      <svg viewBox="0 0 240 200">
+       <path d="M20 120h200" stroke="#0b0d12" stroke-width="3" stroke-dasharray="8 8"/>
+       <g class="fl" style="transform-origin:120px 110px"><circle cx="82" cy="70" r="18" fill="none" stroke="#2448ff" stroke-width="8"/><circle cx="82" cy="150" r="18" fill="none" stroke="#2448ff" stroke-width="8"/><path d="M96 82l90 52M96 138l90-52" stroke="#0b0d12" stroke-width="10" stroke-linecap="round"/><circle cx="128" cy="110" r="5" fill="#fff"/></g>
+      </svg>
+     </div>
+    </div>
+    <div class="cut">
+     <div class="cutrow"><h3><span>Royalty pools for NFT collections</span></h3><p>A different user with a different job. It made the dashboard harder to read for the people splitting rent.</p><span class="pill">Later, maybe</span></div>
+     <div class="cutrow"><h3><span>The analytics dashboard</span></h3><p>Charts answer "what happened?" Nobody I talked to was stuck on that. They were stuck on "what's next?"</p><span class="pill">Cut</span></div>
+     <div class="cutrow"><h3><span>Every chain on day one</span></h3><p>One network done well beats five done loosely. Wrong-network mistakes were already the hardest state to design.</p><span class="pill">Later</span></div>
+     <div class="cutrow"><h3><span>Push and pull split modes</span></h3><p>Two ways to do one thing, and a choice to explain on every bill. Members paying their own share covers both.</p><span class="pill">Merged</span></div>
+    </div>
+   </section>
+
+   <!-- 13 MEASURE -->
+   <section class="ch" id="c-measure" data-chap="14 · Measuring success">
+    <p class="label rv"><b>14</b>Measuring success</p>
+    <h2 class="split">Before launch. <em class="s">What I would measure.</em></h2>
+    <p class="intro rv">Payloop hasn't shipped to teams yet. These are the numbers I'd watch from day one, and what good would look like.</p>
+    <div class="card north rv"><span class="ic"><svg><use href="#i-star"/></svg></span><div><small>North star</small><p>Every shared bill paid on time, at a fee the payer agreed to, without anyone asking "who owes what?"</p></div></div>
+    <div class="mgrid">
+     <div class="card mcard rv"><span class="ic g"><svg><use href="#i-target"/></svg></span><h3>Paid on time</h3><p>Splits fully settled by their due date.</p><svg class="spark" viewBox="0 0 200 46" aria-hidden="true"><path d="M0 38 C40 34 70 30 100 22 S170 10 200 6"/></svg><p class="tgt"><span>Unit</span><b>% of splits</b></p></div>
+     <div class="card mcard rv" style="--d:.08s"><span class="ic"><svg><use href="#i-shield"/></svg></span><h3>No fee surprises</h3><p>Payments sent above the agreed ceiling.</p><svg class="spark" viewBox="0 0 200 46" aria-hidden="true"><path d="M0 40 L200 40"/></svg><p class="tgt"><span>Target</span><b>0, always</b></p></div>
+     <div class="card mcard rv" style="--d:.16s"><span class="ic a"><svg><use href="#i-timer"/></svg></span><h3>Payday time</h3><p>From "start payout" to sent, for 12 people.</p><svg class="spark" viewBox="0 0 200 46" aria-hidden="true"><path d="M0 8 C50 12 80 22 110 30 S170 38 200 40"/></svg><p class="tgt"><span>Unit</span><b>minutes</b></p></div>
+    </div>
+    <p class="cap rv">Dashed lines show the direction I'd hope for, not data.</p>
+   </section>
+
+   <!-- 14 REFLECTION -->
+   <section class="ch" id="c-reflect" data-chap="15 · Reflection">
+    <p class="label rv"><b>15</b>Reflection</p>
+    <h2 class="split">Three things <span class="g">I'd tell myself at the start.</span></h2>
+    <ol class="learn rv">
+     <li><div>Listen for pain, not for features.<span>Half the asks were solutions in disguise. The useful ones described a cost someone had already paid.</span></div></li>
+     <li><div>Promise only what you can keep.<span>"Locked fee" sounded better. "Never above your ceiling" is the one the product can actually honour.</span></div></li>
+     <li><div>Build early to find the missing states.<span>The wallet states never showed up in my design files. They showed up the first time I ran the app.</span></div></li>
+    </ol>
+    <div class="card next2 rv"><h3>What I'd do next</h3><ul><li>Run structured sessions with five treasurers, and test the fee ceiling screen first.</li><li>Build the cut-down scope in this case study as a real product.</li><li>Test whether agreeing the fee up front really makes signers approve faster.</li></ul></div>
+   </section>
+  </div>
+ </div>
+</div>
+
+<div class="close">
+ <div class="wrap">
+  <p class="big split">Everywhere else, you see the price <em class="s">before</em> you pay. Payloop brings crypto up to that standard.</p>
+  <p class="subl rv">That's the whole idea. Everything else on this page serves it.</p>
+  <div class="next rv"><a href="https://nikhilkrishnam.framer.website/unblock"><div><small>Next case study</small><h3>Unblock · The evidence layer for B2B invoice disputes</h3></div><span class="arr" aria-hidden="true">→</span></a></div>
+ </div>
+</div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 Nikhil Krishna</span>
+  <nav aria-label="Elsewhere"><a href="https://linkedin.com/in/nikhil-krishna-2321701b2" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:nikhilmadhusoodanan@gmail.com">Email</a><a href="https://www.behance.net/nikhilmadh849c" target="_blank" rel="noopener">Behance</a><a href="/#works">All work</a></nav>
+ </div>
+</footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const money=v=>'$'+v.toFixed(2);
+
+/* headings split into words */
+$$('.split').forEach(el=>{
+ el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
+ let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');const s=document.createElement('span');s.textContent=t;s.style.setProperty('--i',i++);w.appendChild(s);f.appendChild(w)});c.replaceWith(f)}
+  else if(c.nodeType===1)walk(c)})};walk(el)});
+
+/* benchmark matrix, as read from the 2025 benchmark */
+const cols=['Payloop','Superfluid','Sablier','Conshift'];
+const feats=[['Wallet-based onboarding',[1,0,0,1]],['Push and pull splits',[1,1,1,1]],['Recurring splits',[1,0,0,1]],['Royalty splits (NFT, DAO)',[1,0,0,0]],['Safe multisig for DAOs',[1,1,1,1]],['Wallet balance visibility',[1,0,0,0],1],['Readable names (ENS)',[1,0,0,0],1],['Help understanding payments',[1,0,0,0],1],['Accessible dark mode',[1,0,0,0]]];
+let k=0;
+$('#matrix').innerHTML=`<table><caption class="sr" style="position:absolute;left:-9999px">Feature benchmark: Payloop compared with Superfluid, Sablier and Conshift</caption><thead><tr><th scope="col">Feature</th>${cols.map((c,i)=>`<th scope="col" class="${i?'':'me'}">${c}</th>`).join('')}</tr></thead><tbody>${feats.map(f=>`<tr class="${f[2]?'hl':''}"><td>${f[0]}</td>${f[1].map((v,i)=>`<td class="${i?'':'me'}"><span class="${v?'yes':'nope'}" style="--k:${k++}" aria-label="${v?'Yes':'No'}"><svg aria-hidden="true"><use href="#${v?'tick':'cross'}"/></svg></span></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.split:not(#punch),.cutrow,#journey,#gantt,#matrix').forEach(el=>reduce?el.classList.add('v'):io.observe(el));
+
+/* chapter stepper: desktop list + mobile chips */
+const chapters=$$('.ch');
+const tocm=$('#tocm');
+tocm.innerHTML=chapters.map(c=>`<a href="#${c.id}">${c.dataset.chap.replace(/^\d+ · /,'')}</a>`).join('');
+const items=$$('#toc .item'),chips=$$('#tocm a'),grps=$$('#toc .grp');
+let active=-1;
+function setActive(i){if(i===active)return;active=i;
+ items.forEach((a,k)=>{a.classList.toggle('on',k===i);a.classList.toggle('done',k<i);if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+ chips.forEach((a,k)=>a.classList.toggle('on',k===i));
+ if(chips[i]&&tocm.offsetParent){const c=chips[i];tocm.scrollTo({left:c.offsetLeft-20,behavior:reduce?'auto':'smooth'})}
+ grps.forEach(g=>{const its=[...g.querySelectorAll('.item')];const last=its.findLastIndex?its.findLastIndex(a=>a.classList.contains('on')||a.classList.contains('done')):-1;const bar=g.querySelector('i');if(last<0){bar.style.height='0'}else{const a=its[last];bar.style.height=(a.offsetTop+a.offsetHeight/2-6)+'px'}})}
+
+/* bar: progress, chapter, colour */
+const bar=$('#bar'),prog=$('#prog'),chap=$('#chap'),chs=$$('[data-chap]'),darks=$$('.cold,[data-dark]');
+function onScroll(){const h=document.documentElement;prog.style.width=(100*scrollY/Math.max(1,h.scrollHeight-innerHeight))+'%';
+ let cur='';for(const c of chs){if(c.getBoundingClientRect().top<140)cur=c.dataset.chap}chap.textContent=cur;
+ let ai=-1;chapters.forEach((c,i)=>{if(c.getBoundingClientRect().top<innerHeight*.4)ai=i});setActive(ai);
+ const overDark=darks.some(d=>{const r=d.getBoundingClientRect();return r.top<33&&r.bottom>33&&r.left<40});
+ bar.classList.toggle('dk',overDark);bar.classList.toggle('s',!overDark&&scrollY>40)}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* cold open */
+(async()=>{const rows=$$('#log div'),fee=$('#coldFee'),punch=$('#punch');
+ if(reduce){rows.forEach(r=>r.classList.add('on'));fee.textContent='fee $2.90';punch.classList.add('v');return}
+ await wait(350);
+ for(let k=0;k<rows.length;k++){rows[k].classList.add('on');
+  if(k===2){await wait(350);const t0=performance.now();await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-p,3);fee.textContent='fee '+money(.38+(2.90-.38)*e);p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+  await wait(k===2?450:700)}
+ punch.classList.add('v')})();
+
+/* app screens, shared by the hero and the walkthrough */
+const ppl=[['AS','Asha','#2448ff'],['RM','Rahul','#0f8a5f'],['JO','Jo','#b4540f'],['NK','You','#0b0d12']];
+const rws=st=>`<div class="rows">${ppl.map((p,i)=>`<div class="row"><span class="av" style="background:${p[2]}">${p[0]}</span><span>${p[1]}</span><span class="v">310.00</span>${st?st(i):''}</div>`).join('')}</div>`;
+const shot=(f,alt)=>`<img class="shot screen-in" src="img/${f}.webp" alt="${alt}" width="2000" height="1250">`;
+const phone=(f,alt)=>`<div class="phonebox screen-in"><img src="img/${f}.webp" alt="${alt}" width="780" height="1688"></div>`;
+const HS=[[shot('splits','Splits home: you owe 310.00 with a Pay my share button, network fee $0.42 under the $0.60 ceiling, and four bills with who has paid'),'payloop.app/splits'],
+ [shot('fee','Agree the fee: network fee now $0.46, your ceiling $0.60, your share at most 310 plus $0.60'),'payloop.app/splits/new/fee'],
+ [shot('status','Split status: 2 of 4 paid, Asha and Rahul paid, Jo and you still to pay, with a timeline to the due date'),'payloop.app/splits/studio-rent'],
+ [shot('sent','Payout sent: twelve people paid in one transaction'),'payloop.app/payouts/0412']];
+const WS=[HS[0],HS[1],[phone('owe','You owe 310.00 on a phone, with the rent 2 of 4 paid and a Pay my share button'),'payloop.app'],HS[2]];
+
+/* hero stepper */
+const screen=$('#screen'),stepsEl=$('#steps'),steps=$$('#steps .step');let si=0,timer=null,held=false;
+function show(i){si=i;screen.innerHTML=HS[i][0];$('#durl').textContent=HS[i][1];steps.forEach((s,k)=>{s.classList.remove('on');void s.offsetWidth;s.classList.toggle('on',k===i);s.classList.toggle('done',k<i);s.setAttribute('aria-selected',k===i)});
+ clearTimeout(timer);if(!held&&!reduce)timer=setTimeout(()=>show((si+1)%HS.length),4200)}
+steps.forEach((s,i)=>s.addEventListener('click',()=>{held=true;stepsEl.classList.add('held');show(i)}));
+if(reduce){held=true;stepsEl.classList.add('held')}show(0);
+
+/* walkthrough: sticky screen follows the step in view */
+const wscreen=$('#wscreen'),wsteps=$$('.wstep');let wi=-1;
+const showW=i=>{if(i===wi)return;wi=i;wscreen.innerHTML=WS[i][0];$("#wurl").textContent=WS[i][1];wsteps.forEach((s,k)=>s.classList.toggle('on',k===i))};
+showW(0);
+const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)showW(+e.target.dataset.s)}),{rootMargin:'-45% 0px -45% 0px'});wsteps.forEach(s=>wio.observe(s));
+
+/* ten asks, FLIP sort */
+const asks=[
+ ['Treasurer','Gas changes between approve and send. We overpay.',1,'A cost already paid. Became the fee ceiling.',-1.2],
+ ['Investor','Launch a token first.',0,'A business idea, not a payment problem.',1.4],
+ ['DAO ops','Paying 12 contributors takes 12 transactions.',1,'Real, repeated effort. Became one-send payouts.',.8],
+ ['Advisor','Support every chain on day one.',0,'Breadth before the core works. One network first.',-1.6],
+ ['Member','I never know what I owe until someone asks.',1,'Became the "you owe" card, with a due date.',1.1],
+ ['Growth','Give every payer an NFT badge.',0,'A reward nobody asked for.',-.6],
+ ['Founder','Rent is the same every month. Why split it again?',1,'Became repeating splits.',1.7],
+ ['Friend','Make it look like a trading terminal.',0,'A style, and the wrong one for paying rent.',-1.1],
+ ['Member','Which wallet is this coming from?',1,'Became "Pay from" on every payment.',.5],
+ ['Someone','Add a chatbot. Everyone has one.',0,'A trend, not a need.',-1.4]];
+const asksEl=$('#asks'),keep=$('#asks .keep'),later=$('#asks .later');
+const cards=asks.map((a,i)=>{const d=document.createElement('div');d.className='ask';d.style.setProperty('--rot',a[4]+'deg');d.dataset.k=a[2];d.innerHTML=`<small><span>${a[0]}</span><span class="mono">#${String(i+1).padStart(2,'0')}</span></small><q>${a[1]}</q><span class="why">${a[3]}</span>`;return d});
+const placeMixed=()=>cards.forEach((c,i)=>(i%2?later:keep).appendChild(c));
+const placeSorted=()=>{cards.filter(c=>c.dataset.k==='1').forEach(c=>keep.appendChild(c));cards.filter(c=>c.dataset.k==='0').forEach(c=>later.appendChild(c))};
+placeMixed();
+let sorted=false;
+$('#sort').addEventListener('click',()=>{
+ const first=new Map(cards.map(c=>[c,c.getBoundingClientRect()]));
+ sorted=!sorted;asksEl.classList.toggle('mixed',!sorted);sorted?placeSorted():placeMixed();
+ $('#sortlbl').textContent=sorted?'Mix them back up':'Sort them the way I did';
+ $('#sorthint').textContent=sorted?'Five became the product. Five became things I said no to.':'Press it. Each card gets a reason.';
+ if(reduce)return;
+ cards.forEach((c,i)=>{const a=first.get(c),b=c.getBoundingClientRect();
+  c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) rotate(${sorted?asks[i][4]:0}deg)`},{transform:`translate(0,0) rotate(${sorted?0:asks[i][4]}deg)`}],{duration:800,delay:i*40,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})})});
+
+/* live fee simulator */
+const W=560,H=230,N=70,MAX=1.4,yOf=v=>H-14-(v/MAX)*(H-28);
+const line=$('#line'),area=$('#area'),ceilL=$('#ceil'),ceilT=$('#ceilT'),dot=$('#dot'),over=$('#over');
+const ceilR=$('#ceilR'),ceilO=$('#ceilO'),ceilC=$('#ceilC'),statusEl=$('#status'),events=$('#events'),nowFee=$('#nowFee'),sentN=$('#sentN');
+let data=[],cur=.42,ceil=.6,running=true,phase='ready',sent=0,okRun=0,cool=0,n=1,lastSent=0,wasHold=false;
+const stepFee=x=>{let t=x+(Math.random()-.5)*.11+(.42-x)*.09;if(Math.random()<.04)t+=.35+Math.random()*.35;return Math.max(.16,Math.min(1.32,t))};
+for(let i=0;i<N;i++){cur=stepFee(cur);data.push(cur)}
+data[N-1]=.42;
+function draw(){const dx=W/(N-1),pts=data.map((d,i)=>[i*dx,yOf(d)]);
+ const p='M'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L');line.setAttribute('d',p);area.setAttribute('d',p+`L${W},${H}L0,${H}Z`);
+ const cy=yOf(ceil);ceilL.setAttribute('y1',cy);ceilL.setAttribute('y2',cy);ceilT.setAttribute('y',cy-8);over.setAttribute('height',Math.max(0,cy));
+ const last=pts[N-1];dot.setAttribute('cx',last[0]);dot.setAttribute('cy',last[1]);
+ const v=data[N-1];nowFee.textContent=money(v);dot.setAttribute('fill',v>ceil?'#ff8a7e':'#9be7c4')}
+function setStatus(){const v=data[N-1];
+ if(phase==='sent'){statusEl.className='status ok';statusEl.innerHTML=`<svg><use href="#ok"/></svg><span><b>Sent at ${money(lastSent)}</b>All 12 paid in one transaction. The next payout queues in a moment.</span>`}
+ else if(v<=ceil){statusEl.className='status ok';statusEl.innerHTML=`<svg><use href="#ok"/></svg><span><b>Ready to send at ${money(v)}</b>That's under your ${money(ceil)} ceiling.</span>`}
+ else{statusEl.className='status wait';statusEl.innerHTML=`<svg><use href="#clock"/></svg><span><b>Holding. The network is at ${money(v)}</b>That's above the ${money(ceil)} you agreed. We'll send when it drops, or you can raise the ceiling or cancel.</span>`}}
+function log(html){const d=document.createElement('div');d.className='ev';d.innerHTML=html;events.prepend(d);while(events.children.length>4)events.lastChild.remove()}
+function tick(){const prev=data[N-1];data.shift();data.push(stepFee(prev));const v=data[N-1];
+ if(phase==='sent'){if(--cool<=0){phase='ready';n++}}
+ else if(v>ceil){okRun=0;if(!wasHold){log(`<span>Payout #${n}</span><span class="w">held at ${money(v)}</span>`);wasHold=true}}
+ else if(++okRun>=5){phase='sent';lastSent=v;sent++;sentN.textContent=sent;okRun=0;cool=7;wasHold=false;log(`<span>Payout #${n}</span><span class="ok">sent at ${money(v)}</span>`)}
+ draw();setStatus()}
+ceilR.addEventListener('input',()=>{ceil=+ceilR.value;ceilO.textContent=money(ceil);ceilC.textContent=money(ceil);draw();if(phase!=='sent')setStatus()});
+let simT=null,simVisible=false;
+const runSim=()=>{clearInterval(simT);if(simVisible&&running&&!reduce)simT=setInterval(tick,420)};
+new IntersectionObserver(es=>es.forEach(e=>{simVisible=e.isIntersecting;runSim()}),{threshold:.15}).observe($('#c-decision'));
+$('#pause').addEventListener('click',e=>{running=!running;e.currentTarget.textContent=running?'Pause':'Play';runSim()});
+if(reduce)$('#pause').hidden=true;
+draw();setStatus();
+
+/* 12 vs 1 race */
+const names=['Asha','Rahul','Jo','Mei','Tomás','Ife','Lena','Omar','Priya','Sam','Kofi','Yuki'];
+const fees=[.38,.44,.41,.52,.61,.47,.39,.58,.43,.49,.36,.55];
+const tx=$('#tx'),bundle=$('#bundle'),one=$('#one');
+const resetTx=()=>{tx.innerHTML=names.map(n=>`<div><span>${n}</span><span>400 USDC</span></div>`).join('')};
+resetTx();bundle.innerHTML=Array.from({length:12},(_,k)=>`<i style="--k:${k}"></i>`).join('');
+let raceId=0;
+function countTo(el,to,ms){const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/ms);el.textContent=money(to*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+async function race(){const id=++raceId;resetTx();const rowsA=[...tx.children];one.classList.remove('go','sent');
+ ['sigA','txA','sigB','txB'].forEach(k=>$('#'+k).textContent='0');$('#feeA').textContent='$0.00';$('#feeB').textContent='$0.00';
+ if(reduce){rowsA.forEach((r,i)=>{r.classList.add('sent');r.lastChild.textContent='fee '+money(fees[i])});$('#sigA').textContent='12';$('#txA').textContent='12';$('#feeA').textContent=money(fees.reduce((a,b)=>a+b));one.classList.add('go','sent');$('#sigB').textContent='1';$('#txB').textContent='1';$('#feeB').textContent='$0.52';return}
+ await wait(400);
+ (async()=>{await wait(700);if(id!==raceId)return;one.classList.add('go');$('#sigB').textContent='1';await wait(1100);if(id!==raceId)return;one.classList.add('sent');$('#txB').textContent='1';countTo($('#feeB'),.52,500)})();
+ let total=0;for(let i=0;i<12;i++){await wait(520);if(id!==raceId)return;rowsA[i].classList.add('sent');rowsA[i].lastChild.textContent='fee '+money(fees[i]);total+=fees[i];$('#sigA').textContent=i+1;$('#txA').textContent=i+1;$('#feeA').textContent=money(total)}}
+let raced=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!raced){raced=true;race()}}),{threshold:.35}).observe($('#race'));
+$('#replay').addEventListener('click',race);
+})();
+
+(()=>{const v=document.getElementById('film');if(!v||!('IntersectionObserver' in window))return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.45}).observe(v)})();
+</script>
+</body>
+</html>
