@@ -1189,56 +1189,5 @@ function frame(t){if(lenis)lenis.raf(t);cordStep();
 requestAnimationFrame(frame);
 }
 </script>
-<script>
-/* fireflies: they glow in when night mode turns on, and drift up and fade out when it turns off */
-(()=>{
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const cv=document.createElement('canvas');cv.className='ff';cv.setAttribute('aria-hidden','true');
-  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;';
-  document.body.appendChild(cv);
-  const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,flies=[],raf=0,last=0;
-  // one soft glow drawn once and reused for every firefly
-  const glow=document.createElement('canvas');glow.width=glow.height=64;
-  {const g=glow.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
-   r.addColorStop(0,'rgba(255,250,205,1)');r.addColorStop(.12,'rgba(244,255,150,.95)');r.addColorStop(.35,'rgba(214,255,110,.35)');r.addColorStop(1,'rgba(190,255,90,0)');
-   g.fillStyle=r;g.fillRect(0,0,64,64)}
-  // a warmer amber version, so they stay visible against the light page while they fly away
-  const glowDay=document.createElement('canvas');glowDay.width=glowDay.height=64;
-  {const g=glowDay.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
-   r.addColorStop(0,'rgba(255,236,150,1)');r.addColorStop(.14,'rgba(246,190,50,.95)');r.addColorStop(.4,'rgba(240,170,40,.28)');r.addColorStop(1,'rgba(240,170,40,0)');
-   g.fillStyle=r;g.fillRect(0,0,64,64)}
-  const isNight=()=>document.documentElement.classList.contains('night');
-  let target=isNight()?1:0;
-  const make=()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28,s:.18+Math.random()*.32,turn:(Math.random()-.5)*.02,
-    size:4+Math.random()*4,ph:Math.random()*6.28,bl:.6+Math.random()*1.1,lv:0,delay:Math.random()*1.4,out:.5+Math.random()*2.2,rise:0});
-  function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    const n=Math.round(Math.min(12,Math.max(5,W*H/110000)));while(flies.length<n)flies.push(make());flies.length=n}
-  size();addEventListener('resize',size,{passive:true});
-  let t0=performance.now(),since=0;
-  function frame(now){
-    const dt=Math.min(.05,(now-(last||now))/1000);last=now;since+=dt;
-    ctx.clearRect(0,0,W,H);let any=false;
-    for(const f of flies){
-      // each one fades on its own timetable, so they appear and leave one by one
-      if(target){f.rise=0;if(since>f.delay)f.lv=Math.min(1,f.lv+dt/1.2)}
-      else if(since>f.out*.6){f.lv=Math.max(0,f.lv-dt/f.out);f.rise=Math.min(1,f.rise+dt*.6)}
-      if(f.lv<=0){if(!target){f.x=Math.random()*W;f.y=Math.random()*H}continue}
-      any=true;
-      f.turn+=(Math.random()-.5)*.004;f.turn*=.985;f.a+=f.turn;
-      f.x+=Math.cos(f.a)*f.s*60*dt;f.y+=(Math.sin(f.a)*f.s-f.rise*.9)*60*dt;
-      if(f.x<-30)f.x=W+30;if(f.x>W+30)f.x=-30;if(f.y<-30)f.y=H+30;if(f.y>H+30)f.y=-30;
-      const blink=.45+.55*Math.pow(.5+.5*Math.sin(now/1000*f.bl*2.4+f.ph),2.2);
-      const s=f.size*(.8+.35*blink);
-      ctx.globalAlpha=f.lv*blink*.75;ctx.drawImage(target||isNight()?glow:glowDay,f.x-s,f.y-s,s*2,s*2);
-    }
-    ctx.globalAlpha=1;
-    raf=(any||target)?requestAnimationFrame(frame):0;if(!raf){last=0;ctx.clearRect(0,0,W,H)}
-  }
-  function set(){const n=isNight()?1:0;if(n===target&&raf)return;target=n;since=0;if(!raf&&(target||flies.some(f=>f.lv>0))){last=0;raf=requestAnimationFrame(frame)}}
-  new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(target||flies.some(f=>f.lv>0)){last=0;raf=requestAnimationFrame(frame)}});
-  if(target){flies.forEach(f=>f.delay=Math.random()*.6);raf=requestAnimationFrame(frame)}
-})();
-</script>
 </body>
 </html>
