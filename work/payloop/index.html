@@ -921,9 +921,9 @@ footer a:hover{color:var(--ink)}
     </div>
     <div class="replay rv"><button type="button" id="replay">Run it again</button><span>Same 12 people, same 4,800 USDC.</span></div>
     <div class="pair rv">
-     <figure><img src="img/confirm.webp" alt="Confirm payout screen: 4,800 USDC to twelve contributors, network fee $0.42 under a $0.60 ceiling, one Confirm and send button" loading="lazy" width="2000" height="1250"><figcaption>Before: twelve names, one fee, agreed before anyone signs.</figcaption></figure>
+     <figure><img src="img/confirm.webp" alt="Confirm payout screen: 4,800 USDC to twelve contributors, network fee $0.42 under a $0.60 ceiling, and a Confirm and ask signers button" loading="lazy" width="2000" height="1250"><figcaption>Before: twelve names and one ceiling, set before any signer is asked.</figcaption></figure>
      <span class="arw" aria-hidden="true">→</span>
-     <figure><img src="img/sent.webp" alt="Payout sent screen: twelve people paid in one transaction, fee $0.46 under the $0.60 ceiling" loading="lazy" width="2000" height="1250"><figcaption>After: one transaction, one fee, a receipt for the DAO.</figcaption></figure>
+     <figure><img src="img/sent.webp" alt="Payout sent screen: twelve people paid in one transaction, approved by 3 of 5 signers, fee $0.46 under the $0.60 ceiling" loading="lazy" width="2000" height="1250"><figcaption>After: one transaction, one fee, a receipt for the DAO.</figcaption></figure>
     </div>
    </section>
 
@@ -1110,7 +1110,7 @@ const rws=st=>`<div class="rows">${ppl.map((p,i)=>`<div class="row"><span class=
 const shot=(f,alt)=>`<img class="shot screen-in" src="img/${f}.webp" alt="${alt}" width="2000" height="1250">`;
 const phone=(f,alt)=>`<div class="phonebox screen-in"><img src="img/${f}.webp" alt="${alt}" width="780" height="1688"></div>`;
 const HS=[[shot('splits','Splits home: you owe 310.00 with a Pay my share button, network fee $0.42 under the $0.60 ceiling, and four bills with who has paid'),'payloop.app/splits'],
- [shot('fee','Agree the fee: network fee now $0.46, your ceiling $0.60, you pay at most 1,240 plus $0.60'),'payloop.app/splits/new/fee'],
+ [shot('fee','Agree the fee: network fee now $0.46, your ceiling $0.60, your share at most 310 plus $0.60'),'payloop.app/splits/new/fee'],
  [shot('status','Split status: 2 of 4 paid, Asha and Rahul paid, Jo and you still to pay, with a timeline to the due date'),'payloop.app/splits/studio-rent'],
  [shot('sent','Payout sent: twelve people paid in one transaction'),'payloop.app/payouts/0412']];
 const WS=[HS[0],HS[1],[phone('owe','You owe 310.00 on a phone, with the rent 2 of 4 paid and a Pay my share button'),'payloop.app'],HS[2]];
