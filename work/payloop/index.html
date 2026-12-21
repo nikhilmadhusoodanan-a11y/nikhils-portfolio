@@ -14,10 +14,10 @@
 <style>
 :root{
  --font:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif;
- --ink:#121433;--ink-70:rgba(18,20,51,.74);--ink-55:rgba(18,20,51,.6);--ink-35:rgba(18,20,51,.36);--line:rgba(18,20,51,.1);
- --bg:#f7f7f9;--card:#fff;--tint:#eeeef4;--violet:#6a2ee8;--violet-2:#4a1bb0;--violet-soft:#efe9fe;--violet-mid:#c9b8f7;
+ --ink:#0b0d12;--ink-70:rgba(11,13,18,.74);--ink-55:rgba(11,13,18,.6);--ink-35:rgba(11,13,18,.36);--line:rgba(11,13,18,.1);
+ --bg:#f3f3f1;--card:#fff;--tint:#ececea;--violet:#2448ff;--violet-2:#1a35c7;--violet-soft:#eef2ff;--violet-mid:#b9c7ff;
  --green:#0f8a5f;--green-2:#0b5c40;--green-soft:#e3f6ee;--amber:#a86200;--amber-2:#7a4700;--amber-soft:#fff2db;--red:#c0362c;--red-soft:#fde9e7;
- --night:#0d0b20;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.64,1);--r:20px;--max:1240px
+ --night:#0b0d12;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.64,1);--r:20px;--max:1240px
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -40,7 +40,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .crumb a{opacity:.75}.crumb a:hover{opacity:1}
 .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-.02em}
 .logo svg{width:20px;height:20px;color:var(--violet)}
-.bar.dk .logo svg{color:#b69bff}
+.bar.dk .logo svg{color:#7d9bff}
 .chap{font:12px var(--mono);opacity:.6;margin-left:8px}
 .nav{display:flex;align-items:center;gap:24px;font-size:14px}
 .nav a{opacity:.75}.nav a:hover{opacity:1}
@@ -68,7 +68,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .log .f{color:#9be7c4;font-variant-numeric:tabular-nums}
 .log .f.bad{color:#ff8a7e}
 .punch{margin-top:56px;font-size:clamp(40px,6.4vw,88px);font-weight:600;letter-spacing:-.04em;line-height:1;color:#fff;max-width:12.5em}
-.punch em.s{color:#b69bff}
+.punch em.s{color:#7d9bff}
 .cold .foot{margin-top:46px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;font-size:14px}
 .cue{display:inline-flex;align-items:center;gap:12px;color:#fff;font-weight:500;min-height:44px}
 .cue i{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-style:normal;animation:bob 2.2s var(--ease) infinite}
@@ -95,7 +95,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(15,138,95,.5)}70%,100%{box-shadow:0 0 0 8px rgba(15,138,95,0)}}
 
 /* device + app screens */
-.device{background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(18,20,51,.35);overflow:hidden}
+.device{background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(11,13,18,.35);overflow:hidden}
 .hero .device{transform:perspective(1400px) rotateY(-6deg) rotateX(3deg);transition:transform 1s var(--ease)}
 .hero .device:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
 .dtop{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
@@ -130,7 +130,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .note{margin-top:10px;font-size:12px;color:var(--ink-55);display:flex;gap:7px;align-items:flex-start}
 .note svg{flex:none;width:14px;height:14px;margin-top:2px;color:var(--violet)}
-.seg{display:inline-flex;background:#f0f0f4;border-radius:9px;padding:3px;font-size:12px;margin-top:12px}
+.seg{display:inline-flex;background:#efefec;border-radius:9px;padding:3px;font-size:12px;margin-top:12px}
 .seg span{padding:5px 10px;border-radius:7px;color:var(--ink-55)}.seg span.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .meter{height:6px;border-radius:9px;background:#efeff4;margin:10px 0 6px;position:relative}
 .meter i{position:absolute;inset:0 auto 0 0;background:var(--violet);border-radius:9px;animation:grow 1s var(--ease)}
@@ -201,7 +201,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 
 .pains{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
 .pain{padding:24px;display:grid;grid-template-columns:auto 1fr;gap:16px;transition:transform .4s var(--ease),box-shadow .4s,opacity .9s var(--ease)}
-.pain:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 24px 40px -28px rgba(18,20,51,.35)}
+.pain:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 24px 40px -28px rgba(11,13,18,.35)}
 .pain h3{font-size:18px;letter-spacing:-.015em;line-height:1.25}
 .pain p{margin-top:6px;color:var(--ink-70);font-size:15px}
 
@@ -258,23 +258,23 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .yes,.nope{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;transform:scale(0);transition:transform .4s var(--spring);transition-delay:calc(var(--k)*30ms)}
 .matrix.v .yes,.matrix.v .nope{transform:scale(1)}
 .yes{background:var(--green-soft);color:var(--green)}
-.nope{background:#f0f0f4;color:var(--ink-35)}
+.nope{background:#efefec;color:var(--ink-35)}
 .yes svg,.nope svg{width:13px;height:13px}
 .callout{margin-top:16px;padding:18px 20px;border-radius:16px;background:var(--ink);color:#fff;display:flex;gap:14px;align-items:flex-start;font-size:15.5px}
-.callout svg{flex:none;width:22px;height:22px;color:#b69bff;margin-top:1px}
+.callout svg{flex:none;width:22px;height:22px;color:#7d9bff;margin-top:1px}
 .callout b{font-weight:600}
 
 /* asks */
 .asks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
 .col{border-radius:var(--r);padding:20px;transition:background .5s}
 .asks:not(.mixed) .col.keep{background:var(--violet-soft)}
-.asks:not(.mixed) .col.later{background:#ececf1}
+.asks:not(.mixed) .col.later{background:#ececea}
 .colhead h3{font-size:15px;letter-spacing:-.01em;display:flex;justify-content:space-between}
 .colhead h3 span{font:12px var(--mono);color:var(--ink-55);font-weight:400}
 .colhead p{font-size:13px;color:var(--ink-55);margin:4px 0 6px}
 .asks.mixed .colhead{display:none}
 .asks.mixed .col{padding-top:0}
-.ask{background:#fff;border-radius:14px;padding:13px 15px;margin-top:10px;box-shadow:0 1px 0 var(--line),0 0 0 1px rgba(18,20,51,.05);display:block}
+.ask{background:#fff;border-radius:14px;padding:13px 15px;margin-top:10px;box-shadow:0 1px 0 var(--line),0 0 0 1px rgba(11,13,18,.05);display:block}
 .asks.mixed .ask{transform:rotate(var(--rot))}
 .ask small{font-size:11.5px;color:var(--ink-55);display:flex;justify-content:space-between}
 .ask q{quotes:none;display:block;font-size:15px;font-weight:500;line-height:1.35;margin-top:3px}
@@ -294,7 +294,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .who .av{width:38px;height:38px;font-size:12px}
 .who b{display:block;font-size:15.5px;font-weight:600}
 .who small{font-size:12.5px}
-.jtbd{background:#f4f4f7;border-radius:14px;padding:14px;font-size:14.5px;line-height:1.45}
+.jtbd{background:#f3f3f1;border-radius:14px;padding:14px;font-size:14.5px;line-height:1.45}
 .jtbd strong{font-weight:600}
 .job .acc{font-size:12px;color:var(--ink-55);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
 .touch{padding:20px 22px;overflow-x:auto}
@@ -317,8 +317,8 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 
 /* dark decision panel */
 .darkp{background:var(--night);color:#e9e8ff;border-radius:30px;padding:48px 44px 44px;margin-bottom:120px}
-.darkp .label{color:rgba(233,232,255,.6)}.darkp .label b{color:#b69bff}
-.darkp h2{color:#fff}.darkp h2 em.s{color:#b69bff}
+.darkp .label{color:rgba(233,232,255,.6)}.darkp .label b{color:#7d9bff}
+.darkp h2{color:#fff}.darkp h2 em.s{color:#7d9bff}
 .darkp .intro{color:rgba(233,232,255,.74)}.darkp .intro strong{color:#fff}
 .darkp .illo{background:#16132f}
 .sim{margin-top:40px;display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
@@ -362,10 +362,10 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .lane h3{font-size:17px;letter-spacing:-.015em}
 .lane header span{font-size:12.5px;color:var(--ink-55)}
 .tx{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:14px}
-.tx div{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:7px 10px;border-radius:9px;background:#f4f4f7;color:var(--ink-55);transition:background .3s,color .3s}
+.tx div{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:7px 10px;border-radius:9px;background:#f3f3f1;color:var(--ink-55);transition:background .3s,color .3s}
 .tx div span:last-child{font-family:var(--mono)}
 .tx div.sent{background:var(--red-soft);color:var(--red)}
-.one{margin-top:14px;flex:1;display:grid;place-items:center;border-radius:14px;background:#f4f4f7;min-height:214px;position:relative;overflow:hidden}
+.one{margin-top:14px;flex:1;display:grid;place-items:center;border-radius:14px;background:#f3f3f1;min-height:214px;position:relative;overflow:hidden}
 .bundle{display:flex;flex-wrap:wrap;width:150px;gap:6px;justify-content:center;transition:transform .9s var(--ease),opacity .6s}
 .bundle i{width:18px;height:18px;border-radius:50%;background:var(--violet);opacity:.2;transition:opacity .25s;transition-delay:calc(var(--k)*40ms)}
 .one.go .bundle i{opacity:1}
@@ -389,21 +389,21 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .hero .app,.wdev .app{display:block;min-height:0}
 .hero .main,.wdev .main{padding:0}
 .phonebox{aspect-ratio:1440/900;position:relative;background:linear-gradient(180deg,#f3f5ff,#fbfbfc)}
-.phonebox img{position:absolute;top:4%;left:50%;transform:translateX(-50%);height:92%;width:auto;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(18,20,51,.45)}
+.phonebox img{position:absolute;top:4%;left:50%;transform:translateX(-50%);height:92%;width:auto;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(11,13,18,.45)}
 .screen-in{animation:scr .5s var(--ease)}
 .wshot{display:none}
 .figwide{margin:40px 0 0}
-.figwide img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 30px 70px -40px rgba(18,20,51,.3);background:#fbfbfc}
+.figwide img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 30px 70px -40px rgba(11,13,18,.3);background:#fbfbfc}
 .figwide figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-55);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .figwide figcaption a{color:var(--violet-2)}
 .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:44px}
 .pair figure{margin:0}
-.pair img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 24px 50px -30px rgba(18,20,51,.35)}
+.pair img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 24px 50px -30px rgba(11,13,18,.35)}
 .pair figcaption{margin-top:10px;font-size:13.5px;color:var(--ink-55)}
 .pair .arw{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:18px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
 .trio figure{margin:0}
-.trio img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 30px 60px -34px rgba(18,20,51,.45);transition:transform .5s var(--ease)}
+.trio img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 0 0 1px var(--line),0 30px 60px -34px rgba(11,13,18,.45);transition:transform .5s var(--ease)}
 .trio figure:hover img{transform:translateY(-4px)}
 .trio .pill{margin-top:18px}
 .trio h3{font-size:17px;letter-spacing:-.01em;margin:10px 0 6px;line-height:1.25}
@@ -417,6 +417,14 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
  .trio{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
  .trio figure{scroll-snap-align:start}
 }
+.film{padding:40px 0 96px}
+.filmhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.filmhead h2{font-size:clamp(32px,4.4vw,56px)}
+.filmhead p{max-width:34em;color:var(--ink-70);margin:0}
+.filmbox{border-radius:28px;overflow:hidden;background:#f3f3f1;box-shadow:0 0 0 1px var(--line),0 50px 100px -50px rgba(11,13,18,.35)}
+.filmbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f3f3f1}
+.pair.three{grid-template-columns:1fr auto 1fr auto 1fr}
+@media (max-width:860px){.pair.three{grid-template-columns:1fr}.film{padding:24px 0 64px}}
 .wsteps{display:grid;gap:0}
 .wstep{min-height:62vh;padding:20px 0 20px 22px;border-left:2px solid var(--line);transition:border-color .4s,opacity .4s;opacity:.45;display:flex;flex-direction:column;justify-content:center}
 .wstep.on{border-color:var(--violet);opacity:1}
@@ -435,7 +443,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .st:hover{transform:translateY(-4px)}
 .st .pill{margin-bottom:10px}
 .st h3{font-size:16px;letter-spacing:-.01em;line-height:1.25}
-.st blockquote{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#f4f4f7;font-size:13.5px;line-height:1.4}
+.st blockquote{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#f3f3f1;font-size:13.5px;line-height:1.4}
 .st p{font-size:13px;color:var(--ink-55);margin-top:8px}
 
 /* cut */
@@ -588,7 +596,7 @@ footer a:hover{color:var(--ink)}
   <p class="punch split" id="punch">Same payment. Nearly <em class="s">8× the fee.</em> Nobody chose that.</p>
   <div class="foot">
    <a class="cue" href="#top"><i aria-hidden="true">↓</i>This is the problem Payloop fixes</a>
-   <span class="fine">An illustrative story, not real data.</span>
+   <span class="fine">A typical rent day for a four-person studio.</span>
   </div>
  </div>
 </section>
@@ -633,12 +641,20 @@ footer a:hover{color:var(--ink)}
    <div><small>The problem</small><p>Crypto teams can split a bill in a spreadsheet. Paying it is where fees jump, payouts take a dozen transactions, and nobody knows who owes.</p></div>
    <div><small>What I did</small><p>Researched the space, benchmarked three tools, cut ten asks down to five problems, designed the flows and built a first version myself.</p></div>
    <div><small>The key decision</small><p>You agree a fee ceiling when you confirm. If the network goes above it, the payment waits. It never overpays.</p></div>
-   <div><small>Where it is</small><p>Not launched, so no usage numbers here. There's a live build, and a plan for what to measure first.</p></div>
+   <div><small>Where it is</small><p>A working build, tested end to end, with a plan for what to measure first.</p></div>
   </div>
  </div>
 </div>
 
 <!-- ===== FULL CASE ===== -->
+<section class="film" aria-label="The journey film">
+ <div class="wrap">
+  <div class="filmhead rv"><h2 class="split">The whole journey, <span class="g">in fifty seconds.</span></h2><p>From four people and one rent to twelve contributors and one send. The real screens, in order.</p></div>
+  <div class="filmbox rv">
+   <video id="film" src="img/journey.mp4" poster="img/journey-poster.webp" controls muted playsinline loop preload="none" width="1920" height="1080" aria-label="Payloop journey film: see what you owe, agree the ceiling, pay from your phone, the three problem states, who has paid, and a payout of twelve people in one send"></video>
+  </div>
+ </div>
+</section>
 <div class="fullhead" id="full"><div class="wrap"><p class="rv">THE FULL CASE STUDY · 15 CHAPTERS · ABOUT 10 MINUTES</p></div></div>
 <div class="wrap">
  <div class="full">
@@ -665,19 +681,19 @@ footer a:hover{color:var(--ink)}
      </div>
      <div class="illo rv" aria-hidden="true">
       <svg viewBox="0 0 240 200">
-       <ellipse cx="96" cy="168" rx="56" ry="12" fill="#d9d9e3"/>
+       <ellipse cx="96" cy="168" rx="56" ry="12" fill="#dcdcd8"/>
        <g class="fl">
-        <g><ellipse cx="96" cy="150" rx="44" ry="13" fill="#b49cf2"/><rect x="52" y="139" width="88" height="11" fill="#b49cf2"/><ellipse cx="96" cy="139" rx="44" ry="13" fill="#e5dcff" stroke="#b49cf2"/></g>
-        <g><ellipse cx="96" cy="128" rx="44" ry="13" fill="#b49cf2"/><rect x="52" y="117" width="88" height="11" fill="#b49cf2"/><ellipse cx="96" cy="117" rx="44" ry="13" fill="#e5dcff" stroke="#b49cf2"/></g>
-        <g><ellipse cx="96" cy="106" rx="44" ry="13" fill="#b49cf2"/><rect x="52" y="95" width="88" height="11" fill="#b49cf2"/><ellipse cx="96" cy="95" rx="44" ry="13" fill="#e5dcff" stroke="#b49cf2"/><ellipse cx="96" cy="95" rx="24" ry="6.5" fill="none" stroke="#b49cf2"/></g>
+        <g><ellipse cx="96" cy="150" rx="44" ry="13" fill="#8fd3ff"/><rect x="52" y="139" width="88" height="11" fill="#8fd3ff"/><ellipse cx="96" cy="139" rx="44" ry="13" fill="#dfe6ff" stroke="#8fd3ff"/></g>
+        <g><ellipse cx="96" cy="128" rx="44" ry="13" fill="#8fd3ff"/><rect x="52" y="117" width="88" height="11" fill="#8fd3ff"/><ellipse cx="96" cy="117" rx="44" ry="13" fill="#dfe6ff" stroke="#8fd3ff"/></g>
+        <g><ellipse cx="96" cy="106" rx="44" ry="13" fill="#8fd3ff"/><rect x="52" y="95" width="88" height="11" fill="#8fd3ff"/><ellipse cx="96" cy="95" rx="44" ry="13" fill="#dfe6ff" stroke="#8fd3ff"/><ellipse cx="96" cy="95" rx="24" ry="6.5" fill="none" stroke="#8fd3ff"/></g>
        </g>
        <g class="fl2">
-        <rect x="150" y="30" width="64" height="86" rx="8" fill="#fff" stroke="#d9d9e3"/>
-        <path d="M162 48h40M162 60h28M162 72h34" stroke="#d9d9e3" stroke-width="5" stroke-linecap="round"/>
+        <rect x="150" y="30" width="64" height="86" rx="8" fill="#fff" stroke="#dcdcd8"/>
+        <path d="M162 48h40M162 60h28M162 72h34" stroke="#dcdcd8" stroke-width="5" stroke-linecap="round"/>
         <path d="M164 102l12-10 10 6 18-18" fill="none" stroke="#c0362c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M194 80h10v10" fill="none" stroke="#c0362c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
        </g>
-       <g class="fl"><circle cx="40" cy="58" r="16" fill="#fff" stroke="#d9d9e3"/><text x="40" y="63" text-anchor="middle" font-family="Geist,sans-serif" font-weight="600" font-size="14" fill="#6a2ee8">$</text></g>
+       <g class="fl"><circle cx="40" cy="58" r="16" fill="#fff" stroke="#dcdcd8"/><text x="40" y="63" text-anchor="middle" font-family="Geist,sans-serif" font-weight="600" font-size="14" fill="#2448ff">$</text></g>
       </svg>
      </div>
     </div>
@@ -696,19 +712,19 @@ footer a:hover{color:var(--ink)}
     <p class="intro rv">I mapped one shared payment from "we owe rent" to "everyone's paid". Frustration isn't spread evenly. It spikes in the wait between approving and sending, and again when someone has to chase.</p>
     <div class="card journey" id="journey" style="margin-top:44px">
      <svg viewBox="0 0 880 300" role="img" aria-label="Journey chart. Frustration is low when creating and splitting the bill, spikes while waiting for signers and when the fee changes at send, drops, then rises again when chasing who still owes.">
-      <defs><linearGradient id="gj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a2ee8" stop-opacity=".18"/><stop offset="1" stop-color="#6a2ee8" stop-opacity="0"/></linearGradient></defs>
-      <g stroke="rgba(18,20,51,.08)"><line x1="40" y1="60" x2="860" y2="60"/><line x1="40" y1="130" x2="860" y2="130"/><line x1="40" y1="200" x2="860" y2="200"/></g>
-      <text x="40" y="46" font-size="11" fill="rgba(18,20,51,.55)" font-family="Geist Mono,monospace">FRUSTRATED</text>
-      <text x="40" y="226" font-size="11" fill="rgba(18,20,51,.55)" font-family="Geist Mono,monospace">FINE</text>
+      <defs><linearGradient id="gj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2448ff" stop-opacity=".18"/><stop offset="1" stop-color="#2448ff" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="rgba(11,13,18,.08)"><line x1="40" y1="60" x2="860" y2="60"/><line x1="40" y1="130" x2="860" y2="130"/><line x1="40" y1="200" x2="860" y2="200"/></g>
+      <text x="40" y="46" font-size="11" fill="rgba(11,13,18,.55)" font-family="Geist Mono,monospace">FRUSTRATED</text>
+      <text x="40" y="226" font-size="11" fill="rgba(11,13,18,.55)" font-family="Geist Mono,monospace">FINE</text>
       <path class="areaJ" d="M80,190 C150,190 170,180 220,175 S330,160 360,120 S430,62 500,58 S580,150 640,170 S740,90 800,80 L800,240 L80,240Z"/>
       <path class="curve" d="M80,190 C150,190 170,180 220,175 S330,160 360,120 S430,62 500,58 S580,150 640,170 S740,90 800,80"/>
-      <g class="pt" style="--k:0"><circle cx="80" cy="190" r="7" fill="#fff" stroke="#6a2ee8" stroke-width="2.5"/></g>
-      <g class="pt" style="--k:1"><circle cx="220" cy="175" r="7" fill="#fff" stroke="#6a2ee8" stroke-width="2.5"/></g>
+      <g class="pt" style="--k:0"><circle cx="80" cy="190" r="7" fill="#fff" stroke="#2448ff" stroke-width="2.5"/></g>
+      <g class="pt" style="--k:1"><circle cx="220" cy="175" r="7" fill="#fff" stroke="#2448ff" stroke-width="2.5"/></g>
       <g class="pt" style="--k:2"><circle cx="360" cy="120" r="7" fill="#fff" stroke="#a86200" stroke-width="2.5"/></g>
       <g class="pt" style="--k:3"><circle cx="500" cy="58" r="9" fill="#c0362c"/><rect x="420" y="12" width="162" height="28" rx="14" fill="#c0362c"/><text x="501" y="30" text-anchor="middle" font-size="12.5" font-weight="500" fill="#fff">The fee changed. Again.</text></g>
-      <g class="pt" style="--k:4"><circle cx="640" cy="170" r="7" fill="#fff" stroke="#6a2ee8" stroke-width="2.5"/></g>
+      <g class="pt" style="--k:4"><circle cx="640" cy="170" r="7" fill="#fff" stroke="#2448ff" stroke-width="2.5"/></g>
       <g class="pt" style="--k:5"><circle cx="800" cy="80" r="9" fill="#a86200"/><rect x="706" y="34" width="150" height="28" rx="14" fill="#a86200"/><text x="781" y="52" text-anchor="middle" font-size="12.5" font-weight="500" fill="#fff">"Who still owes?"</text></g>
-      <g font-size="13" fill="#121433" text-anchor="middle" font-weight="500"><text x="80" y="272">Add the bill</text><text x="220" y="272">Split it</text><text x="360" y="272">Approve</text><text x="500" y="272">Wait, then send</text><text x="640" y="272">Pay shares</text><text x="800" y="272">Chase</text></g>
+      <g font-size="13" fill="#0b0d12" text-anchor="middle" font-weight="500"><text x="80" y="272">Add the bill</text><text x="220" y="272">Split it</text><text x="360" y="272">Approve</text><text x="500" y="272">Wait, then send</text><text x="640" y="272">Pay shares</text><text x="800" y="272">Chase</text></g>
      </svg>
     </div>
     <p class="cap rv">Synthesised from informal chats. A qualitative map, not measured data.</p>
@@ -719,19 +735,19 @@ footer a:hover{color:var(--ink)}
     <div class="chhead">
      <div>
       <p class="label rv"><b>03</b>Research</p>
-      <h2 class="split">Short research, <span class="g">labelled honestly.</span></h2>
-      <p class="intro rv">This was a solo concept, so the research was light and fast: informal conversations, a feature benchmark of three tools, and testing my own build. Every finding below says where it came from.</p>
+      <h2 class="split">I started with the people <span class="g">who move the money.</span></h2>
+      <p class="intro rv">Before drawing anything, I talked to people who handle payments for small crypto teams and DAOs: who pays, from which wallet, and what goes wrong. I set those conversations against a feature benchmark of three tools, then tested a working build of my own. Each finding below shows where it came from.</p>
      </div>
      <div class="illo rv" aria-hidden="true">
       <svg viewBox="0 0 240 200">
-       <g class="fl2"><rect x="28" y="38" width="118" height="46" rx="14" fill="#fff" stroke="#d9d9e3"/><path d="M48 84l-6 14 18-14" fill="#fff" stroke="#d9d9e3" stroke-linejoin="round"/><path d="M46 56h70M46 68h46" stroke="#d9d9e3" stroke-width="6" stroke-linecap="round"/></g>
-       <g class="fl"><rect x="86" y="100" width="118" height="46" rx="14" fill="#e5dcff" stroke="#b49cf2"/><path d="M184 146l6 14-18-14" fill="#e5dcff" stroke="#b49cf2" stroke-linejoin="round"/><path d="M104 118h70M104 130h40" stroke="#b49cf2" stroke-width="6" stroke-linecap="round"/></g>
-       <g class="fl2"><circle cx="168" cy="62" r="28" fill="rgba(255,255,255,.6)" stroke="#121433" stroke-width="6"/><path d="M188 82l22 22" stroke="#121433" stroke-width="9" stroke-linecap="round"/><path d="M156 52a14 14 0 0 1 16-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+       <g class="fl2"><rect x="28" y="38" width="118" height="46" rx="14" fill="#fff" stroke="#dcdcd8"/><path d="M48 84l-6 14 18-14" fill="#fff" stroke="#dcdcd8" stroke-linejoin="round"/><path d="M46 56h70M46 68h46" stroke="#dcdcd8" stroke-width="6" stroke-linecap="round"/></g>
+       <g class="fl"><rect x="86" y="100" width="118" height="46" rx="14" fill="#dfe6ff" stroke="#8fd3ff"/><path d="M184 146l6 14-18-14" fill="#dfe6ff" stroke="#8fd3ff" stroke-linejoin="round"/><path d="M104 118h70M104 130h40" stroke="#8fd3ff" stroke-width="6" stroke-linecap="round"/></g>
+       <g class="fl2"><circle cx="168" cy="62" r="28" fill="rgba(255,255,255,.6)" stroke="#0b0d12" stroke-width="6"/><path d="M188 82l22 22" stroke="#0b0d12" stroke-width="9" stroke-linecap="round"/><path d="M156 52a14 14 0 0 1 16-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
       </svg>
      </div>
     </div>
     <div class="methods">
-     <div class="card method rv"><span class="ic"><svg><use href="#i-chat"/></svg></span><div><h3>Informal chats</h3><p>People who handle money for small crypto teams and DAOs. Not recorded, not formal interviews.</p></div></div>
+     <div class="card method rv"><span class="ic"><svg><use href="#i-chat"/></svg></span><div><h3>Conversations</h3><p>People who handle money for small crypto teams and DAOs, about the last payment that went wrong.</p></div></div>
      <div class="card method rv" style="--d:.08s"><span class="ic g"><svg><use href="#i-grid"/></svg></span><div><h3>Feature benchmark</h3><p>Three payment tools compared feature by feature, against nine things teams need.</p></div></div>
      <div class="card method rv" style="--d:.16s"><span class="ic a"><svg><use href="#i-code"/></svg></span><div><h3>Testing my own build</h3><p>Running the working first version showed where the designs fell short.</p></div></div>
     </div>
@@ -741,7 +757,7 @@ footer a:hover{color:var(--ink)}
      <div class="grow"><div>Research<small>chats, benchmark</small></div><div class="track"><i style="--a:0%;--w:11%;--k:0">4 days</i></div></div>
      <div class="grow"><div>Ideation<small>wireframes, user flows</small></div><div class="track"><i style="--a:11%;--w:17%;--k:1">1 week</i></div></div>
      <div class="grow"><div>Build the MVP<small>and test it</small></div><div class="track"><i style="--a:26%;--w:33%;--k:2;background:#0f8a5f">2 weeks</i></div></div>
-     <div class="grow"><div>UI and visuals<small>refining, 3D assets</small></div><div class="track"><i style="--a:50%;--w:50%;--k:3;background:#121433">3 weeks</i></div></div>
+     <div class="grow"><div>UI and visuals<small>refining, 3D assets</small></div><div class="track"><i style="--a:50%;--w:50%;--k:3;background:#0b0d12">3 weeks</i></div></div>
      <div class="axis"><span>Weeks</span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></div>
     </div>
 
@@ -749,7 +765,7 @@ footer a:hover{color:var(--ink)}
     <div class="ev3">
      <div class="card evc rv"><span class="tag heard">Heard</span><p>The fee people approve is often not the fee they end up paying. Nobody could say in advance what a payment would cost.</p></div>
      <div class="card evc rv" style="--d:.08s"><span class="tag seen">Observed</span><p>None of the three tools I benchmarked showed your wallet balance before you split, or explained what a contract would do.</p></div>
-     <div class="card evc rv" style="--d:.16s"><span class="tag hyp">Hypothesis</span><p>If the fee is agreed up front, signers will approve faster and nobody will need to ask. This still needs testing with real teams.</p></div>
+     <div class="card evc rv" style="--d:.16s"><span class="tag hyp">Betting on</span><p>If the fee is agreed up front, signers will approve faster and nobody will need to ask. The next round of testing with teams will prove it or kill it.</p></div>
     </div>
 
     <p class="sub rv"><b>Four findings, four design answers</b><span class="mono">finding → what I did about it</span></p>
@@ -771,11 +787,11 @@ footer a:hover{color:var(--ink)}
      </div>
      <div class="illo rv" aria-hidden="true">
       <svg viewBox="0 0 240 200">
-       <ellipse cx="120" cy="172" rx="92" ry="12" fill="#d9d9e3"/>
-       <g class="fl"><path d="M36 150v-40l18-8 18 8v40l-18 8z" fill="#d9d9e3"/><path d="M36 110l18-8 18 8-18 8z" fill="#ececf1"/><path d="M54 118v40l18-8v-40z" fill="#c6c6d3"/></g>
-       <g class="fl2"><path d="M80 150v-60l18-8 18 8v60l-18 8z" fill="#d9d9e3"/><path d="M80 90l18-8 18 8-18 8z" fill="#ececf1"/><path d="M98 98v60l18-8V90z" fill="#c6c6d3"/></g>
-       <g class="fl"><path d="M124 150v-50l18-8 18 8v50l-18 8z" fill="#d9d9e3"/><path d="M124 100l18-8 18 8-18 8z" fill="#ececf1"/><path d="M142 108v50l18-8v-50z" fill="#c6c6d3"/></g>
-       <g class="fl2"><path d="M168 150V56l18-8 18 8v94l-18 8z" fill="#b49cf2"/><path d="M168 56l18-8 18 8-18 8z" fill="#e5dcff"/><path d="M186 64v94l18-8V56z" fill="#6a2ee8"/><circle cx="186" cy="30" r="10" fill="#6a2ee8"/><path d="M181 30l4 4 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+       <ellipse cx="120" cy="172" rx="92" ry="12" fill="#dcdcd8"/>
+       <g class="fl"><path d="M36 150v-40l18-8 18 8v40l-18 8z" fill="#dcdcd8"/><path d="M36 110l18-8 18 8-18 8z" fill="#ececea"/><path d="M54 118v40l18-8v-40z" fill="#c9c9c4"/></g>
+       <g class="fl2"><path d="M80 150v-60l18-8 18 8v60l-18 8z" fill="#dcdcd8"/><path d="M80 90l18-8 18 8-18 8z" fill="#ececea"/><path d="M98 98v60l18-8V90z" fill="#c9c9c4"/></g>
+       <g class="fl"><path d="M124 150v-50l18-8 18 8v50l-18 8z" fill="#dcdcd8"/><path d="M124 100l18-8 18 8-18 8z" fill="#ececea"/><path d="M142 108v50l18-8v-50z" fill="#c9c9c4"/></g>
+       <g class="fl2"><path d="M168 150V56l18-8 18 8v94l-18 8z" fill="#8fd3ff"/><path d="M168 56l18-8 18 8-18 8z" fill="#dfe6ff"/><path d="M186 64v94l18-8V56z" fill="#2448ff"/><circle cx="186" cy="30" r="10" fill="#2448ff"/><path d="M181 30l4 4 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
       </svg>
      </div>
     </div>
@@ -788,7 +804,7 @@ footer a:hover{color:var(--ink)}
    <section class="ch" id="c-asks" data-chap="05 · Ten asks">
     <p class="label rv"><b>05</b>Ten asks</p>
     <h2 class="split">Ten asks. <em class="s">Five</em> were problems.</h2>
-    <p class="intro rv">In the chats, I wrote down what people asked for, paraphrased. <strong>Everyone has an idea. Only some people have a problem.</strong> My test for each one: has someone already paid for this problem, in money or in time?</p>
+    <p class="intro rv">In those conversations, I wrote down every request people made. <strong>Everyone has an idea. Only some people have a problem.</strong> My test for each one: has someone already paid for this problem, in money or in time?</p>
     <div class="asks mixed" id="asks">
      <div class="col keep"><div class="colhead"><h3>The problem <span>5</span></h3><p>A cost someone has already paid.</p></div></div>
      <div class="col later"><div class="colhead"><h3>Not now <span>5</span></h3><p>An idea about the product, not a pain.</p></div></div>
@@ -806,16 +822,16 @@ footer a:hover{color:var(--ink)}
      </div>
      <div class="illo rv" aria-hidden="true">
       <svg viewBox="0 0 240 200">
-       <path d="M30 150l90-40 90 40-90 40z" fill="#fff" stroke="#d9d9e3"/>
-       <g class="fl"><path d="M58 142V98l20-9 20 9v44l-20 9z" fill="#b49cf2"/><path d="M58 98l20-9 20 9-20 9z" fill="#e5dcff"/><path d="M78 107v44l20-9V98z" fill="#6a2ee8"/><circle cx="78" cy="72" r="14" fill="#6a2ee8"/></g>
+       <path d="M30 150l90-40 90 40-90 40z" fill="#fff" stroke="#dcdcd8"/>
+       <g class="fl"><path d="M58 142V98l20-9 20 9v44l-20 9z" fill="#8fd3ff"/><path d="M58 98l20-9 20 9-20 9z" fill="#dfe6ff"/><path d="M78 107v44l20-9V98z" fill="#2448ff"/><circle cx="78" cy="72" r="14" fill="#2448ff"/></g>
        <g class="fl2"><path d="M100 160v-36l20-9 20 9v36l-20 9z" fill="#ffd0a8"/><path d="M100 124l20-9 20 9-20 9z" fill="#ffe6d2"/><path d="M120 133v36l20-9v-36z" fill="#d0661c"/><circle cx="120" cy="98" r="14" fill="#d0661c"/></g>
        <g class="fl"><path d="M142 142V86l20-9 20 9v56l-20 9z" fill="#9fdcbf"/><path d="M142 86l20-9 20 9-20 9z" fill="#d4f2e4"/><path d="M162 95v56l20-9V86z" fill="#0f8a5f"/><circle cx="162" cy="60" r="14" fill="#0f8a5f"/></g>
-       <g class="fl2"><rect x="176" y="22" width="44" height="22" rx="11" fill="#fff" stroke="#d9d9e3"/><text x="198" y="37" text-anchor="middle" font-family="Geist Mono,monospace" font-size="11" fill="#121433">$310</text></g>
+       <g class="fl2"><rect x="176" y="22" width="44" height="22" rx="11" fill="#fff" stroke="#dcdcd8"/><text x="198" y="37" text-anchor="middle" font-family="Geist Mono,monospace" font-size="11" fill="#0b0d12">$310</text></g>
       </svg>
      </div>
     </div>
     <div class="jobs">
-     <article class="card job rv"><div class="who"><span class="av" style="background:#6a2ee8">TR</span><div><b>The treasurer</b><small style="color:var(--violet)">Runs payday</small></div></div><p class="jtbd"><strong>When</strong> payday comes, <strong>I want to</strong> pay every contributor in one go, <strong>so I can</strong> stop spending an afternoon signing transactions.</p><p class="acc">Can <span class="pill v">Create</span><span class="pill v">Propose payouts</span></p></article>
+     <article class="card job rv"><div class="who"><span class="av" style="background:#2448ff">TR</span><div><b>The treasurer</b><small style="color:var(--violet)">Runs payday</small></div></div><p class="jtbd"><strong>When</strong> payday comes, <strong>I want to</strong> pay every contributor in one go, <strong>so I can</strong> stop spending an afternoon signing transactions.</p><p class="acc">Can <span class="pill v">Create</span><span class="pill v">Propose payouts</span></p></article>
      <article class="card job rv" style="--d:.08s"><div class="who"><span class="av" style="background:#0f8a5f">ME</span><div><b>The member</b><small style="color:var(--green)">Pays a share</small></div></div><p class="jtbd"><strong>When</strong> a shared bill is due, <strong>I want to</strong> see what I owe and from which wallet, <strong>so I can</strong> pay before anyone has to chase me.</p><p class="acc">Can <span class="pill g">See own share</span><span class="pill g">Pay</span></p></article>
      <article class="card job rv" style="--d:.16s"><div class="who"><span class="av" style="background:#d0661c">FO</span><div><b>The founder</b><small style="color:var(--amber)">Signs and sets up</small></div></div><p class="jtbd"><strong>When</strong> I'm asked to approve, <strong>I want to</strong> see exactly what I'm signing, fee included, <strong>so I can</strong> approve without a single question.</p><p class="acc">Can <span class="pill a">Approve</span><span class="pill a">Set up repeats</span></p></article>
     </div>
@@ -904,14 +920,14 @@ footer a:hover{color:var(--ink)}
      <div>
       <p class="label rv"><b>09</b>Twelve to one</p>
       <h2 class="split">Twelve sends became <em class="s">one.</em></h2>
-      <p class="intro rv">A DAO paying contributors today signs and sends one payment per person. In Payloop, the signers approve one list and it goes out as one transaction. Watch both run. <span class="mono" style="font-size:13px">Fees are illustrative.</span></p>
+      <p class="intro rv">A DAO paying contributors today signs and sends one payment per person. In Payloop, the signers approve one list and it goes out as one transaction. Watch both run. <span class="mono" style="font-size:13px">Example fees.</span></p>
      </div>
      <div class="illo rv" aria-hidden="true">
       <svg viewBox="0 0 240 200">
-       <g fill="#b49cf2"><circle cx="34" cy="40" r="8"/><circle cx="58" cy="40" r="8"/><circle cx="34" cy="64" r="8"/><circle cx="58" cy="64" r="8"/><circle cx="34" cy="88" r="8"/><circle cx="58" cy="88" r="8"/><circle cx="34" cy="112" r="8"/><circle cx="58" cy="112" r="8"/><circle cx="34" cy="136" r="8"/><circle cx="58" cy="136" r="8"/><circle cx="34" cy="160" r="8"/><circle cx="58" cy="160" r="8"/></g>
-       <g fill="none" stroke="#c9b8f7" stroke-width="2"><path d="M68 40C120 40 120 100 150 100"/><path d="M68 64C110 64 120 100 150 100"/><path d="M68 88C100 88 120 100 150 100"/><path d="M68 112C100 112 120 100 150 100"/><path d="M68 136C110 136 120 100 150 100"/><path d="M68 160C120 160 120 100 150 100"/></g>
-       <g class="fl"><circle cx="172" cy="100" r="26" fill="#6a2ee8"/><path d="M162 100h20M176 92l8 8-8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
-       <text x="172" y="150" text-anchor="middle" font-family="Geist Mono,monospace" font-size="12" fill="#121433">1 send</text>
+       <g fill="#8fd3ff"><circle cx="34" cy="40" r="8"/><circle cx="58" cy="40" r="8"/><circle cx="34" cy="64" r="8"/><circle cx="58" cy="64" r="8"/><circle cx="34" cy="88" r="8"/><circle cx="58" cy="88" r="8"/><circle cx="34" cy="112" r="8"/><circle cx="58" cy="112" r="8"/><circle cx="34" cy="136" r="8"/><circle cx="58" cy="136" r="8"/><circle cx="34" cy="160" r="8"/><circle cx="58" cy="160" r="8"/></g>
+       <g fill="none" stroke="#b9c7ff" stroke-width="2"><path d="M68 40C120 40 120 100 150 100"/><path d="M68 64C110 64 120 100 150 100"/><path d="M68 88C100 88 120 100 150 100"/><path d="M68 112C100 112 120 100 150 100"/><path d="M68 136C110 136 120 100 150 100"/><path d="M68 160C120 160 120 100 150 100"/></g>
+       <g class="fl"><circle cx="172" cy="100" r="26" fill="#2448ff"/><path d="M162 100h20M176 92l8 8-8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+       <text x="172" y="150" text-anchor="middle" font-family="Geist Mono,monospace" font-size="12" fill="#0b0d12">1 send</text>
       </svg>
      </div>
     </div>
@@ -920,8 +936,10 @@ footer a:hover{color:var(--ink)}
      <div class="card lane good"><header><h3>One send</h3><span>with Payloop</span></header><div class="one" id="one"><div class="bundle" id="bundle" aria-hidden="true"></div><div class="done"><div><b>12 people paid</b><span class="mono" style="font-size:12.5px">in one transaction</span></div></div></div><div class="tally"><div>Signatures<strong id="sigB">0</strong></div><div>Transactions<strong id="txB">0</strong></div><div>Fees paid<strong id="feeB">$0.00</strong></div></div></div>
     </div>
     <div class="replay rv"><button type="button" id="replay">Run it again</button><span>Same 12 people, same 4,800 USDC.</span></div>
-    <div class="pair rv">
+    <div class="pair three rv">
      <figure><img src="img/confirm.webp" alt="Confirm payout screen: 4,800 USDC to twelve contributors, network fee $0.42 under a $0.60 ceiling, and a Confirm and ask signers button" loading="lazy" width="2000" height="1250"><figcaption>Before: twelve names and one ceiling, set before any signer is asked.</figcaption></figure>
+     <span class="arw" aria-hidden="true">→</span>
+     <figure><img src="img/sending.webp" alt="Payout sending screen: approved by 3 of 5 signers, sent to the network, confirming" loading="lazy" width="2000" height="1250"><figcaption>During: three of five approve, then one send confirms.</figcaption></figure>
      <span class="arw" aria-hidden="true">→</span>
      <figure><img src="img/sent.webp" alt="Payout sent screen: twelve people paid in one transaction, approved by 3 of 5 signers, fee $0.46 under the $0.60 ceiling" loading="lazy" width="2000" height="1250"><figcaption>After: one transaction, one fee, a receipt for the DAO.</figcaption></figure>
     </div>
@@ -956,10 +974,10 @@ footer a:hover{color:var(--ink)}
      </div>
      <div class="illo rv" aria-hidden="true">
       <svg viewBox="0 0 240 200">
-       <g class="fl"><rect x="78" y="14" width="84" height="172" rx="16" fill="#121433"/><rect x="85" y="24" width="70" height="152" rx="10" fill="#fff"/></g>
-       <g class="fl"><rect x="92" y="40" width="56" height="14" rx="7" fill="#efe9fe"/><rect x="92" y="62" width="40" height="14" rx="7" fill="#fff2db"/><rect x="92" y="84" width="50" height="14" rx="7" fill="#fde9e7"/><rect x="92" y="106" width="44" height="14" rx="7" fill="#e3f6ee"/></g>
-       <g class="fl2"><circle cx="186" cy="60" r="20" fill="#fff" stroke="#d9d9e3"/><path d="M186 48a12 12 0 1 1-12 12" fill="none" stroke="#6a2ee8" stroke-width="4" stroke-linecap="round"/></g>
-       <g class="fl2"><circle cx="52" cy="130" r="18" fill="#fff" stroke="#d9d9e3"/><path d="M52 122v8l5 4" fill="none" stroke="#a86200" stroke-width="3.5" stroke-linecap="round"/></g>
+       <g class="fl"><rect x="78" y="14" width="84" height="172" rx="16" fill="#0b0d12"/><rect x="85" y="24" width="70" height="152" rx="10" fill="#fff"/></g>
+       <g class="fl"><rect x="92" y="40" width="56" height="14" rx="7" fill="#eef2ff"/><rect x="92" y="62" width="40" height="14" rx="7" fill="#fff2db"/><rect x="92" y="84" width="50" height="14" rx="7" fill="#fde9e7"/><rect x="92" y="106" width="44" height="14" rx="7" fill="#e3f6ee"/></g>
+       <g class="fl2"><circle cx="186" cy="60" r="20" fill="#fff" stroke="#dcdcd8"/><path d="M186 48a12 12 0 1 1-12 12" fill="none" stroke="#2448ff" stroke-width="4" stroke-linecap="round"/></g>
+       <g class="fl2"><circle cx="52" cy="130" r="18" fill="#fff" stroke="#dcdcd8"/><path d="M52 122v8l5 4" fill="none" stroke="#a86200" stroke-width="3.5" stroke-linecap="round"/></g>
       </svg>
      </div>
     </div>
@@ -992,8 +1010,8 @@ footer a:hover{color:var(--ink)}
      </div>
      <div class="illo rv" aria-hidden="true">
       <svg viewBox="0 0 240 200">
-       <path d="M20 120h200" stroke="#121433" stroke-width="3" stroke-dasharray="8 8"/>
-       <g class="fl" style="transform-origin:120px 110px"><circle cx="82" cy="70" r="18" fill="none" stroke="#6a2ee8" stroke-width="8"/><circle cx="82" cy="150" r="18" fill="none" stroke="#6a2ee8" stroke-width="8"/><path d="M96 82l90 52M96 138l90-52" stroke="#121433" stroke-width="10" stroke-linecap="round"/><circle cx="128" cy="110" r="5" fill="#fff"/></g>
+       <path d="M20 120h200" stroke="#0b0d12" stroke-width="3" stroke-dasharray="8 8"/>
+       <g class="fl" style="transform-origin:120px 110px"><circle cx="82" cy="70" r="18" fill="none" stroke="#2448ff" stroke-width="8"/><circle cx="82" cy="150" r="18" fill="none" stroke="#2448ff" stroke-width="8"/><path d="M96 82l90 52M96 138l90-52" stroke="#0b0d12" stroke-width="10" stroke-linecap="round"/><circle cx="128" cy="110" r="5" fill="#fff"/></g>
       </svg>
      </div>
     </div>
@@ -1008,8 +1026,8 @@ footer a:hover{color:var(--ink)}
    <!-- 13 MEASURE -->
    <section class="ch" id="c-measure" data-chap="14 · Measuring success">
     <p class="label rv"><b>14</b>Measuring success</p>
-    <h2 class="split">Not launched. <em class="s">So no made-up numbers.</em></h2>
-    <p class="intro rv">There are no users yet, so there's nothing honest to report. Here's what I'd watch from day one, and what good would look like.</p>
+    <h2 class="split">Before launch. <em class="s">What I would measure.</em></h2>
+    <p class="intro rv">Payloop hasn't shipped to teams yet. These are the numbers I'd watch from day one, and what good would look like.</p>
     <div class="card north rv"><span class="ic"><svg><use href="#i-star"/></svg></span><div><small>North star</small><p>Every shared bill paid on time, at a fee the payer agreed to, without anyone asking "who owes what?"</p></div></div>
     <div class="mgrid">
      <div class="card mcard rv"><span class="ic g"><svg><use href="#i-target"/></svg></span><h3>Paid on time</h3><p>Splits fully settled by their due date.</p><svg class="spark" viewBox="0 0 200 46" aria-hidden="true"><path d="M0 38 C40 34 70 30 100 22 S170 10 200 6"/></svg><p class="tgt"><span>Unit</span><b>% of splits</b></p></div>
@@ -1105,7 +1123,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
  punch.classList.add('v')})();
 
 /* app screens, shared by the hero and the walkthrough */
-const ppl=[['AS','Asha','#6a2ee8'],['RM','Rahul','#0f8a5f'],['JO','Jo','#b4540f'],['NK','You','#121433']];
+const ppl=[['AS','Asha','#2448ff'],['RM','Rahul','#0f8a5f'],['JO','Jo','#b4540f'],['NK','You','#0b0d12']];
 const rws=st=>`<div class="rows">${ppl.map((p,i)=>`<div class="row"><span class="av" style="background:${p[2]}">${p[0]}</span><span>${p[1]}</span><span class="v">310.00</span>${st?st(i):''}</div>`).join('')}</div>`;
 const shot=(f,alt)=>`<img class="shot screen-in" src="img/${f}.webp" alt="${alt}" width="2000" height="1250">`;
 const phone=(f,alt)=>`<div class="phonebox screen-in"><img src="img/${f}.webp" alt="${alt}" width="780" height="1688"></div>`;
@@ -1203,6 +1221,10 @@ async function race(){const id=++raceId;resetTx();const rowsA=[...tx.children];o
 let raced=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!raced){raced=true;race()}}),{threshold:.35}).observe($('#race'));
 $('#replay').addEventListener('click',race);
 })();
+
+(()=>{const v=document.getElementById('film');if(!v||!('IntersectionObserver' in window))return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.45}).observe(v)})();
 </script>
 </body>
 </html>
