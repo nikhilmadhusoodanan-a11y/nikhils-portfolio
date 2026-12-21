@@ -6,7 +6,7 @@
 <title>Payloop - Crypto bill-splitting case study | Nikhil Krishna</title>
 <meta name="description" content="How I designed and built Payloop, a crypto bill-splitting and payout app for small teams and DAOs: research, a competitor benchmark, ten asks cut to five problems, and a network fee you agree before you pay.">
 <meta property="og:title" content="Payloop - Crypto bill-splitting case study | Nikhil Krishna">
-<meta property="og:description" content="Split the bill. Know the fee. Pay once. A solo concept, from research to a working build.">
+<meta property="og:description" content="Split the bill. Know the fee. Pay once. A solo concept, from research to every edge case.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -611,12 +611,12 @@ footer a:hover{color:var(--ink)}
    <dl class="meta rv" style="--d:.35s">
     <div><dt>Role</dt><dd>Product designer, solo</dd></div>
     <div><dt>Timeline</dt><dd>6 weeks</dd></div>
-    <div><dt>Scope</dt><dd>Research to working build</dd></div>
+    <div><dt>Scope</dt><dd>Research to product design</dd></div>
     <div><dt>Type</dt><dd>Concept · Web3 payments</dd></div>
    </dl>
    <div class="ctas rv" style="--d:.45s">
     <a class="btn-p" href="#full">Read the full case study <span aria-hidden="true">↓</span></a>
-    <a class="live" href="https://payloop-omega.vercel.app/" target="_blank" rel="noopener"><i></i>First build is live ↗</a>
+    
    </div>
   </div>
   <div class="rv" style="--d:.2s">
@@ -639,9 +639,9 @@ footer a:hover{color:var(--ink)}
   <p class="k rv"><span>In 30 seconds</span><span class="mono">for the skimmers. Hi.</span></p>
   <div class="grid rv">
    <div><small>The problem</small><p>Crypto teams can split a bill in a spreadsheet. Paying it is where fees jump, payouts take a dozen transactions, and nobody knows who owes.</p></div>
-   <div><small>What I did</small><p>Researched the space, benchmarked three tools, cut ten asks down to five problems, designed the flows and built a first version myself.</p></div>
+   <div><small>What I did</small><p>Researched the space, benchmarked three tools, cut ten asks down to five problems, designed the flows and tested them in a coded prototype.</p></div>
    <div><small>The key decision</small><p>You agree a fee ceiling when you confirm. If the network goes above it, the payment waits. It never overpays.</p></div>
-   <div><small>Where it is</small><p>A working build, tested end to end, with a plan for what to measure first.</p></div>
+   <div><small>Where it is</small><p>Designed end to end, edge cases included, with a plan for what to measure first.</p></div>
   </div>
  </div>
 </div>
@@ -736,7 +736,7 @@ footer a:hover{color:var(--ink)}
      <div>
       <p class="label rv"><b>03</b>Research</p>
       <h2 class="split">I started with the people <span class="g">who move the money.</span></h2>
-      <p class="intro rv">Before drawing anything, I talked to people who handle payments for small crypto teams and DAOs: who pays, from which wallet, and what goes wrong. I set those conversations against a feature benchmark of three tools, then tested a working build of my own. Each finding below shows where it came from.</p>
+      <p class="intro rv">Before drawing anything, I talked to people who handle payments for small crypto teams and DAOs: who pays, from which wallet, and what goes wrong. I set those conversations against a feature benchmark of three tools, then tested the flows in a coded prototype. Each finding below shows where it came from.</p>
      </div>
      <div class="illo rv" aria-hidden="true">
       <svg viewBox="0 0 240 200">
@@ -749,14 +749,14 @@ footer a:hover{color:var(--ink)}
     <div class="methods">
      <div class="card method rv"><span class="ic"><svg><use href="#i-chat"/></svg></span><div><h3>Conversations</h3><p>People who handle money for small crypto teams and DAOs, about the last payment that went wrong.</p></div></div>
      <div class="card method rv" style="--d:.08s"><span class="ic g"><svg><use href="#i-grid"/></svg></span><div><h3>Feature benchmark</h3><p>Three payment tools compared feature by feature, against nine things teams need.</p></div></div>
-     <div class="card method rv" style="--d:.16s"><span class="ic a"><svg><use href="#i-code"/></svg></span><div><h3>Testing my own build</h3><p>Running the working first version showed where the designs fell short.</p></div></div>
+     <div class="card method rv" style="--d:.16s"><span class="ic a"><svg><use href="#i-code"/></svg></span><div><h3>Prototype testing</h3><p>Walking through a coded prototype showed where the designs fell short.</p></div></div>
     </div>
 
     <p class="sub rv"><b>How the six weeks went</b><span class="mono">from my project plan</span></p>
     <div class="card gantt rv" id="gantt">
      <div class="grow"><div>Research<small>chats, benchmark</small></div><div class="track"><i style="--a:0%;--w:11%;--k:0">4 days</i></div></div>
      <div class="grow"><div>Ideation<small>wireframes, user flows</small></div><div class="track"><i style="--a:11%;--w:17%;--k:1">1 week</i></div></div>
-     <div class="grow"><div>Build the MVP<small>and test it</small></div><div class="track"><i style="--a:26%;--w:33%;--k:2;background:#0f8a5f">2 weeks</i></div></div>
+     <div class="grow"><div>Prototype<small>and test it</small></div><div class="track"><i style="--a:26%;--w:33%;--k:2;background:#0f8a5f">2 weeks</i></div></div>
      <div class="grow"><div>UI and visuals<small>refining, 3D assets</small></div><div class="track"><i style="--a:50%;--w:50%;--k:3;background:#0b0d12">3 weeks</i></div></div>
      <div class="axis"><span>Weeks</span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></div>
     </div>
@@ -970,7 +970,7 @@ footer a:hover{color:var(--ink)}
      <div>
       <p class="label rv"><b>11</b>Edge states</p>
       <h2 class="split">My design file had two states. <span class="g">The real wallet had more.</span></h2>
-      <p class="intro rv">I built the first version myself with AI coding tools. In a design file, a payment is "about to send" or "sent". Running it showed the states in between, and each one needed words that keep people calm while money is in the air.</p>
+      <p class="intro rv">I prototyped the flow in code. In a design file, a payment is "about to send" or "sent". Running it showed the states in between, and each one needed words that keep people calm while money is in the air.</p>
      </div>
      <div class="illo rv" aria-hidden="true">
       <svg viewBox="0 0 240 200">
@@ -1005,8 +1005,8 @@ footer a:hover{color:var(--ink)}
     <div class="chhead">
      <div>
       <p class="label rv"><b>13</b>What I cut</p>
-      <h2 class="split">My first build did everything. <em class="s">This one does less.</em></h2>
-      <p class="intro rv">The first build, still live, has royalty pools, NFT collection balances and an analytics page. None of them help anyone pay a shared bill. <strong>Deleting them was the best design decision in the project.</strong></p>
+      <h2 class="split">My first draft did everything. <em class="s">This one does less.</em></h2>
+      <p class="intro rv">The first draft had royalty pools, NFT collection balances and an analytics page. None of them help anyone pay a shared bill. <strong>Deleting them was the best design decision in the project.</strong></p>
      </div>
      <div class="illo rv" aria-hidden="true">
       <svg viewBox="0 0 240 200">
@@ -1046,7 +1046,7 @@ footer a:hover{color:var(--ink)}
      <li><div>Promise only what you can keep.<span>"Locked fee" sounded better. "Never above your ceiling" is the one the product can actually honour.</span></div></li>
      <li><div>Build early to find the missing states.<span>The wallet states never showed up in my design files. They showed up the first time I ran the app.</span></div></li>
     </ol>
-    <div class="card next2 rv"><h3>What I'd do next</h3><ul><li>Run structured sessions with five treasurers, and test the fee ceiling screen first.</li><li>Rebuild the live app around the cut-down scope in this case study.</li><li>Test whether agreeing the fee up front really makes signers approve faster.</li></ul></div>
+    <div class="card next2 rv"><h3>What I'd do next</h3><ul><li>Run structured sessions with five treasurers, and test the fee ceiling screen first.</li><li>Build the cut-down scope in this case study as a real product.</li><li>Test whether agreeing the fee up front really makes signers approve faster.</li></ul></div>
    </section>
   </div>
  </div>
