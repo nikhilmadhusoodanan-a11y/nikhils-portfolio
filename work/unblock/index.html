@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock · B2B invoice dispute case study · Nikhil Krishna</title>
+<meta name="description" content="Unblock, an evidence workspace for B2B invoice disputes. A product design case study by Nikhil Krishna, from research to prototype.">
+<meta name="claude:search" content="A single scrolling product design case study for Unblock, an evidence workspace for B2B invoice disputes. Readers scroll through five chapters, from the problem to the outcome, with a sticky chapter rail, animated isometric illustrations and real prototype screens. Portfolio case study, UX case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+
+body{margin:0;background:#f5f5f5}
+.mono{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#64748d}
+.hand{font-family:Caveat,cursive;color:#4434d4}
+.num{font-feature-settings:"tnum"}
+.paper{background:#fffdf8;border:1px solid #e2dccd;box-shadow:0 1px 0 #e2dccd,0 10px 24px rgba(13,37,61,.08);border-radius:4px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#2b2b2b}
+.tile{background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:14px;transition:transform 160ms ease,box-shadow 160ms ease}.tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(13,37,61,.08)}
+.rail a{display:block;padding:5px 0 5px 14px;border-left:2px solid #e3e8ee;color:#64748d;font-size:13px;text-decoration:none}.rail a:hover{color:#0d253d}
+@keyframes thump{0%,62%{transform:rotate(-12deg) scale(2.2);opacity:0}70%{transform:rotate(-12deg) scale(.94);opacity:1}76%,94%{transform:rotate(-12deg) scale(1);opacity:1}100%{opacity:0}}
+@keyframes fall{0%,18%{transform:translateY(-40px);opacity:0}30%,86%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes hop{0%,10%{left:6%;top:18%}22%,32%{left:70%;top:10%}44%,54%{left:78%;top:62%}66%,76%{left:30%;top:74%}88%,100%{left:6%;top:18%}}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes u-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes u-drop{0%,20%{transform:translateY(-60px);opacity:0}40%,85%{transform:translateY(0);opacity:1}100%{opacity:0}}@keyframes u-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes u-pop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-12px)}}@keyframes u-scan{0%,100%{transform:translate(-40px,10px)}50%{transform:translate(0,0)}}@keyframes u-tilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}@keyframes u-spin{to{transform:rotate(360deg)}}@keyframes u-fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(14px,-14px) rotate(-3deg)}}@keyframes u-stamp{0%,40%{transform:translateY(-40px)}55%,75%{transform:translateY(0)}100%{transform:translateY(-40px)}}@keyframes u-ink{0%,52%{opacity:0}58%,90%{opacity:1}100%{opacity:0}}.u-float{animation:u-float 3s ease-in-out infinite}.u-drop1{animation:u-drop 4s ease-out infinite}.u-drop2{animation:u-drop 4s ease-out .3s infinite}.u-bob1{animation:u-bob 3.2s ease-in-out infinite}.u-bob2{animation:u-bob 3.2s ease-in-out .5s infinite}.u-bob3{animation:u-bob 3.2s ease-in-out 1s infinite}.u-pop0{animation:u-pop 3s ease-out infinite}.u-pop1{animation:u-pop 3s ease-out 1s infinite}.u-pop2{animation:u-pop 3s ease-out 2s infinite}.u-scan{animation:u-scan 3.6s ease-in-out infinite}.u-tilt{animation:u-tilt 3.6s ease-in-out infinite}.u-spin{animation:u-spin 6s linear infinite}.u-fly{animation:u-fly 3s ease-in-out infinite}.u-stamp{animation:u-stamp 3s cubic-bezier(.5,0,.2,1) infinite}.u-ink{animation:u-ink 3s linear infinite}@media (prefers-reduced-motion:reduce){[class^="u-"],[class*=" u-"]{animation:none!important}}
+@keyframes strike{0%,25%{width:0}45%,100%{width:100%}}
+@keyframes grow{0%,15%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+@keyframes walk{0%{left:0%}100%{left:100%}}
+@keyframes u-dart{0%,25%{transform:translate(70px,-80px);opacity:0}40%,85%{transform:translate(0,0);opacity:1}100%{opacity:0}}
+@keyframes u-wave{0%,100%{transform:skewY(0)}50%{transform:skewY(-6deg)}}
+@keyframes glow{0%,100%{background:#fff}50%{background:#fff6d6}}
+.u-dart{animation:u-dart 3.6s cubic-bezier(.3,0,.2,1) infinite}.u-wave{animation:u-wave 2.6s ease-in-out infinite}
+.out{position:relative}.out .bar{position:absolute;left:0;top:50%;height:2px;background:#e5484d;animation:strike 6s ease-out infinite}
+@keyframes travel{0%{left:0%}100%{left:100%}}
+@keyframes dots{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes u-slide{0%,20%{transform:translate(0,0)}45%,80%{transform:translate(-26px,15px)}100%{transform:translate(0,0)}}
+@keyframes u-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes scan{0%{top:6%}50%{top:86%}100%{top:6%}}
+@keyframes flip{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes flip2{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.u-slide{animation:u-slide 4s ease-in-out infinite}.u-blink{animation:u-blink 3.4s linear infinite}
+.chip{display:inline-block;padding:3px 8px;border-radius:4px;font-size:12px;line-height:1.35}
+@keyframes u-tip{0%,30%{transform:rotate(0)}50%,70%{transform:rotate(14deg)}85%,100%{transform:rotate(0)}}
+.u-tip{animation:u-tip 4s ease-in-out infinite}
+@keyframes s1{0%,30%{opacity:1}33%,100%{opacity:0}}@keyframes s2{0%,30%{opacity:0}33%,63%{opacity:1}66%,100%{opacity:0}}@keyframes s3{0%,63%{opacity:0}66%,97%{opacity:1}100%{opacity:0}}
+@keyframes pin{0%,100%{box-shadow:0 0 0 0 rgba(83,58,253,.5)}50%{box-shadow:0 0 0 8px rgba(83,58,253,0)}}
+@keyframes outline{0%,40%{outline-color:transparent}55%,90%{outline-color:#533afd}100%{outline-color:transparent}}
+@keyframes count{0%{content:"6"}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.frame{background:#fff;border:1px solid #e3e8ee;border-radius:12px;overflow:hidden}
+.pin{position:absolute;width:24px;height:24px;border-radius:9999px;background:#533afd;color:#fff;font:600 12px/24px Inter,sans-serif;text-align:center;animation:pin 2s infinite}
+@keyframes u-grow{0%,10%{transform:scaleY(.2)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.2)}}
+.u-grow0{animation:u-grow 4s ease-out infinite}.u-grow1{animation:u-grow 4s ease-out .2s infinite}.u-grow2{animation:u-grow 4s ease-out .4s infinite}
+@keyframes u-hop{0%,15%{transform:translate(0,0)}25%{transform:translate(24px,-40px)}33%,48%{transform:translate(48px,-8px)}58%{transform:translate(72px,-48px)}66%,90%{transform:translate(95px,-16px)}100%{transform:translate(0,0)}}
+.u-hop{animation:u-hop 4.5s ease-in-out infinite}
+@keyframes needle{0%,100%{transform:rotate(-50deg)}20%{transform:rotate(30deg)}35%{transform:rotate(-10deg)}55%{transform:rotate(55deg)}75%{transform:rotate(-35deg)}}
+@keyframes ticker{0%,100%{transform:translateY(0)}25%{transform:translateY(-22px)}50%{transform:translateY(-44px)}75%{transform:translateY(-66px)}}
+
+
+/* VOICE: wry, plain-spoken finance detective story
+   IDEA: a case file you scroll through, chapter tabs on the left
+   PICTURE: isometric hatched objects + real prototype screens
+   COLOUR and TYPE: Unblock indigo #533afd, navy #1c1e54, soft grounds; Inter, Plex Mono labels, Caveat notes
+   LAYOUT: sticky rail 200px + one long column, same as the canvas chapters */
+:root{color-scheme:light}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#f5f5f5;color:#0d253d;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+*{box-sizing:border-box}
+.prog{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;pointer-events:none}.prog i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:#533afd}
+header.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(40px,calc((100vw - 1280px)/2 + 40px));background:rgba(245,245,245,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.sc{border-bottom-color:#e3e8ee}
+.logo img{display:block;height:22px;width:auto}
+.hello{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:9999px;background:#1c1e54;color:#fff;text-decoration:none;font-size:14px;font-weight:500;transition:background .2s,translate .2s}.hello:hover{background:#533afd;translate:0 -1px}.hello:active{translate:0 1px}
+.layout{max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px}
+.rail{position:sticky;top:84px;align-self:start;padding-top:52px;max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:none}
+.toc{position:relative;display:flex;flex-direction:column;padding-left:20px}
+.tline{position:absolute;left:3px;top:4px;bottom:4px;width:2px;background:#e3e8ee;border-radius:2px;overflow:hidden}.tline i{display:block;width:100%;height:100%;background:#c9c3ff;transform-origin:top;transform:scaleY(var(--p,0))}
+.ind{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:9999px;background:#533afd;box-shadow:0 0 0 4px rgba(83,58,253,.15);transform:translateY(var(--y,0));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.rail .toc a{display:block;padding:5px 0;border:0;color:#8a94a6;font-size:14px;line-height:1.3;text-decoration:none;transition:color .25s,translate .25s}
+.rail .toc a.gap{margin-top:14px}
+.rail .toc a:hover{color:#0d253d;translate:3px 0}.rail .toc a.on{color:#0d253d;font-weight:500}
+.rnote{font-size:20px;margin-top:22px;transform:rotate(-3deg)}
+.totop{display:inline-block;margin-top:14px;font-size:13px;color:#64748d;text-decoration:none;opacity:0;transition:opacity .3s}.totop.vis{opacity:1}.totop:hover{color:#533afd}
+.crumb,.tnav{display:flex;align-items:center;gap:10px;font-size:14px}.crumb a,.tnav a{color:#64748d;text-decoration:none;transition:color .2s}.crumb a:hover,.tnav a:hover{color:#0d253d}.crumb span{color:#c9d1dc}
+.tnav{gap:22px}.tnav a.hello{color:#fff}.tnav a.hello:hover{color:#fff}
+.cap{margin:12px 0 0;font-size:14px;font-style:italic;color:#64748d;text-align:center}
+.foot{margin-top:80px;border-top:1px solid #dcdcdc}.fin{max-width:1280px;margin:0 auto;padding:40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.soc{display:flex;flex-wrap:wrap;gap:22px}.soc a{color:#0d253d;text-decoration:none;font-size:15px;background:linear-gradient(#533afd,#533afd) 0 100%/0 1.5px no-repeat;transition:background-size .3s}.soc a:hover{background-size:100% 1.5px}
+.fcr{display:flex;gap:8px;font-size:14px;color:#64748d}.fcr a{color:#64748d;text-decoration:none}
+.flogo{grid-column:1/-1;width:100%;height:auto;opacity:.06;margin-top:24px}
+.chapter{scroll-margin-top:80px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter .8s ease var(--d,0s)}
+.js .rv.in{opacity:1;transform:translateY(0);filter:none}
+.js .wr .w{display:inline-block;opacity:0;transform:translateY(.3em);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .6s ease;transition-delay:calc(var(--i)*55ms)}
+.js .wr.in .w{opacity:1;transform:none;filter:none}
+/* spotlight cards */
+.tile{position:relative;isolation:isolate}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;background:none;opacity:0;transition:opacity .3s;pointer-events:none;z-index:-1}
+.tile:hover{transform:none;border-color:#c9c3ff}.tile:hover::before{opacity:1}
+.tile{transition:translate .25s ease,box-shadow .25s ease,border-color .25s ease}
+.frame img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.frame:hover img{transform:scale(1.025)}
+.h3d{transform-origin:50% 0;transform:perspective(1400px) rotateX(var(--rx,0deg)) scale(var(--sc,1));will-change:transform}
+.poster{transition:translate .3s ease,box-shadow .3s ease}.poster:hover{translate:0 -4px;box-shadow:0 24px 50px rgba(13,37,61,.14)}
+.pl{will-change:translate}
+/* marquee */
+.marq{margin:0 0 8px;padding:20px 0;border-block:1px solid #dcdcdc;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mtrack{display:flex;gap:44px;width:max-content;animation:marq 38s linear infinite}.marq:hover .mtrack{animation-play-state:paused}
+.mtrack span{font:500 22px/1 Inter,sans-serif;color:#8a94a6;white-space:nowrap;display:inline-flex;align-items:center;gap:44px}.mtrack span::after{content:"";width:8px;height:8px;border-radius:2px;background:#533afd;transform:rotate(45deg)}
+@keyframes marq{to{transform:translateX(-50%)}}
+a:focus-visible,button:focus-visible{outline:2px solid #533afd;outline-offset:3px;border-radius:6px}
+@media (max-width:980px){
+ .layout{grid-template-columns:minmax(0,1fr);padding:0 18px;gap:0}.rail{display:none}
+ header.top{padding:12px 18px}header.top .tnav a:not(.hello){display:none}
+ main [style*="grid-template-columns"]:not([style*="repeat(7"]){grid-template-columns:minmax(0,1fr)!important}
+ main [style*="width: 300px"]{width:100%!important}
+ main h1{font-size:44px!important;letter-spacing:-1.5px!important}main h2{font-size:34px!important;letter-spacing:-1px!important}
+ #hero [style*="height: 640px"]{height:auto!important;display:flex;flex-direction:column;gap:18px}
+ #hero [style*="height: 640px"]>*{position:relative!important;inset:auto!important;transform:none!important}
+ #complexity [style*="height: 560px"]{height:auto!important;display:flex;flex-wrap:wrap;gap:12px;padding:16px}
+ #complexity [style*="height: 560px"]>*{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important}
+ #users [style*="repeat(7"]{min-width:720px}#users [style*="repeat(7"]{overflow:visible}#users .tile[style*="26px 28px"]{overflow-x:auto}
+ #matrix [style*="590px"] .pin{display:none}
+ .mtrack span{font-size:17px}
+ main [style*="max-content"]{width:auto!important;max-width:100%!important}
+ #problem [style*="font-size: 44px"]{font-size:32px!important}
+ #users [style*="padding: 26px 28px"]{overflow-x:auto}
+ #users [style*="padding: 26px 28px"] .hand{position:static!important;margin-top:12px}
+ main{min-width:0}
+ main .hand[style*="position: absolute"]{position:static!important;display:block;margin-top:12px}
+ #workflow [style*="top: 58px"],#workflow svg[preserveAspectRatio]{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .wr .w{opacity:1!important;transform:none!important;filter:none!important}html{scroll-behavior:auto}}
+
+.eyebrow{font:500 14px/1.3 Inter,sans-serif;color:#64748d}
+.chlabel{display:flex;align-items:baseline;gap:14px;padding-bottom:14px;border-bottom:1px solid #dcdcdc}.chlabel span{font:500 12px "IBM Plex Mono",monospace;color:#533afd}.chlabel b{font-weight:600;font-size:15px}
+.stack>div{position:sticky;top:calc(96px + var(--k,0)*22px);background:#fff;border:1px solid #e3e8ee;border-radius:24px;padding:28px;transform-origin:50% 0;transform:scale(var(--s,1));box-shadow:0 -8px 30px rgba(13,37,61,.04)}
+.scrub .sw{transition:opacity .25s}
+/* 21st-style extras: frame wipe, ink notes, drawn chapter lines, tilt */
+.js .frame.rv{clip-path:inset(12% 8% 12% 8% round 12px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter .8s ease var(--d,0s),clip-path 1.2s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .frame.rv.in{clip-path:inset(-80px -80px -80px -80px round 12px)}
+.js .frame.rv.in.tilt{transition:transform .18s ease-out}
+.js main .hand.ink{clip-path:inset(-14px 100% -14px -14px);transition:clip-path 1.4s cubic-bezier(.4,0,.2,1) .3s}
+.js main .hand.ink.in{clip-path:inset(-14px -14px -14px -14px)}
+.js .chlabel{position:relative;border-bottom-color:transparent}
+.js .chlabel::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#533afd;transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.7,.2,1),background 1.4s ease 1.1s}
+.js .chlabel.in::after{transform:scaleX(1);background:#dcdcdc}
+@media (prefers-reduced-motion:reduce){.js .frame.rv,.js main .hand.ink{clip-path:none!important}.js .chlabel::after{transform:none!important;background:#dcdcdc!important}}
+@media (max-width:980px){.stack>div{position:relative;top:auto;transform:none}}
+main{overflow-wrap:break-word}main img{max-width:100%;height:auto}main table{display:block;max-width:100%;overflow-x:auto}
+main .num[style*="display: flex"]{flex-wrap:wrap;row-gap:4px}
+@media (min-width:981px) and (max-width:1180px){
+ .layout{grid-template-columns:176px minmax(0,1fr);gap:36px;padding:0 28px}
+ main h1{font-size:62px!important;letter-spacing:-2.4px!important}main h2{font-size:44px!important}
+ main [style*="minmax(0,1fr) 300px"]{grid-template-columns:minmax(0,1fr) 250px!important}main [style*="width: 300px"]:not([style*="position: absolute"]){width:250px!important}main [style*="width: 300px"]>div[style*="height: 300px"]{height:250px!important}
+}
+@media (max-width:980px){#hero dl{grid-template-columns:repeat(2,minmax(0,1fr))!important}.fin{padding:32px 18px}}
+@media (max-width:640px){
+ main section{padding-top:56px!important;padding-bottom:56px!important}
+ main h1{font-size:36px!important;letter-spacing:-1px!important}main h2{font-size:29px!important;letter-spacing:-.6px!important}
+ main p[style*="font-size: 19px"],main p[style*="font-size: 21px"]{font-size:17px!important}
+ main p[style*="font-size: 24px"]{font-size:20px!important}
+ .scrub{font-size:23px!important}
+ main [style*="padding: 40px 44px"]{padding:26px 20px!important}
+ main [style*="padding: 28px"]:not(section){padding:20px!important}
+ main [style*="padding: 24px 26px"]{padding:18px!important}
+ #problem [style*="font-size: 44px"]{font-size:28px!important}
+ main [style*="margin-top: 48px"],main [style*="margin-top: 64px"]{margin-top:32px!important}
+ main [style*="font-size: 36px"]{font-size:28px!important}
+ main [style*="height: 380px"]{height:320px!important}
+ .stack>div{padding:18px;border-radius:18px}
+ .mtrack span{font-size:15px;gap:28px}.mtrack{gap:28px}
+ .fin{grid-template-columns:minmax(0,1fr)}
+ .hand{font-size:21px!important}
+}
+@media (max-width:380px){
+ #hero dl{grid-template-columns:minmax(0,1fr)!important}
+ main h1{font-size:31px!important}main h2{font-size:25px!important}
+ .layout{padding:0 14px}header.top{padding:10px 14px}
+}
+
+
+/* clean pass */
+main .hand{font-size:22px!important;color:#533afd;opacity:.9}
+.tile{box-shadow:none!important}
+.stack>div{box-shadow:none}
+.rnote{display:none}
+main section{padding-top:112px!important;padding-bottom:112px!important}
+.chapter:first-child section:first-child{padding-top:64px!important}
+@media (max-width:980px){main section{padding-top:72px!important;padding-bottom:72px!important}}
+
+/* premium pass */
+body{background:#f7f7f8}
+header.top{background:rgba(247,247,248,.86)}
+main .hand{font-family:Inter,system-ui,sans-serif!important;font-style:italic;font-size:15px!important;color:#64748d!important;transform:none!important;opacity:1}
+.lite{background:#fff!important;color:#0d253d!important;border:1px solid #e6e8ec!important}
+.lite [style*="color: #fff"],.lite [style*="color: #e7e4ff"]{color:#0d253d!important}
+.lite [style*="color: #b9b9f9"],.lite [style*="color: #c9c3ff"]{color:#64748d!important}
+.lite [style*="color: #ff8f93"]{color:#b4232c!important}
+.lite [style*="color: #ffcf5c"]{color:#64748d!important}
+.lite [style*="rgba(255,255,255,.07)"],.lite [style*="rgba(255,255,255,.08)"]{background:#f6f6f8!important}
+.lite [style*="rgba(255,255,255,.12)"]{border-color:#eceef2!important}
+.lite [style*="background: #533afd"]{color:#fff!important}
+.lite [style*="background: #533afd"] *{color:#fff!important}
+[data-now]{background:#fff!important;color:#0d253d!important;border:1.5px solid #533afd}
+.tile,main [style*="border: 1px solid #e3e8ee"]{border-color:#e6e8ec!important}
+main [style*="border-radius: 20px; background: #efeff1"]{border:1px solid #e9e9ec}
+main h2{text-wrap:balance}
+main p{text-wrap:pretty}
+.stack>div{border-color:#e6e8ec}
+
+/* hero flow */
+.flow{position:relative;aspect-ratio:1440/900;overflow:hidden;background:#f6f9fc}
+.fs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.015);transition:opacity .6s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.fs.on{opacity:1;transform:none}
+.fdim{position:absolute;inset:0;background:rgba(13,37,61,.32);opacity:0;transition:opacity .5s}
+.flow.ph .fdim{opacity:1}
+.fphone{position:absolute;right:9%;top:6%;height:88%;aspect-ratio:390/844;border:7px solid #1c1e54;border-radius:30px;overflow:hidden;background:#fff;transform:translateY(115%);transition:transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 60px rgba(13,37,61,.3)}
+.fphone img{display:block;width:100%;height:100%;object-fit:cover}
+.flow.ph .fphone{transform:none}
+.fcur{position:absolute;left:0;top:0;width:22px;height:22px;z-index:3;transform:translate(var(--cx,50%),var(--cy,60%));transition:transform 1s cubic-bezier(.45,0,.2,1);pointer-events:none}
+.fcur svg{display:block;transition:transform .15s}
+.fcur.dn svg{transform:scale(.82)}
+.fclick{position:absolute;left:-14px;top:-14px;width:30px;height:30px;border-radius:9999px;border:2px solid #533afd;opacity:0}
+.fcur.dn .fclick{animation:fclick .6s ease-out}
+@keyframes fclick{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+.fring{position:absolute;left:0;top:0;width:120px;height:44px;margin:-22px 0 0 -60px;border-radius:10px;box-shadow:0 0 0 2px #533afd,0 0 0 8px rgba(83,58,253,.15);opacity:0;transform:translate(var(--rx2,0),var(--ry2,0));transition:opacity .4s;z-index:2;pointer-events:none}
+.fring.on{opacity:1}
+.fsteps{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.fsteps button{flex:1 1 0;min-width:110px;text-align:left;border:0;background:none;padding:10px 0 0;font:500 13px/1.3 Inter,sans-serif;color:#8a94a6;cursor:pointer;position:relative}
+.fsteps button::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#e3e8ee;border-radius:2px}
+.fsteps button::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:#533afd;border-radius:2px;transform-origin:left;transform:scaleX(0)}
+.fsteps button.done::after{transform:scaleX(1)}
+.fsteps button.on{color:#0d253d}.fsteps button.on::after{animation:fbar var(--dur,3.4s) linear forwards}
+.fsteps button:hover{color:#0d253d}
+@keyframes fbar{to{transform:scaleX(1)}}
+.fsteps b{display:block;font:500 11px "IBM Plex Mono",monospace;color:#b0b8c4;margin-bottom:2px}.fsteps button.on b{color:#533afd}
+.fpaper{display:none}
+@media (max-width:980px){.fsteps button{min-width:30%}}
+@media (prefers-reduced-motion:reduce){.fcur,.fring{display:none}}
+/* ---- summary slides ---- */
+.full{display:none}.full.open{display:block}
+.sum{position:relative}
+.sl{min-height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center;padding:88px max(40px,calc((100vw - 1200px)/2));border-bottom:1px solid #e6e8ec;position:relative}
+.sl .k{margin:0 0 18px;font:500 14px/1.3 Inter,sans-serif;color:#64748d}.sl .k b{font:500 12px "IBM Plex Mono",monospace;color:#533afd;margin-right:10px}
+.sl h1{margin:0;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:600;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
+.sl h2{margin:0;font-size:clamp(34px,4.4vw,60px);line-height:1.02;font-weight:600;letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
+.sl h2.wide{max-width:22ch}
+.sl h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.lede{margin:24px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#273951;max-width:46ch}
+.meta{margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:14px 40px;padding-top:18px;border-top:1px solid #dcdcdc}
+.meta dt{font-size:13px;color:#64748d}.meta dd{margin:4px 0 0;font-size:15px;font-weight:500}
+.s1{justify-content:flex-start;padding-top:56px}
+.sw1{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.sflow .fsteps button{min-width:0;font-size:12px}
+.snext{margin-top:40px;align-self:flex-start;display:inline-flex;gap:10px;color:#64748d;text-decoration:none;font-size:14px}.snext span{display:inline-block;animation:ucsnudge 1.8s ease-in-out infinite}.snext:hover{color:#0d253d}
+@keyframes ucsnudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.sgrid.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.pts{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:14px;max-width:44ch}
+.pts li{padding-left:20px;position:relative;font-size:17px;line-height:1.5;color:#273951}.pts li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:#533afd}
+.gapc{background:#fff;border:1px solid #e6e8ec;border-radius:16px;padding:28px}
+.gr{display:grid;grid-template-columns:72px minmax(0,1fr) 92px;align-items:center;gap:14px;padding:8px 0;font-size:14px;color:#64748d}
+.gr b{text-align:right;color:#0d253d;font-weight:600;font-variant-numeric:tabular-nums}
+.gb{height:12px;border-radius:6px;background:#f1f2f5;display:flex;gap:3px;overflow:hidden}
+.gb i{display:block;height:100%;width:var(--w);background:#1c1e54;border-radius:6px;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.gb i.pd{background:#533afd}
+.gsplit{width:16.5%;background:none}.gsplit i{background:#ff8a5c;border-radius:3px}.gsplit i:nth-child(2){background:#ffb08a}.gsplit i:nth-child(3){background:#ffd2bd}.gsplit i.unk{background:#e5484d}
+.gx b{color:#c2410c}
+.in .gb i{transform:scaleX(1)}.in .gr:nth-child(2) .gb i{transition-delay:.25s}.in .gx .gb i{transition-delay:.55s}.in .gx .gb i:nth-child(2){transition-delay:.65s}.in .gx .gb i:nth-child(3){transition-delay:.72s}.in .gx .gb i:nth-child(4){transition-delay:.8s}
+.dl{margin:18px 0 0;padding:16px 0 0;border-top:1px solid #eef0f3;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:14px}
+.dl li{display:flex;gap:8px;align-items:baseline}.dl b{font:500 12px "IBM Plex Mono",monospace;color:#64748d}.dl em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;font-weight:500}.dl .unk em{color:#b4232c}
+.srcs{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:#64748d}.srcs span{padding:4px 10px;border:1px solid #e6e8ec;border-radius:999px;background:#fff;color:#273951}
+.io{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px}
+.io>div{background:#fff;border:1px solid #e6e8ec;border-radius:16px;padding:26px 28px}
+.io ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.io li{font-size:17px;display:flex;gap:12px;align-items:baseline}.io li::before{content:"✓";color:#0b7a43;font-size:14px;font-weight:700}
+.io .no li{color:#8a94a6;text-decoration:line-through;text-decoration-color:#e5484d}.io .no li::before{content:"✕";color:#e5484d;text-decoration:none}
+.rule{margin:40px 0 0;font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.02em}.rule span:nth-child(2){color:#533afd}.rule span:nth-child(3){color:#8a94a6}
+.dark{background:#1c1e54;color:#fff;border-bottom-color:#1c1e54}
+.dark .k{color:#b9b9f9}.dark .k b{color:#ffcf5c}
+.calls{margin:28px 0 0;padding:0;list-style:none;counter-reset:c;display:grid;gap:16px;max-width:40ch}
+.calls li{counter-increment:c;position:relative;padding-left:40px;font-size:16px;line-height:1.5;color:#c9c3ff}.calls li::before{content:counter(c);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:999px;background:#533afd;color:#fff;font:600 12px/24px Inter,sans-serif;text-align:center}.calls b{color:#fff;font-weight:600}
+.fine{margin:26px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#b9b9f9;max-width:44ch}
+.mx{margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.35);max-height:70svh}
+.mx img{display:block;width:100%;height:auto;transform:translateY(var(--my,0));transition:transform .1s linear}
+.ppl{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ppl article{background:#fff;border:1px solid #e6e8ec;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pi{height:200px;overflow:hidden;background:#eef0f3;border-bottom:1px solid #e6e8ec}
+.pi img{display:block;width:150%;max-width:none;transform-origin:0 0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pi.ph{display:flex;justify-content:center;padding-top:16px;background:#d6f2e1}.pi.ph img{width:46%;border-radius:18px 18px 0 0;box-shadow:0 0 0 5px #1c1e54}
+.ppl article:hover .pi img{transform:scale(1.04)}.ppl article:hover .pi.ph img{transform:translateY(-6px)}
+.ppl .who{margin:20px 22px 4px;font-size:13px;color:#64748d}.ppl h3{margin:0 22px}.ppl article>p:last-child{margin:8px 22px 24px;font-size:15px;line-height:1.5;color:#273951}
+.ns{margin:28px 0 0;padding:22px 24px;border-left:3px solid #533afd;background:#fff;border-radius:0 12px 12px 0;font-size:19px;line-height:1.45;font-weight:500;max-width:46ch}.ns span{display:block;margin-bottom:6px;font-size:13px;font-weight:500;color:#533afd}
+.sh{margin:0 0 14px!important;font-size:14px!important;color:#64748d;font-weight:500!important}
+.learn{margin:0;padding:0;list-style:none;counter-reset:l;display:grid;gap:0}
+.learn li{counter-increment:l;display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-top:1px solid #e6e8ec;font-size:18px;line-height:1.4;font-weight:500}.learn li::before{content:"0" counter(l);font:500 12px/2 "IBM Plex Mono",monospace;color:#533afd}
+.cta{margin-top:64px;padding-top:40px;border-top:1px solid #dcdcdc;display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:center}
+.go{grid-row:span 2;display:inline-flex;align-items:center;gap:14px;height:60px;padding:0 28px;border:0;border-radius:999px;background:#1c1e54;color:#fff;font:600 17px Inter,sans-serif;cursor:pointer;transition:background .2s,translate .2s}
+.go span{transition:transform .3s}.go:hover{background:#533afd}.go:hover span{transform:translateX(5px)}.go:active{translate:0 1px}
+.cta p{margin:0;font-size:14px;color:#64748d}
+.jump{display:flex;flex-wrap:wrap;gap:6px}.jump a{padding:6px 12px;border:1px solid #e6e8ec;border-radius:999px;background:#fff;color:#273951;font-size:13px;text-decoration:none;transition:border-color .2s,color .2s}.jump a:hover{border-color:#533afd;color:#533afd}
+.sdots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:40;transition:opacity .3s}
+.sdots a{width:8px;height:8px;border-radius:999px;background:#c9ced6;transition:background .2s,height .3s}.sdots a.on{background:#533afd;height:22px}
+.sdots.off{opacity:0;pointer-events:none}
+.tfull{font-weight:500}
+.tosum{display:block;margin:0 0 18px;font-size:13px;color:#533afd!important;text-decoration:none;border:0!important;padding:0!important}
+/* slide reveal */
+.js .sl .a{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n,0)*90ms)}
+.js .sl.in .a{opacity:1;transform:none}
+@media (max-width:980px){
+ .sl{min-height:auto;padding:64px 20px}
+ .sw1,.sgrid,.sgrid.rev,.io,.ppl{grid-template-columns:minmax(0,1fr);gap:32px}
+ .meta{grid-template-columns:1fr 1fr}
+ .sdots{display:none}
+ .sflow .fsteps button{min-width:30%}
+ .cta{grid-template-columns:minmax(0,1fr)}.go{grid-row:auto;justify-self:start}
+ .mx{max-height:none}
+ .tfull{display:none}
+}
+@media (prefers-reduced-motion:reduce){.js .sl .a{opacity:1;transform:none}.gb i{transform:none}.snext span{animation:none}}
+</style>
+</head>
+<body id="top">
+<div class="prog" aria-hidden="true"><i></i></div>
+<header class="top"><nav class="crumb" aria-label="Breadcrumb"><a href="/#works">Work</a><span>/</span><a href="#top" class="logo"><img src="img/logo.png" alt="Unblock" width="92" height="22"></a></nav><nav class="tnav"><a href="/#works">Work</a><a href="/#playground">Playground</a><a href="/#about">About</a><a href="#full" class="tfull" data-open>Full case study</a><a href="mailto:nikhilmadhusoodanan@gmail.com" class="hello">Say hello</a></nav></header>
+<div class="sum" id="summary">
+<nav class="sdots" aria-label="Summary slides"><a href="#s1" aria-label="Overview"></a><a href="#s2" aria-label="The problem"></a><a href="#s3" aria-label="The strategy"></a><a href="#s4" aria-label="The matrix"></a><a href="#s5" aria-label="The flow"></a><a href="#s6" aria-label="The outcome"></a></nav>
+
+<section class="sl s1" id="s1" aria-labelledby="s1h">
+ <div class="sw1">
+  <div class="sin">
+   <p class="k a">Unblock · Product design case study</p>
+   <h1 id="s1h" class="a">The evidence layer for B2B invoice disputes.</h1>
+   <p class="lede a">Big buyers pay suppliers less than the invoice and explain later. Unblock helps a small finance team prove, or accept, each deduction, with every fact traced to its source.</p>
+   <dl class="meta a"><div><dt>Role</dt><dd>Product designer, solo</dd></div><div><dt>Timeline</dt><dd>3 weeks</dd></div><div><dt>Scope</dt><dd>Research to prototype</dd></div><div><dt>Type</dt><dd>Concept · B2B fintech</dd></div></dl>
+  </div>
+  <div class="a sflow"><div class="fwrap" style="position: relative">
+<div style="position: relative; background: #fff; border: 1px solid #dcdcdc; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px rgba(13,37,61,.12)">
+<div style="height: 36px; border-bottom: 1px solid #e3e8ee; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #fafafa"><span style="width: 10px; height: 10px; border-radius: 9999px; background: #e3e8ee"></span><span style="width: 10px; height: 10px; border-radius: 9999px; background: #e3e8ee"></span><span style="width: 10px; height: 10px; border-radius: 9999px; background: #e3e8ee"></span><span class="mono furl" style="margin-left: 14px; font-size: 11px; text-transform: none; letter-spacing: 0">app.unblock.in/short-payments</span></div>
+<div class="flow" role="img" aria-label="Animated walkthrough of one short payment: open it, open the biggest deduction, ask Quality, Quality confirms on a phone, the matrix row turns Confirmed, approve the decision.">
+<img class="fs on" data-k="q" src="img/fl_q.jpg" alt="">
+<img class="fs" data-k="s" src="img/fl_s.jpg" alt="">
+<img class="fs" data-k="w" src="img/fl_w.jpg" alt="">
+<img class="fs" data-k="w2" src="img/fl_w2.jpg" alt="">
+<img class="fs" data-k="x" src="img/fl_x.jpg" alt="">
+<div class="fdim"></div>
+<div class="fphone"><img src="img/fl_o.jpg" alt=""></div>
+<span class="fring"></span>
+<div class="fcur"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2l15 8.2-6.4 1.6-3 6.2z" fill="#0d253d" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="fclick"></span></div>
+</div>
+</div>
+<div class="fsteps" role="tablist" aria-label="Flow steps"></div>
+<div class="paper fpaper" style="position: absolute; right: -36px; bottom: 34px; width: 250px; padding: 18px; transform: rotate(4deg)">
+<div style="font-weight: 600; letter-spacing: 1px">DEBIT NOTE</div>
+<div style="margin-top: 4px">No. DN-5531 · 16.11.2026</div>
+<div style="margin-top: 14px; border-top: 1px dashed #bbb; padding-top: 10px; position: relative">Rejected material, 400 nos<br>SB-40 bracket @ 90.00<br>+ GST 18%<div style="position: absolute; left: 114px; top: 43px; padding: 6px 10px; border: 3px solid #c4313c; color: #c4313c; font: 700 18px/1 'IBM Plex Mono', monospace; letter-spacing: 1px; border-radius: 4px; animation: thump 4s ease-out infinite; font-size: 18px; font-weight: 700; line-height: 1; transform: rotate(-17deg)">SHORT PAID</div></div>
+<div class="num" style="margin-top: 10px; font-weight: 600; font-size: 15px">Rs. 42,480.00</div>
+
+</div>
+
+</div></div>
+ </div>
+ <a class="snext" href="#s2">The story in five slides <span aria-hidden="true">↓</span></a>
+</section>
+
+<section class="sl" id="s2" aria-labelledby="s2h">
+ <div class="sgrid">
+  <div>
+   <p class="k a"><b>01</b> The problem</p>
+   <h2 id="s2h" class="a">₹68,000 short. Four reasons. Seven places to look.</h2>
+   <ul class="pts a">
+    <li>Buyers deduct first and explain later, in a debit note, an email or not at all.</li>
+    <li>The proof is split across Tally, Excel, WhatsApp, inboxes and paper registers.</li>
+    <li>Nobody owns the investigation, so small teams write it off or miss the reply deadline.</li>
+   </ul>
+  </div>
+  <div class="a">
+   <div class="gapc" aria-label="Invoice ₹4,13,000, paid ₹3,45,000, ₹68,000 short across four deductions">
+    <div class="gr"><span>Invoiced</span><div class="gb"><i style="--w:100%"></i></div><b>₹4,13,000</b></div>
+    <div class="gr"><span>Paid</span><div class="gb"><i style="--w:83.5%" class="pd"></i></div><b>₹3,45,000</b></div>
+    <div class="gr gx"><span>Short</span><div class="gb gsplit"><i style="--w:62.5%"></i><i style="--w:26.5%"></i><i style="--w:1%"></i><i style="--w:10%" class="unk"></i></div><b>₹68,000</b></div>
+    <ol class="dl">
+     <li><b>D1</b> Quality rejection<em>₹42,480</em></li>
+     <li><b>D2</b> Late delivery<em>₹18,000</em></li>
+     <li><b>D3</b> TDS<em>₹350</em></li>
+     <li class="unk"><b>D4</b> No reason given<em>₹7,170</em></li>
+    </ol>
+   </div>
+   <p class="srcs">Evidence lives in <span>Tally</span><span>Excel</span><span>WhatsApp</span><span>Email</span><span>GRN register</span><span>Lorry receipt</span><span>QC report</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="sl" id="s3" aria-labelledby="s3h">
+ <p class="k a"><b>02</b> The strategy</p>
+ <h2 id="s3h" class="a wide">Build the investigation, not another ERP.</h2>
+ <div class="io a">
+  <div><h3>Unblock does</h3><ul><li>Split the gap into deductions</li><li>Set each claim against our records</li><li>Trace every fact to its page</li><li>Ask the one colleague who knows</li><li>Package a decision and a response</li></ul></div>
+  <div class="no"><h3>Unblock refuses</h3><ul><li>Post entries to Tally</li><li>Email the buyer</li><li>Predict recovery odds</li><li>Run collections</li><li>Build a buyer portal</li></ul></div>
+ </div>
+ <p class="rule a"><span>AI drafts.</span> <span>Rules calculate.</span> <span>People decide.</span></p>
+</section>
+
+<section class="sl dark" id="s4" aria-labelledby="s4h">
+ <div class="sgrid rev">
+  <div>
+   <p class="k a"><b>03</b> The signature</p>
+   <h2 id="s4h" class="a">Their claim on one side. Our proof on the other.</h2>
+   <ol class="calls a">
+    <li><b>Each row is one thing the buyer claims,</b> in plain language.</li>
+    <li><b>Each record links to the page</b> the fact was read from.</li>
+    <li><b>Gaps get a row and an action,</b> not a footnote.</li>
+   </ol>
+   <p class="fine a">"Verified" means the record is on file. It never means the buyer is wrong.</p>
+  </div>
+  <figure class="mx a"><img src="img/matrix.jpg" alt="Claim-to-Evidence Matrix for deduction D1, seven claims set against Apex's records" loading="lazy"></figure>
+ </div>
+</section>
+
+<section class="sl" id="s5" aria-labelledby="s5h">
+ <p class="k a"><b>04</b> The flow</p>
+ <h2 id="s5h" class="a wide">Three people, one deduction, no reply-all.</h2>
+ <div class="ppl">
+  <article class="a"><div class="pi"><img src="img/s1.jpg" alt="Case overview for UB-2041" loading="lazy"></div><p class="who">Priya · Finance</p><h3>Investigates and drafts</h3><p>The gap is split for her. Every fact links to its source.</p></article>
+  <article class="a"><div class="pi ph"><img src="img/o6.jpg" alt="Quality task on a phone" loading="lazy"></div><p class="who">Meena · Quality</p><h3>Confirms on her phone</h3><p>One question, three files, no amounts. Two minutes, back to the line.</p></article>
+  <article class="a"><div class="pi"><img src="img/x2.jpg" alt="Resolution awaiting approval" loading="lazy"></div><p class="who">Anita · Finance lead</p><h3>Approves with eyes open</h3><p>What is proven, what is not, and the unknowns she signs off on.</p></article>
+ </div>
+</section>
+
+<section class="sl" id="s6" aria-labelledby="s6h">
+ <div class="sgrid">
+  <div>
+   <p class="k a"><b>05</b> The outcome</p>
+   <h2 id="s6h" class="a">Not shipped yet, so no invented numbers.</h2>
+   <p class="ns a"><span>North star</span>Deductions decided before their deadline, with every claim backed by a record or openly marked unknown.</p>
+  </div>
+  <div class="a">
+   <h3 class="sh">What I learned</h3>
+   <ol class="learn"><li>Name the states before drawing the screens.</li><li>Restraint is a feature. Saying no shaped the product most.</li><li>Design the one-step user as carefully as the main one.</li></ol>
+  </div>
+ </div>
+ <div class="cta a">
+  <button type="button" class="go" data-open data-to="full">Read the full case study <span aria-hidden="true">→</span></button>
+  <p>15 sections · about 12 minutes · research, IA, AI strategy, edge cases</p>
+  <div class="jump"><a href="#ch1" data-open>Problem</a><a href="#ch2" data-open>Strategy</a><a href="#ch3" data-open>Architecture</a><a href="#ch4" data-open>Experience</a><a href="#ch5" data-open>Outcome</a></div>
+ </div>
+</section>
+</div>
+
+<div id="full" class="full">
+<div class="layout">
+<nav class="rail" aria-label="Case study sections"><a class="tosum" href="#top">← Summary</a>
+<div class="toc"><span class="ind" aria-hidden="true"></span><span class="tline" aria-hidden="true"><i></i></span><a href="#problem" data-s="problem">The problem</a><a href="#complexity" data-s="complexity">Hidden complexity</a><a href="#research" data-s="research">Research</a><a href="#opportunity" data-s="opportunity" class="gap">Opportunity</a><a href="#users" data-s="users">Users and jobs</a><a href="#vision" data-s="vision">Vision and principles</a><a href="#workflow" data-s="workflow" class="gap">Workflow</a><a href="#ia" data-s="ia">Information architecture</a><a href="#ai" data-s="ai">AI strategy</a><a href="#walkthrough" data-s="walkthrough" class="gap">Walkthrough</a><a href="#matrix" data-s="matrix">The matrix</a><a href="#edges" data-s="edges">Edge cases</a><a href="#measure" data-s="measure" class="gap">Measuring success</a><a href="#reflect" data-s="reflect">Reflection</a></div><a class="totop" href="#top">↑ Back to top</a></nav>
+<main><div class="chapter" id="ch1">
+
+<div class="chlabel" style="margin-top: 64px"><span>Chapter 01</span><b>The problem</b></div>
+
+
+<section id="problem" aria-labelledby="p-h" style="padding: 96px 0; border-top: 1px solid #dcdcdc">
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">The business problem</div>
+<h2 id="p-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">₹4,13,000 invoiced. ₹3,45,000 paid. <span style="color: #8a94a6">Now what?</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 620px">Large buyers often pay first and explain later. The supplier opens the bank statement, finds money missing, and starts a small detective story with no detective.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Coin stack with coins missing"><defs></defs><ellipse cx="190" cy="318" rx="120" ry="34" fill="#000" opacity=".07"></ellipse><g class=""><rect x="124.0" y="300.0" width="92.0" height="10.0" fill="#e3a92f"></rect><ellipse cx="170.0" cy="310.0" rx="46.0" ry="23.0" fill="#e3a92f"></ellipse><ellipse cx="170.0" cy="300.0" rx="46.0" ry="23.0" fill="#ffd76a"></ellipse><ellipse cx="170.0" cy="300.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"></ellipse><text x="170.0" y="553.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="288.0" width="92.0" height="10.0" fill="#e3a92f"></rect><ellipse cx="170.0" cy="298.0" rx="46.0" ry="23.0" fill="#e3a92f"></ellipse><ellipse cx="170.0" cy="288.0" rx="46.0" ry="23.0" fill="#ffd76a"></ellipse><ellipse cx="170.0" cy="288.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"></ellipse><text x="170.0" y="531.6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="276.0" width="92.0" height="10.0" fill="#e3a92f"></rect><ellipse cx="170.0" cy="286.0" rx="46.0" ry="23.0" fill="#e3a92f"></ellipse><ellipse cx="170.0" cy="276.0" rx="46.0" ry="23.0" fill="#ffd76a"></ellipse><ellipse cx="170.0" cy="276.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"></ellipse><text x="170.0" y="509.8" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="264.0" width="92.0" height="10.0" fill="#e3a92f"></rect><ellipse cx="170.0" cy="274.0" rx="46.0" ry="23.0" fill="#e3a92f"></ellipse><ellipse cx="170.0" cy="264.0" rx="46.0" ry="23.0" fill="#ffd76a"></ellipse><ellipse cx="170.0" cy="264.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"></ellipse><text x="170.0" y="488.0" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="252.0" width="92.0" height="10.0" fill="#e3a92f"></rect><ellipse cx="170.0" cy="262.0" rx="46.0" ry="23.0" fill="#e3a92f"></ellipse><ellipse cx="170.0" cy="252.0" rx="46.0" ry="23.0" fill="#ffd76a"></ellipse><ellipse cx="170.0" cy="252.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"></ellipse><text x="170.0" y="466.2" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="240.0" width="92.0" height="10.0" fill="#e3a92f"></rect><ellipse cx="170.0" cy="250.0" rx="46.0" ry="23.0" fill="#e3a92f"></ellipse><ellipse cx="170.0" cy="240.0" rx="46.0" ry="23.0" fill="#ffd76a"></ellipse><ellipse cx="170.0" cy="240.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"></ellipse><text x="170.0" y="444.4" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="228.0" width="92.0" height="10.0" fill="#e3a92f"></rect><ellipse cx="170.0" cy="238.0" rx="46.0" ry="23.0" fill="#e3a92f"></ellipse><ellipse cx="170.0" cy="228.0" rx="46.0" ry="23.0" fill="#ffd76a"></ellipse><ellipse cx="170.0" cy="228.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"></ellipse><text x="170.0" y="422.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class="u-float"><rect x="124.0" y="172.0" width="92.0" height="10.0" fill="#e3a92f"></rect><ellipse cx="170.0" cy="182.0" rx="46.0" ry="23.0" fill="#e3a92f"></ellipse><ellipse cx="170.0" cy="172.0" rx="46.0" ry="23.0" fill="#ffd76a"></ellipse><ellipse cx="170.0" cy="172.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"></ellipse><text x="170.0" y="320.7" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class="u-drop1"><rect x="254.0" y="250.0" width="72.0" height="8.0" fill="#7d6dff"></rect><ellipse cx="290.0" cy="258.0" rx="36.0" ry="18.0" fill="#7d6dff"></ellipse><ellipse cx="290.0" cy="250.0" rx="36.0" ry="18.0" fill="#c9c3ff"></ellipse><ellipse cx="290.0" cy="250.0" rx="28.0" ry="14.0" fill="none" stroke="#7d6dff" stroke-width="2"></ellipse><text x="290.0" y="462.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#7d6dff" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class="u-drop2"><rect x="280.0" y="300.0" width="60.0" height="7.0" fill="#7d6dff"></rect><ellipse cx="310.0" cy="307.0" rx="30.0" ry="15.0" fill="#7d6dff"></ellipse><ellipse cx="310.0" cy="300.0" rx="30.0" ry="15.0" fill="#c9c3ff"></ellipse><ellipse cx="310.0" cy="300.0" rx="22.0" ry="11.0" fill="none" stroke="#7d6dff" stroke-width="2"></ellipse></g><path d="M116 150 q-10 -22 6 -36" fill="none" stroke="#1c1e54" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"></path></svg></div></div></div></div>
+
+<div style="margin-top: 48px; display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 32px; align-items: stretch">
+<div style="background: #fff; border: 1px solid #e3e8ee; border-radius: 16px; padding: 28px; position: relative; overflow: hidden">
+<div class="mono">Payment PY-3307 · NEFT · 2 Dec</div>
+<div class="num" style="display: flex; align-items: baseline; gap: 14px; margin-top: 14px"><span style="font-size: 22px; color: #8a94a6; text-decoration: line-through">₹4,13,000.00</span><span style="font-size: 44px; font-weight: 600; letter-spacing: -1.5px">₹3,45,000.00</span></div>
+<div class="num" style="margin-top: 6px; color: #c4313c; font-weight: 500">₹68,000.00 short, and the bank narration says nothing</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px">
+<span class="num" style="padding: 10px 14px; border-radius: 10px; background: #eeedff; color: #4434d4; animation: fall 5s ease-out infinite">Quality rejection ₹42,480</span>
+<span class="num" style="padding: 10px 14px; border-radius: 10px; background: #eeedff; color: #4434d4; animation: fall 5s ease-out .25s infinite">Late delivery ₹18,000</span>
+<span class="num" style="padding: 10px 14px; border-radius: 10px; background: #f1f3f6; color: #273951; animation: fall 5s ease-out .5s infinite">TDS ₹350</span>
+<span class="num" style="padding: 10px 14px; border-radius: 10px; background: #fdecef; color: #b4232c; animation: fall 5s ease-out .75s infinite">No idea ₹7,170</span>
+</div>
+<div class="hand" style="font-size: 24px; margin-top: 18px">the ₹7,170 one keeps finance up at night</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="tile"><div class="mono" style="color: #4434d4">1 · The buyer deducts first</div><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">A debit note, a rejection slip or nothing at all. The cash is already gone.</p></div>
+<div class="tile"><div class="mono" style="color: #4434d4">2 · The supplier finds out later</div><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">Usually while reconciling the bank statement, days after the payment lands.</p></div>
+<div class="tile"><div class="mono" style="color: #4434d4">3 · Every rupee needs a reason</div><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">Accept it, contest it or write it off, and each choice has a clock on it.</p></div>
+</div>
+</div>
+
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px">
+<div style="border-top: 2px solid #0d253d; padding-top: 14px"><div class="num" style="font-size: 36px; font-weight: 600; letter-spacing: -1px">₹8.1 lakh cr</div><p style="margin: 6px 0 0; font-size: 14px; color: #273951">owed to Indian MSMEs in delayed payments, Economic Survey 2025-26. Delay, not deductions, but it shows who holds the power.</p></div>
+<div style="border-top: 2px solid #0d253d; padding-top: 14px"><div class="num" style="font-size: 36px; font-weight: 600; letter-spacing: -1px">5–12%</div><p style="margin: 6px 0 0; font-size: 14px; color: #273951">of monthly billing lost to OEM auto-debits at auto Tier-1 suppliers. A vendor's claim, so take it with salt.</p></div>
+<div style="border-top: 2px solid #0d253d; padding-top: 14px"><div style="font-size: 36px; font-weight: 600; letter-spacing: -1px">Nobody</div><p style="margin: 6px 0 0; font-size: 14px; color: #273951">is a full-time deductions analyst at a small supplier. It is the finance executive, with a highlighter. A hypothesis to test.</p></div>
+</div>
+</section>
+
+<section id="complexity" aria-labelledby="c-h" style="padding: 96px 0; border-top: 1px solid #dcdcdc">
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">The hidden complexity</div>
+<h2 id="c-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">One deduction. <span style="color: #8a94a6">Seven places to look.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 620px">To answer "why ₹42,480?", someone has to collect records from software, spreadsheets, chat and paper, then ask three departments nicely.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Scattered documents, chats and ledgers"><defs><pattern id="cscatterh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1c1e54" stroke-width="1.4"></line></pattern></defs><ellipse cx="200" cy="320" rx="150" ry="40" fill="#000" opacity=".06"></ellipse><g class="u-bob1"><polygon points="61.4,206.0 122.1,241.0 122.1,255.0 61.4,220.0" fill="#d9dbe8"></polygon><polygon points="200.0,196.0 122.1,241.0 122.1,255.0 200.0,210.0" fill="#c3c7dc"></polygon><polygon points="200.0,196.0 122.1,241.0 122.1,255.0 200.0,210.0" fill="url(#cscatterh)"></polygon><polygon points="139.4,161.0 200.0,196.0 122.1,241.0 61.4,206.0" fill="#ffffff"></polygon></g><g class="u-bob2"><polygon points="252.0,170.0 329.9,215.0 329.9,255.0 252.0,210.0" fill="#2aa873"></polygon><polygon points="381.9,185.0 329.9,215.0 329.9,255.0 381.9,225.0" fill="#1f8a5d"></polygon><polygon points="303.9,140.0 381.9,185.0 329.9,215.0 252.0,170.0" fill="#3ecf8e"></polygon></g><g class="u-bob2"><polygon points="295.3,195.0 295.3,215.0 277.9,195.0" fill="#3ecf8e"></polygon></g><g class="u-bob3"><polygon points="156.7,273.0 226.0,313.0 226.0,335.0 156.7,295.0" fill="#e3a92f"></polygon><polygon points="286.6,278.0 226.0,313.0 226.0,335.0 286.6,300.0" fill="#c98f1c"></polygon><polygon points="217.3,238.0 286.6,278.0 226.0,313.0 156.7,273.0" fill="#ffcf5c"></polygon></g><g class="u-bob3"><polygon points="210.4,238.0 279.7,278.0 279.7,282.0 210.4,242.0" fill="#1c1e54"></polygon><polygon points="286.6,274.0 279.7,278.0 279.7,282.0 286.6,278.0" fill="#1c1e54"></polygon><polygon points="217.3,234.0 286.6,274.0 279.7,278.0 210.4,238.0" fill="#1c1e54"></polygon></g><g class="u-bob1"><polygon points="18.1,265.0 96.1,310.0 96.1,320.0 18.1,275.0" fill="#c9c3ff"></polygon><polygon points="148.0,280.0 96.1,310.0 96.1,320.0 148.0,290.0" fill="#a99fff"></polygon><polygon points="148.0,280.0 96.1,310.0 96.1,320.0 148.0,290.0" fill="url(#cscatterh)"></polygon><polygon points="70.1,235.0 148.0,280.0 96.1,310.0 18.1,265.0" fill="#e7e4ff"></polygon></g><line x1="89.6" y1="246.2" x2="37.6" y2="276.2" stroke="#7d6dff" stroke-width="1.5" class="u-bob1"></line><line x1="109.1" y1="257.5" x2="57.1" y2="287.5" stroke="#7d6dff" stroke-width="1.5" class="u-bob1"></line><line x1="128.6" y1="268.8" x2="76.6" y2="298.8" stroke="#7d6dff" stroke-width="1.5" class="u-bob1"></line><g class="u-bob2"><rect x="294" y="118" width="46" height="18" rx="9" fill="#fff"></rect><circle cx="307" cy="126" r="3" fill="#1f8a5d"></circle><circle cx="317" cy="126" r="3" fill="#1f8a5d"></circle><circle cx="327" cy="126" r="3" fill="#1f8a5d"></circle></g></svg></div></div></div></div>
+
+<div style="position: relative; margin-top: 48px; height: 560px; background: #fff; border: 1px solid #e3e8ee; border-radius: 20px; overflow: hidden; background-image: radial-gradient(#e3e8ee 1px, transparent 1px); background-size: 22px 22px">
+<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 300px; padding: 22px; border-radius: 16px; background: #1c1e54; color: #fff; text-align: center; z-index: 2"><div class="mono" style="color: #b9b9f9">The question</div><div style="font-size: 22px; font-weight: 500; margin-top: 8px; line-height: 1.25">Why did Northline pay ₹68,000 less?</div></div>
+<div class="tile" style="position: absolute; left: 4%; top: 8%; width: 190px"><div class="mono">Tally</div><div style="margin-top: 6px; font-size: 14px">Invoice INV-2026-0417, ledger, outstanding</div></div>
+<div class="tile" style="position: absolute; left: 38%; top: 5%; width: 190px"><div class="mono">Excel</div><div style="margin-top: 6px; font-size: 14px">Dispatch register, the version called FINAL_v3</div></div>
+<div class="tile" style="position: absolute; right: 4%; top: 9%; width: 200px; background: #effaf3; border-color: #cfe9d9"><div class="mono" style="color: #0b7a43">WhatsApp</div><div style="margin-top: 6px; font-size: 14px">Blurry GRN photo, "pls check"</div></div>
+<div class="tile" style="position: absolute; right: 3%; top: 58%; width: 200px"><div class="mono">Email</div><div style="margin-top: 6px; font-size: 14px">Debit note PDF, a reply-all chain of 14</div></div>
+<div class="paper" style="position: absolute; left: 26%; bottom: 6%; width: 200px; padding: 14px"><div style="font-weight: 600">LORRY RECEIPT</div><div style="margin-top: 4px">LR-77821 · carbon copy, signed</div></div>
+<div class="paper" style="position: absolute; left: 4%; top: 52%; width: 190px; padding: 14px; background-image: repeating-linear-gradient(#fffdf8 0 22px, #e6e1d3 22px 23px)"><div style="font-weight: 600">STORES REGISTER</div><div style="margin-top: 4px">Handwritten, page 112</div></div>
+<div class="paper" style="position: absolute; right: 26%; bottom: 7%; width: 190px; padding: 14px"><div style="font-weight: 600">QC REPORT</div><div style="margin-top: 4px">QC-1187 · batch B-1187 · passed</div></div>
+<div aria-hidden="true" style="position: absolute; width: 22px; height: 22px; border-radius: 9999px; border: 3px solid #533afd; background: rgba(83,58,253,.15); animation: hop 7s ease-in-out infinite; z-index: 3"></div>
+
+</div>
+
+</section>
+
+<section id="research" aria-labelledby="r-h" style="padding: 96px 0 120px; border-top: 1px solid #dcdcdc">
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Research and opportunity</div>
+<h2 id="r-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 900px">Big companies have a deductions team. <span style="color: #8a94a6">Small suppliers have a spreadsheet.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 640px">Desk research only, labelled honestly: what is known, what vendors claim, and what still needs testing with real suppliers.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Magnifying glass checking a document"><defs><pattern id="cverifyh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1c1e54" stroke-width="1.4"></line></pattern></defs><ellipse cx="190" cy="320" rx="130" ry="36" fill="#000" opacity=".07"></ellipse><g class=""><polygon points="78.8,222.0 217.3,302.0 217.3,310.0 78.8,230.0" fill="#e2dccd"></polygon><polygon points="321.2,242.0 217.3,302.0 217.3,310.0 321.2,250.0" fill="#cfc7b4"></polygon><polygon points="182.7,162.0 321.2,242.0 217.3,302.0 78.8,222.0" fill="#fffdf6"></polygon></g><line x1="182.7" y1="182.0" x2="260.6" y2="227.0" stroke="#c9c3ff" stroke-width="3" stroke-linecap="round"></line><line x1="167.1" y1="191.0" x2="245.0" y2="236.0" stroke="#c9c3ff" stroke-width="3" stroke-linecap="round"></line><line x1="151.5" y1="200.0" x2="229.4" y2="245.0" stroke="#c9c3ff" stroke-width="3" stroke-linecap="round"></line><line x1="135.9" y1="209.0" x2="213.9" y2="254.0" stroke="#c9c3ff" stroke-width="3" stroke-linecap="round"></line><line x1="120.3" y1="218.0" x2="198.3" y2="263.0" stroke="#c9c3ff" stroke-width="3" stroke-linecap="round"></line><g class="u-scan"><circle cx="230" cy="170" r="58" fill="#e7f6ff" opacity=".55"></circle><circle cx="230" cy="170" r="58" fill="none" stroke="#1c1e54" stroke-width="12"></circle><line x1="272" y1="212" x2="326" y2="266" stroke="#1c1e54" stroke-width="20" stroke-linecap="round"></line><path d="M206 170 l16 16 l30 -34" fill="none" stroke="#2aa873" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></div></div></div></div>
+
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px">
+<div class="tile" style="padding: 20px"><span class="mono" style="padding: 3px 8px; border-radius: 4px; background: #e3f6ea; color: #0b7a43">Fact</span><p style="margin: 14px 0 0; font-size: 16px; line-height: 1.45">An accepted deduction needs a GST credit note from the supplier, and that has a time limit.</p></div>
+<div class="tile" style="padding: 20px"><span class="mono" style="padding: 3px 8px; border-radius: 4px; background: #fff1e6; color: #a14a00">Vendor claim</span><p style="margin: 14px 0 0; font-size: 16px; line-height: 1.45">In auto components, the OEM deducts first and the supplier reconciles later against debit notes.</p></div>
+<div class="tile" style="padding: 20px"><span class="mono" style="padding: 3px 8px; border-radius: 4px; background: #eeedff; color: #4434d4">Hypothesis</span><p style="margin: 14px 0 0; font-size: 16px; line-height: 1.45">Collecting evidence across departments is the slowest step, not spotting the deduction.</p></div>
+</div>
+
+<div style="margin-top: 40px; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 32px; align-items: start">
+<div style="background: #fff; border: 1px solid #e3e8ee; border-radius: 16px; padding: 24px">
+<div class="mono">Where tools sit today</div>
+<div style="position: relative; height: 380px; margin-top: 16px; border-left: 1px solid #c9d1dc; border-bottom: 1px solid #c9d1dc">
+<div style="position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed #dcdcdc"></div><div style="position: absolute; top: 50%; left: 0; right: 0; border-top: 1px dashed #dcdcdc"></div>
+<span class="mono" style="position: absolute; left: 8px; top: -2px; font-size: 10px">Investigate</span><span class="mono" style="position: absolute; left: 8px; bottom: 6px; font-size: 10px">Collect and reconcile</span>
+<span class="mono" style="position: absolute; right: 6px; bottom: -22px; font-size: 10px">Enterprise →</span><span class="mono" style="position: absolute; left: 0; bottom: -22px; font-size: 10px">← SME</span>
+<span style="position: absolute; left: 66%; top: 18%; padding: 6px 10px; border-radius: 9999px; background: #f1f3f6; font-size: 13px">HighRadius</span>
+<span style="position: absolute; left: 58%; top: 40%; padding: 6px 10px; border-radius: 9999px; background: #f1f3f6; font-size: 13px">TransactIG</span>
+<span style="position: absolute; left: 10%; top: 72%; padding: 6px 10px; border-radius: 9999px; background: #f1f3f6; font-size: 13px">CredFlow</span>
+<span style="position: absolute; left: 30%; top: 82%; padding: 6px 10px; border-radius: 9999px; background: #f1f3f6; font-size: 13px">TallyPrime</span>
+<span style="position: absolute; left: 12%; top: 18%; padding: 8px 12px; border-radius: 9999px; background: #533afd; color: #fff; font-size: 14px; font-weight: 500; animation: blink 2.4s ease-in-out infinite">Unblock</span>
+
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="mono">The opportunity</div>
+<p style="margin: 0; font-size: 24px; line-height: 1.35; font-weight: 500; letter-spacing: -0.4px">Not another reconciliation engine. A workspace where a small finance team can investigate each deduction, see what is proven, and decide.</p>
+
+<div class="paper" style="padding: 14px 16px; margin-top: 6px">Not yet tested with real suppliers.<br>Interviews come next. No invented quotes here.</div>
+</div>
+</div>
+
+</section>
+
+</div><div class="chapter" id="ch2">
+<section id="opportunity" aria-labelledby="o-h" style="padding: 64px 0 96px">
+<div class="chlabel"><span>Chapter 02</span><b>The strategy</b></div>
+<div style="height: 28px"></div>
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Defining the opportunity</div>
+<h2 id="o-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">One sharp problem. <span style="color: #8a94a6">Not five blurry ones.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 620px">Chapter 01 left a long list: collect, reconcile, investigate, decide, recover. Doing all five is how a small product turns into a worse ERP. So v1 picks one.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="A dart in the centre of a target, rejected ideas floating away"><defs></defs><ellipse cx="200" cy="300" rx="150" ry="44" fill="#000" opacity=".07"/><rect x="60.0" y="262.0" width="280.0" height="10" fill="#d9dbe8"/><ellipse cx="200" cy="272.0" rx="140" ry="70" fill="#d9dbe8"/><ellipse cx="200" cy="262.0" rx="140" ry="70" fill="#ffffff"/><rect x="92.0" y="256.0" width="216.0" height="10" fill="#e36d3f"/><ellipse cx="200" cy="266.0" rx="108" ry="54" fill="#e36d3f"/><ellipse cx="200" cy="256.0" rx="108" ry="54" fill="#ff8a5c"/><rect x="124.0" y="250.0" width="152.0" height="10" fill="#d9dbe8"/><ellipse cx="200" cy="260.0" rx="76" ry="38" fill="#d9dbe8"/><ellipse cx="200" cy="250.0" rx="76" ry="38" fill="#ffffff"/><rect x="156.0" y="244.0" width="88.0" height="10" fill="#3b25d8"/><ellipse cx="200" cy="254.0" rx="44" ry="22" fill="#3b25d8"/><ellipse cx="200" cy="244.0" rx="44" ry="22" fill="#533afd"/><g class="u-dart"><line x1="200" y1="238" x2="300" y2="120" stroke="#1c1e54" stroke-width="7" stroke-linecap="round"/><polygon points="292,112 322,92 316,124 306,128" fill="#ffcf5c" stroke="#1c1e54" stroke-width="2"/><circle cx="200" cy="238" r="5" fill="#1c1e54"/></g><g class="u-bob1"><polygon points="84.0,67.0 113.4,84.0 113.4,104.0 84.0,87.0" fill="#d9dbe8"/><polygon points="142.8,67.0 113.4,84.0 113.4,104.0 142.8,87.0" fill="#c3c7dc"/><polygon points="113.4,50.0 142.8,67.0 113.4,84.0 84.0,67.0" fill="#ffffff"/></g><g class="u-bob1"><line x1="104.4" y1="61.0" x2="122.4" y2="73.0" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><line x1="104.4" y1="73.0" x2="122.4" y2="61.0" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/></g><g class="u-bob2"><polygon points="352.4,92.0 381.9,109.0 381.9,129.0 352.4,112.0" fill="#d9dbe8"/><polygon points="411.3,92.0 381.9,109.0 381.9,129.0 411.3,112.0" fill="#c3c7dc"/><polygon points="381.9,75.0 411.3,92.0 381.9,109.0 352.4,92.0" fill="#ffffff"/></g><g class="u-bob2"><line x1="372.9" y1="86.0" x2="390.9" y2="98.0" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><line x1="372.9" y1="98.0" x2="390.9" y2="86.0" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/></g><g class="u-bob3"><polygon points="-11.3,92.0 18.1,109.0 18.1,129.0 -11.3,112.0" fill="#d9dbe8"/><polygon points="47.6,92.0 18.1,109.0 18.1,129.0 47.6,112.0" fill="#c3c7dc"/><polygon points="18.1,75.0 47.6,92.0 18.1,109.0 -11.3,92.0" fill="#ffffff"/></g><g class="u-bob3"><line x1="9.1" y1="86.0" x2="27.1" y2="98.0" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><line x1="9.1" y1="98.0" x2="27.1" y2="86.0" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/></g></svg></div></div></div></div>
+<div style="margin-top: 48px; background: #1c1e54; color: #fff; border-radius: 20px; padding: 40px 44px; position: relative; overflow: hidden">
+<div class="mono" style="color: #b9b9f9">How might we</div>
+<p class="scrub" style="margin: 14px 0 0; font-size: 34px; line-height: 1.2; font-weight: 500; letter-spacing: -0.8px; max-width: 900px">help a small finance team <span style="background: #533afd; padding: 0 8px; border-radius: 6px">prove or accept</span> each deduction, with every fact traced to its source, <span style="border-bottom: 3px solid #ff8a5c">before the clock runs out?</span></p>
+
+</div>
+<div style="margin-top: 32px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: stretch">
+<div style="background: #fff; border: 1px solid #e3e8ee; border-radius: 16px; padding: 24px 26px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><div class="mono" style="color: #0b7a43">In the box · 5</div><span class="mono" style="font-size: 11px">What v1 does</span></div>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0"><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #e3e8ee"><span style="width: 22px; height: 22px; border-radius: 9999px; background: #e3f6ea; color: #0b7a43; display: grid; place-items: center; font-size: 13px; font-weight: 700">✓</span><div><div style="font-size: 17px; font-weight: 600">Split the gap</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #273951">A short payment becomes deductions, each with its own reason and owner.</div></div></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #e3e8ee"><span style="width: 22px; height: 22px; border-radius: 9999px; background: #e3f6ea; color: #0b7a43; display: grid; place-items: center; font-size: 13px; font-weight: 700">✓</span><div><div style="font-size: 17px; font-weight: 600">Match claim to evidence</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #273951">Every part of the buyer's claim sits next to the record that supports or contradicts it.</div></div></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #e3e8ee"><span style="width: 22px; height: 22px; border-radius: 9999px; background: #e3f6ea; color: #0b7a43; display: grid; place-items: center; font-size: 13px; font-weight: 700">✓</span><div><div style="font-size: 17px; font-weight: 600">Trace every fact</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #273951">A number in Unblock always links to the page it was read from.</div></div></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #e3e8ee"><span style="width: 22px; height: 22px; border-radius: 9999px; background: #e3f6ea; color: #0b7a43; display: grid; place-items: center; font-size: 13px; font-weight: 700">✓</span><div><div style="font-size: 17px; font-weight: 600">Ask the right colleague</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #273951">One question, the documents they need, nothing else.</div></div></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid #e3e8ee"><span style="width: 22px; height: 22px; border-radius: 9999px; background: #e3f6ea; color: #0b7a43; display: grid; place-items: center; font-size: 13px; font-weight: 700">✓</span><div><div style="font-size: 17px; font-weight: 600">Decide and package</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #273951">Accept, contest or write off, with a response pack to send.</div></div></li></ul>
+</div>
+<div class="lite" style="background: #13163f; border-radius: 16px; padding: 24px 26px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><div class="mono" style="color: #ff8f93">Out of the box, on purpose · 6</div><span class="mono" style="font-size: 11px; color: #b9b9f9">What v1 refuses</span></div>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0"><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.12)"><span style="width: 22px; height: 22px; border-radius: 9999px; background: rgba(229,72,77,.18); color: #ff8f93; display: grid; place-items: center; font-size: 13px; font-weight: 700">✕</span><div><div class="out" style="display: inline-block; font-size: 17px; font-weight: 600; color: #fff">A bank reconciliation engine<span class="bar" style="animation-delay: 0.0s"></span></div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #b9b9f9">Tally and the bank already do this. Badly, but they do.</div></div></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.12)"><span style="width: 22px; height: 22px; border-radius: 9999px; background: rgba(229,72,77,.18); color: #ff8f93; display: grid; place-items: center; font-size: 13px; font-weight: 700">✕</span><div><div class="out" style="display: inline-block; font-size: 17px; font-weight: 600; color: #fff">Posting entries to Tally<span class="bar" style="animation-delay: 0.3s"></span></div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #b9b9f9">A person keeps the pen. Unblock records that they used it.</div></div></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.12)"><span style="width: 22px; height: 22px; border-radius: 9999px; background: rgba(229,72,77,.18); color: #ff8f93; display: grid; place-items: center; font-size: 13px; font-weight: 700">✕</span><div><div class="out" style="display: inline-block; font-size: 17px; font-weight: 600; color: #fff">Emailing the buyer<span class="bar" style="animation-delay: 0.7s"></span></div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #b9b9f9">Replies go from the team's own inbox, under their own name.</div></div></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.12)"><span style="width: 22px; height: 22px; border-radius: 9999px; background: rgba(229,72,77,.18); color: #ff8f93; display: grid; place-items: center; font-size: 13px; font-weight: 700">✕</span><div><div class="out" style="display: inline-block; font-size: 17px; font-weight: 600; color: #fff">Predicting recovery odds<span class="bar" style="animation-delay: 1.0s"></span></div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #b9b9f9">We would be guessing, confidently. Worst combination.</div></div></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.12)"><span style="width: 22px; height: 22px; border-radius: 9999px; background: rgba(229,72,77,.18); color: #ff8f93; display: grid; place-items: center; font-size: 13px; font-weight: 700">✕</span><div><div class="out" style="display: inline-block; font-size: 17px; font-weight: 600; color: #fff">A buyer portal<span class="bar" style="animation-delay: 1.4s"></span></div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #b9b9f9">Buyers will not log in to help a supplier win.</div></div></li><li style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.12)"><span style="width: 22px; height: 22px; border-radius: 9999px; background: rgba(229,72,77,.18); color: #ff8f93; display: grid; place-items: center; font-size: 13px; font-weight: 700">✕</span><div><div class="out" style="display: inline-block; font-size: 17px; font-weight: 600; color: #fff">Collections and reminders<span class="bar" style="animation-delay: 1.8s"></span></div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #b9b9f9">A different job. Plenty of tools already do it.</div></div></li></ul>
+</div>
+</div>
+<div class="hand" style="margin: 14px 0 0 auto; width: max-content; font-size: 24px">hardest part of the project: saying no six times, politely</div>
+
+</section>
+<section id="users" aria-labelledby="u-h" style="padding: 96px 0; border-top: 1px solid #dcdcdc">
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Users and jobs to be done</div>
+<h2 id="u-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">Three people, one deduction. <span style="color: #8a94a6">Zero shared screens.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 620px">Finance owns the answer, but the facts live with other people. The product only works if each of them can do their part without learning the whole thing.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Three people on a platform, loosely connected"><defs><pattern id="c2teamh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1c1e54" stroke-width="1.4"/></pattern></defs><ellipse cx="200" cy="320" rx="160" ry="40" fill="#000" opacity=".07"/><g class=""><polygon points="-7.8,280.0 200.0,400.0 200.0,410.0 -7.8,290.0" fill="#d9dbe8"/><polygon points="407.8,280.0 200.0,400.0 200.0,410.0 407.8,290.0" fill="#c3c7dc"/><polygon points="200.0,160.0 407.8,280.0 200.0,400.0 -7.8,280.0" fill="#ffffff"/></g><g class="u-bob1"><g class=""><polygon points="64.9,198.0 104.7,221.0 104.7,291.0 64.9,268.0" fill="#533afd"/><polygon points="144.6,198.0 104.7,221.0 104.7,291.0 144.6,268.0" fill="#3b25d8"/><polygon points="144.6,198.0 104.7,221.0 104.7,291.0 144.6,268.0" fill="url(#c2teamh)"/><polygon points="104.7,175.0 144.6,198.0 104.7,221.0 64.9,198.0" fill="#7d6dff"/></g><circle cx="104.7" cy="180.0" r="20" fill="#7d6dff"/><circle cx="104.7" cy="180.0" r="20" fill="none" stroke="#3b25d8" stroke-width="3"/></g><g class="u-bob2"><g class=""><polygon points="238.1,168.0 277.9,191.0 277.9,291.0 238.1,268.0" fill="#2aa873"/><polygon points="317.8,168.0 277.9,191.0 277.9,291.0 317.8,268.0" fill="#1f8a5d"/><polygon points="317.8,168.0 277.9,191.0 277.9,291.0 317.8,268.0" fill="url(#c2teamh)"/><polygon points="277.9,145.0 317.8,168.0 277.9,191.0 238.1,168.0" fill="#3ecf8e"/></g><circle cx="277.9" cy="150.0" r="20" fill="#3ecf8e"/><circle cx="277.9" cy="150.0" r="20" fill="none" stroke="#1f8a5d" stroke-width="3"/></g><g class="u-bob3"><g class=""><polygon points="151.5,254.0 191.3,277.0 191.3,361.0 151.5,338.0" fill="#e36d3f"/><polygon points="231.2,254.0 191.3,277.0 191.3,361.0 231.2,338.0" fill="#c95a30"/><polygon points="231.2,254.0 191.3,277.0 191.3,361.0 231.2,338.0" fill="url(#c2teamh)"/><polygon points="191.3,231.0 231.2,254.0 191.3,277.0 151.5,254.0" fill="#ff8a5c"/></g><circle cx="191.3" cy="236.0" r="20" fill="#ff8a5c"/><circle cx="191.3" cy="236.0" r="20" fill="none" stroke="#c95a30" stroke-width="3"/></g><path d="M104.7 218.0 L277.9 198.0 L191.3 288.0 Z" fill="none" stroke="#1c1e54" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/><g class="u-bob2"><rect x="284" y="102" width="54" height="26" rx="13" fill="#fff" stroke="#1c1e54" stroke-width="2"/><text x="311" y="121" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="17" fill="#1c1e54">?</text></g></svg></div></div></div></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px"><article class="tile" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 9999px; background: #eeedff; color: #533afd; display: grid; place-items: center; font-weight: 600; font-size: 16px">PS</span><div><div style="font-size: 18px; font-weight: 600">Priya S.</div><div class="mono" style="margin-top: 2px; color: #533afd">Finance executive</div></div></div>
+
+<div style="background: #f6f9fc; border-radius: 10px; padding: 14px 16px; font-size: 16px; line-height: 1.45"><b>When</b> a short payment lands, <b>I want to</b> split the gap into reasons and gather the evidence for each, <b>so</b> I can draft a response before the deadline, not after it.</div>
+<dl style="margin: 0; display: grid; gap: 10px; font-size: 14px; line-height: 1.45">
+
+<div><dt class="mono" style="font-size: 11px">Access</dt><dd style="margin: 3px 0 0"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; background: #eeedff; color: #533afd; font-size: 13px; line-height: 1.35">Full · drafts</span></dd></div>
+</dl>
+
+</article><article class="tile" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 9999px; background: #e3f6ea; color: #1f8a5d; display: grid; place-items: center; font-weight: 600; font-size: 16px">MK</span><div><div style="font-size: 18px; font-weight: 600">Meena K.</div><div class="mono" style="margin-top: 2px; color: #1f8a5d">Quality executive</div></div></div>
+
+<div style="background: #f6f9fc; border-radius: 10px; padding: 14px 16px; font-size: 16px; line-height: 1.45"><b>When</b> finance asks about a batch, <b>I want to</b> see only the question and the records it needs, <b>so</b> I can answer in two minutes and get back to the line.</div>
+<dl style="margin: 0; display: grid; gap: 10px; font-size: 14px; line-height: 1.45">
+
+<div><dt class="mono" style="font-size: 11px">Access</dt><dd style="margin: 3px 0 0"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; background: #e3f6ea; color: #1f8a5d; font-size: 13px; line-height: 1.35">Contributor · her task and shared documents only</span></dd></div>
+</dl>
+
+</article><article class="tile" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 9999px; background: #ffe8dc; color: #c95a30; display: grid; place-items: center; font-weight: 600; font-size: 16px">AR</span><div><div style="font-size: 18px; font-weight: 600">Anita Rao</div><div class="mono" style="margin-top: 2px; color: #c95a30">Finance manager</div></div></div>
+
+<div style="background: #f6f9fc; border-radius: 10px; padding: 14px 16px; font-size: 16px; line-height: 1.45"><b>When</b> a response is ready to go, <b>I want to</b> see what is proven, what is not, and what we stand to lose, <b>so</b> I can approve it without re-doing the investigation.</div>
+<dl style="margin: 0; display: grid; gap: 10px; font-size: 14px; line-height: 1.45">
+
+<div><dt class="mono" style="font-size: 11px">Access</dt><dd style="margin: 3px 0 0"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; background: #ffe8dc; color: #c95a30; font-size: 13px; line-height: 1.35">Approver</span></dd></div>
+</dl>
+
+</article></div>
+<div style="margin-top: 32px; background: #fff; border: 1px solid #e3e8ee; border-radius: 16px; padding: 26px 28px; position: relative">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px"><div class="mono">Who touches which step</div><span class="mono" style="font-size: 11px">One deduction, start to finish</span></div>
+<div style="position: relative"><div style="display: grid; grid-template-columns: 170px repeat(7, minmax(0,1fr)); align-items: center"><div></div><div class="mono" style="font-size: 11px; text-align: center; padding-bottom: 12px">1 · Record</div><div class="mono" style="font-size: 11px; text-align: center; padding-bottom: 12px">2 · Split</div><div class="mono" style="font-size: 11px; text-align: center; padding-bottom: 12px">3 · Investigate</div><div class="mono" style="font-size: 11px; text-align: center; padding-bottom: 12px">4 · Verify</div><div class="mono" style="font-size: 11px; text-align: center; padding-bottom: 12px">5 · Draft</div><div class="mono" style="font-size: 11px; text-align: center; padding-bottom: 12px">6 · Approve</div><div class="mono" style="font-size: 11px; text-align: center; padding-bottom: 12px">7 · Act in Tally</div></div><div style="display: grid; grid-template-columns: 170px repeat(7, minmax(0,1fr)); align-items: center; border-top: 1px solid #e3e8ee; padding: 16px 0"><div style="font-size: 14px; font-weight: 500">Finance executive</div><div style="display: grid; place-items: center"><span style="width: 18px; height: 18px; border-radius: 9999px; background: #533afd; box-shadow: 0 0 0 5px #533afd22"></span></div><div style="display: grid; place-items: center"><span style="width: 18px; height: 18px; border-radius: 9999px; background: #533afd; box-shadow: 0 0 0 5px #533afd22"></span></div><div style="display: grid; place-items: center"><span style="width: 18px; height: 18px; border-radius: 9999px; background: #533afd; box-shadow: 0 0 0 5px #533afd22"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 18px; height: 18px; border-radius: 9999px; background: #533afd; box-shadow: 0 0 0 5px #533afd22"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 18px; height: 18px; border-radius: 9999px; background: #533afd; box-shadow: 0 0 0 5px #533afd22"></span></div></div><div style="display: grid; grid-template-columns: 170px repeat(7, minmax(0,1fr)); align-items: center; border-top: 1px solid #e3e8ee; padding: 16px 0"><div style="font-size: 14px; font-weight: 500">Quality executive</div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 18px; height: 18px; border-radius: 9999px; background: #1f8a5d; box-shadow: 0 0 0 5px #1f8a5d22"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div></div><div style="display: grid; grid-template-columns: 170px repeat(7, minmax(0,1fr)); align-items: center; border-top: 1px solid #e3e8ee; padding: 16px 0"><div style="font-size: 14px; font-weight: 500">Finance manager</div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 18px; height: 18px; border-radius: 9999px; background: #c95a30; box-shadow: 0 0 0 5px #c95a3022"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div><div style="display: grid; place-items: center"><span style="width: 18px; height: 18px; border-radius: 9999px; background: #c95a30; box-shadow: 0 0 0 5px #c95a3022"></span></div><div style="display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: #dcdcdc"></span></div></div>
+<div aria-hidden="true" style="position: absolute; left: 170px; right: 0; top: 30px; height: 2px"><span style="position: absolute; top: -5px; width: 12px; height: 12px; border-radius: 9999px; background: #ffcf5c; border: 2px solid #1c1e54; animation: walk 7s linear infinite"></span></div>
+</div>
+<div class="hand" style="position: absolute; right: 30px; bottom: -34px; font-size: 24px">Quality touches one step. Design that step like it is the whole product.</div>
+</div>
+<div class="paper" style="margin-top: 64px; padding: 14px 16px; width: max-content; max-width: 560px">Proto-personas from desk research. Names invented, roles typical.<br>To be replaced with real interviews before anyone quotes them.</div>
+</section>
+<section id="vision" aria-labelledby="v-h" style="padding: 96px 0 120px; border-top: 1px solid #dcdcdc">
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Product vision and principles</div>
+<h2 id="v-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">The evidence layer <span style="color: #8a94a6">for B2B invoice disputes.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 620px">In a few years, "why were we short-paid?" should be answered with a link, not a week of chasing. The principles below are how the product keeps that promise when nobody is watching.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="A flag planted on top of stepped blocks"><defs><pattern id="c2flagh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1c1e54" stroke-width="1.4"/></pattern></defs><ellipse cx="200" cy="325" rx="150" ry="40" fill="#000" opacity=".07"/><g class=""><polygon points="26.8,270.0 200.0,370.0 200.0,390.0 26.8,290.0" fill="#c9c3ff"/><polygon points="373.2,270.0 200.0,370.0 200.0,390.0 373.2,290.0" fill="#a99fff"/><polygon points="373.2,270.0 200.0,370.0 200.0,390.0 373.2,290.0" fill="url(#c2flagh)"/><polygon points="200.0,170.0 373.2,270.0 200.0,370.0 26.8,270.0" fill="#e7e4ff"/></g><g class=""><polygon points="78.8,250.0 200.0,320.0 200.0,340.0 78.8,270.0" fill="#d9dbe8"/><polygon points="321.2,250.0 200.0,320.0 200.0,340.0 321.2,270.0" fill="#c3c7dc"/><polygon points="200.0,180.0 321.2,250.0 200.0,320.0 78.8,250.0" fill="#ffffff"/></g><g class=""><polygon points="130.7,230.0 200.0,270.0 200.0,290.0 130.7,250.0" fill="#533afd"/><polygon points="269.3,230.0 200.0,270.0 200.0,290.0 269.3,250.0" fill="#3b25d8"/><polygon points="269.3,230.0 200.0,270.0 200.0,290.0 269.3,250.0" fill="url(#c2flagh)"/><polygon points="200.0,190.0 269.3,230.0 200.0,270.0 130.7,230.0" fill="#7d6dff"/></g><rect x="197.0" y="80.0" width="6" height="150" fill="#1c1e54"/><g class="u-wave" style="transform-origin:200px 80px"><path d="M203.0 80.0 h96 l-18 28 l18 28 h-96 z" fill="#ff8a5c" stroke="#1c1e54" stroke-width="2"/><text x="234.0" y="118.0" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#1c1e54">★</text></g></svg></div></div></div></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0; border: 1px solid #e3e8ee; border-radius: 16px; overflow: hidden; background: #fff">
+<div style="padding: 24px 28px"><div class="mono" style="color: #0b7a43">Unblock is</div><ul style="margin: 12px 0 0; padding: 0; list-style: none; font-size: 22px; line-height: 1.5; font-weight: 500; letter-spacing: -0.3px"><li>a place to investigate</li><li>a record of what is proven</li><li>a question you can send a colleague</li></ul></div>
+<div style="padding: 24px 28px; background: #f6f9fc; border-left: 1px solid #e3e8ee"><div class="mono" style="color: #b4232c">Unblock is not</div><ul style="margin: 12px 0 0; padding: 0; list-style: none; font-size: 22px; line-height: 1.5; font-weight: 500; letter-spacing: -0.3px; color: #64748d"><li>an ERP</li><li>a collections bot</li><li>a lawyer, however much you ask</li></ul></div>
+</div>
+<div style="margin-top: 56px; display: flex; justify-content: space-between; align-items: baseline"><div class="mono">Six principles</div></div>
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px"><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 280px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="num" style="font-size: 40px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">01</span></div>
+<div><h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -0.3px">The deduction is the unit of work</h3><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #273951">Not the payment, not the dispute. Each reason gets its own owner, evidence and decision.</p></div>
+<div style="margin-top: auto; background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 14px"><div class="mono" style="font-size: 10px">₹68,000.00 short</div><div style="display: flex; gap: 3px; margin-top: 8px; height: 14px"><span style="flex: 42480; background: #533afd; border-radius: 3px; transform-origin: left; animation: grow 5s ease-out 0.00s infinite"></span><span style="flex: 18000; background: #7d6dff; border-radius: 3px; transform-origin: left; animation: grow 5s ease-out 0.20s infinite"></span><span style="flex: 350; background: #a99fff; border-radius: 3px; transform-origin: left; animation: grow 5s ease-out 0.40s infinite"></span><span style="flex: 7170; background: #e5484d; border-radius: 3px; transform-origin: left; animation: grow 5s ease-out 0.60s infinite"></span></div><div class="num" style="display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; margin-top: 6px; font-size: 11px; color: #64748d"><span>D1 ₹42,480</span><span>D2 ₹18,000</span><span>D3 ₹350</span><span>D4 ₹7,170</span></div></div>
+</article><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 280px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="num" style="font-size: 40px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">02</span></div>
+<div><h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -0.3px">Every fact points to its page</h3><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #273951">If Unblock shows a number, one click shows where it was read.</p></div>
+<div style="margin-top: auto; background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 14px"><div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="padding: 6px 10px; border-radius: 6px; background: #f6f9fc; border: 1px solid #e3e8ee">Qty received <b class="num">400</b></span><span style="color: #64748d">→</span><span class="paper" style="padding: 6px 10px; white-space: nowrap; animation: glow 2.4s ease-in-out infinite">GRN 40817 · p.1</span></div></div>
+</article><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 280px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="num" style="font-size: 40px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">03</span></div>
+<div><h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -0.3px">On file is not proven</h3><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #273951">A document being present says nothing about whether the claim holds. Two states, never merged.</p></div>
+<div style="margin-top: auto; background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 14px"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div style="display: flex; justify-content: space-between"><span>QC-1187 report</span><span style="padding: 2px 8px; border-radius: 4px; background: #e3f6ea; color: #0b7a43">On file</span></div><div style="display: flex; justify-content: space-between"><span>Batch was defective</span><span style="padding: 2px 8px; border-radius: 4px; background: #fff1e6; color: #a14a00">Not proven</span></div></div></div>
+</article><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 280px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="num" style="font-size: 40px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">04</span></div>
+<div><h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -0.3px">AI drafts, rules calculate, people decide</h3><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #273951">Each output is labelled with who made it. The model never does arithmetic or approves.</p></div>
+<div style="margin-top: auto; background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 14px"><div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; font-size: 13px; align-items: center"><span class="mono" style="font-size: 10px; padding: 2px 6px; border: 1px solid #c9c3ff; border-radius: 4px; color: #4434d4">AI draft</span><span>Question to Quality</span><span class="mono" style="font-size: 10px; padding: 2px 6px; border: 1px solid #c9d1dc; border-radius: 4px">Rule</span><span class="num">4 × ₹4,500 vs ₹17,500 cap</span><span class="mono" style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #0d253d; color: #fff">Person</span><span>Contest D1</span></div></div>
+</article><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 280px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="num" style="font-size: 40px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">05</span></div>
+<div><h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -0.3px">Unknowns stay in the room</h3><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #273951">What nobody could verify is listed at approval, not hidden under a green tick.</p></div>
+<div style="margin-top: auto; background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 14px"><div style="font-size: 13px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between"><span>Condition on arrival</span><span style="color: #64748d">Unknown</span></div><div style="border: 1px dashed #c9d1dc; border-radius: 6px; padding: 6px 8px; color: #64748d">3 unknowns acknowledged before approval</div></div></div>
+</article><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 280px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="num" style="font-size: 40px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">06</span></div>
+<div><h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -0.3px">Unblock never acts for you</h3><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #273951">It tells you what to do in Tally and your inbox, then records that you did it.</p></div>
+<div style="margin-top: auto; background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 14px"><div style="font-size: 13px; display: flex; flex-direction: column; gap: 6px"><label style="display: flex; gap: 8px; align-items: center"><span style="width: 16px; height: 16px; border-radius: 4px; background: #533afd; color: #fff; display: grid; place-items: center; font-size: 11px">✓</span>Credit note raised in Tally</label><label style="display: flex; gap: 8px; align-items: center"><span style="width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #7c8ba1"></span>Response sent from own email</label></div></div>
+</article></div>
+
+
+</section>
+</div><div class="chapter" id="ch3">
+<section id="workflow" aria-labelledby="w-h" style="padding: 64px 0 96px">
+<div class="chlabel"><span>Chapter 03</span><b>Product architecture</b></div>
+<div style="height: 28px"></div>
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Mapping the workflow</div>
+<h2 id="w-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">From "where's my money?" <span style="color: #8a94a6">to "case closed."</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 560px">Six stages, one direction, one allowed U-turn.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Stopwatch counting down a deadline"><defs></defs><ellipse cx="200" cy="330" rx="100" ry="20" fill="#000" opacity=".08"/><rect x="184" y="70" width="32" height="30" rx="6" fill="#1c1e54"/><rect x="176" y="60" width="48" height="16" rx="8" fill="#1c1e54"/><circle cx="200" cy="210" r="112" fill="#ff8a5c"/><circle cx="200" cy="210" r="90" fill="#fffdf6"/><line x1="200.0" y1="134.0" x2="200.0" y2="126.0" stroke="#1c1e54" stroke-width="4" stroke-linecap="round"/><line x1="238.0" y1="144.2" x2="242.0" y2="137.3" stroke="#1c1e54" stroke-width="2" stroke-linecap="round"/><line x1="265.8" y1="172.0" x2="272.7" y2="168.0" stroke="#1c1e54" stroke-width="2" stroke-linecap="round"/><line x1="276.0" y1="210.0" x2="284.0" y2="210.0" stroke="#1c1e54" stroke-width="4" stroke-linecap="round"/><line x1="265.8" y1="248.0" x2="272.7" y2="252.0" stroke="#1c1e54" stroke-width="2" stroke-linecap="round"/><line x1="238.0" y1="275.8" x2="242.0" y2="282.7" stroke="#1c1e54" stroke-width="2" stroke-linecap="round"/><line x1="200.0" y1="286.0" x2="200.0" y2="294.0" stroke="#1c1e54" stroke-width="4" stroke-linecap="round"/><line x1="162.0" y1="275.8" x2="158.0" y2="282.7" stroke="#1c1e54" stroke-width="2" stroke-linecap="round"/><line x1="134.2" y1="248.0" x2="127.3" y2="252.0" stroke="#1c1e54" stroke-width="2" stroke-linecap="round"/><line x1="124.0" y1="210.0" x2="116.0" y2="210.0" stroke="#1c1e54" stroke-width="4" stroke-linecap="round"/><line x1="134.2" y1="172.0" x2="127.3" y2="168.0" stroke="#1c1e54" stroke-width="2" stroke-linecap="round"/><line x1="162.0" y1="144.2" x2="158.0" y2="137.3" stroke="#1c1e54" stroke-width="2" stroke-linecap="round"/><path d="M200 210 L200 120 A90 90 0 0 1 287 186 Z" fill="#c9c3ff" opacity=".7"/><g class="u-spin" style="transform-origin:200px 210px"><line x1="200" y1="210" x2="200" y2="136" stroke="#1c1e54" stroke-width="6" stroke-linecap="round"/></g><circle cx="200" cy="210" r="9" fill="#1c1e54"/></svg></div></div></div></div>
+<div style="margin-top: 48px; background: #fff; border: 1px solid #e3e8ee; border-radius: 20px; padding: 36px 28px 30px; position: relative">
+<div style="position: absolute; left: 8%; right: 8%; top: 58px; height: 2px; background: repeating-linear-gradient(90deg,#1c1e54 0 8px,transparent 8px 14px)"><span aria-hidden="true" class="num" style="position: absolute; top: -13px; margin-left: -14px; width: 28px; height: 28px; border-radius: 9999px; background: #ffd76a; border: 2px solid #e3a92f; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #a06f00; animation: travel 6s ease-in-out infinite">₹</span></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px"><div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span class="num" style="width: 44px; height: 44px; border-radius: 9999px; background: #fff; color: #0d253d; border: 2px solid #1c1e54; display: grid; place-items: center; font-weight: 600; z-index: 1">1</span>
+<div style="font-size: 17px; font-weight: 600">Payment</div>
+<div style="font-size: 14px; line-height: 1.4; color: #273951; max-width: 150px">₹3,45,000 lands. ₹68,000 doesn't.</div>
+
+</div><div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span class="num" style="width: 44px; height: 44px; border-radius: 9999px; background: #fff; color: #0d253d; border: 2px solid #1c1e54; display: grid; place-items: center; font-weight: 600; z-index: 1">2</span>
+<div style="font-size: 17px; font-weight: 600">Deductions</div>
+<div style="font-size: 14px; line-height: 1.4; color: #273951; max-width: 150px">The gap splits into four reasons.</div>
+
+</div><div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span class="num" style="width: 44px; height: 44px; border-radius: 9999px; background: #fff; color: #0d253d; border: 2px solid #1c1e54; display: grid; place-items: center; font-weight: 600; z-index: 1">3</span>
+<div style="font-size: 17px; font-weight: 600">Claims</div>
+<div style="font-size: 14px; line-height: 1.4; color: #273951; max-width: 150px">What the buyer says, line by line.</div>
+
+</div><div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span class="num" style="width: 44px; height: 44px; border-radius: 9999px; background: #533afd; color: #fff; border: 2px solid #1c1e54; display: grid; place-items: center; font-weight: 600; z-index: 1">4</span>
+<div style="font-size: 17px; font-weight: 600">Evidence</div>
+<div style="font-size: 14px; line-height: 1.4; color: #273951; max-width: 150px">Each line meets a record.</div>
+
+</div><div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span class="num" style="width: 44px; height: 44px; border-radius: 9999px; background: #fff; color: #0d253d; border: 2px solid #1c1e54; display: grid; place-items: center; font-weight: 600; z-index: 1">5</span>
+<div style="font-size: 17px; font-weight: 600">Verification</div>
+<div style="font-size: 14px; line-height: 1.4; color: #273951; max-width: 150px">A colleague confirms what we can't.</div>
+
+</div><div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span class="num" style="width: 44px; height: 44px; border-radius: 9999px; background: #fff; color: #0d253d; border: 2px solid #1c1e54; display: grid; place-items: center; font-weight: 600; z-index: 1">6</span>
+<div style="font-size: 17px; font-weight: 600">Resolution</div>
+<div style="font-size: 14px; line-height: 1.4; color: #273951; max-width: 150px">Accept, contest or write off.</div>
+
+</div></div>
+<svg aria-hidden="true" viewBox="0 0 400 60" preserveAspectRatio="none" style="position: absolute; left: 50%; width: 30%; top: 6px; height: 34px; overflow: visible"><path d="M300 50 C 260 -10, 120 -10, 100 50" fill="none" stroke="#ff8a5c" stroke-width="2.5" stroke-dasharray="5 6"/><path d="M92 40 l8 12 l10 -10" fill="none" stroke="#ff8a5c" stroke-width="2.5"/></svg>
+
+</div>
+<div style="margin-top: 24px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px">
+<div class="tile" style="padding: 22px; background: #fbfbfb">
+<div class="mono">Before</div>
+<p style="margin: 10px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.3px">Tabs, calls and hope.</p>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
+<span style="padding: 8px 12px; border-radius: 12px 12px 12px 2px; background: #e3f6ea; font-size: 14px">pls check GRN for Northline</span>
+<span style="padding: 8px 12px; border-radius: 12px 12px 12px 2px; background: #e3f6ea; font-size: 14px">which one?</span>
+<span aria-label="typing" style="padding: 10px 14px; border-radius: 12px 12px 12px 2px; background: #e3f6ea; display: inline-flex; gap: 4px"><i style="width: 6px; height: 6px; border-radius: 9999px; background: #1f8a5d; animation: dots 1.2s infinite"></i><i style="width: 6px; height: 6px; border-radius: 9999px; background: #1f8a5d; animation: dots 1.2s .2s infinite"></i><i style="width: 6px; height: 6px; border-radius: 9999px; background: #1f8a5d; animation: dots 1.2s .4s infinite"></i></span>
+</div>
+
+</div>
+<div class="tile" style="padding: 22px; border-color: #c9c3ff">
+<div class="mono" style="color: #4434d4">After</div>
+<p style="margin: 10px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.3px">One case. One trail.</p>
+<div style="margin-top: 16px; border: 1px solid #e3e8ee; border-radius: 10px; font-size: 14px">
+<div style="display: flex; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid #eef1f5"><span>Ask Meena K. to confirm batch B-1187</span><span class="chip" style="background: #fff1e6; color: #a14a00">Due 12 Dec</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid #eef1f5"><span>GRN 40817 · 3 documents shared</span><span class="chip" style="background: #f1f3f6">Read only</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 12px"><span>Batch quality</span><span style="position: relative; width: 150px; height: 22px"><span class="chip" style="position: absolute; right: 0; background: #fff1e6; color: #a14a00; animation: flip 5s infinite">Inconclusive</span><span class="chip" style="position: absolute; right: 0; background: #e3f6ea; color: #0b7a43; animation: flip2 5s infinite">Confirmed by Meena</span></span></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ia" aria-labelledby="i-h" style="padding: 96px 0; border-top: 1px solid #dcdcdc">
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Information architecture</div>
+<h2 id="i-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">Everything has one home. <span style="color: #8a94a6">Even the awkward stuff.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 560px">A case holds deductions. A deduction holds the rest. You never ask "where did I put that?"</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="A cabinet with one drawer sliding open"><defs><pattern id="c3drh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1c1e54" stroke-width="1.4"/></pattern></defs><ellipse cx="200" cy="330" rx="140" ry="38" fill="#000" opacity=".07"/><g class=""><polygon points="87.4,241.0 208.7,311.0 208.7,355.0 87.4,285.0" fill="#d9dbe8"/><polygon points="312.6,251.0 208.7,311.0 208.7,355.0 312.6,295.0" fill="#c3c7dc"/><polygon points="191.3,181.0 312.6,251.0 208.7,311.0 87.4,241.0" fill="#ffffff"/></g><g class=""><polygon points="87.4,193.0 208.7,263.0 208.7,307.0 87.4,237.0" fill="#c9c3ff"/><polygon points="312.6,203.0 208.7,263.0 208.7,307.0 312.6,247.0" fill="#a99fff"/><polygon points="312.6,203.0 208.7,263.0 208.7,307.0 312.6,247.0" fill="url(#c3drh)"/><polygon points="191.3,133.0 312.6,203.0 208.7,263.0 87.4,193.0" fill="#e7e4ff"/></g><g class=""><polygon points="87.4,145.0 208.7,215.0 208.7,259.0 87.4,189.0" fill="#d9dbe8"/><polygon points="312.6,155.0 208.7,215.0 208.7,259.0 312.6,199.0" fill="#c3c7dc"/><polygon points="191.3,85.0 312.6,155.0 208.7,215.0 87.4,145.0" fill="#ffffff"/></g><g class="u-slide"><g class=""><polygon points="44.1,238.0 148.0,298.0 148.0,328.0 44.1,268.0" fill="#533afd"/><polygon points="208.7,263.0 148.0,298.0 148.0,328.0 208.7,293.0" fill="#3b25d8"/><polygon points="104.7,203.0 208.7,263.0 148.0,298.0 44.1,238.0" fill="#7d6dff"/></g><g class=""><polygon points="61.4,232.0 85.7,246.0 85.7,252.0 61.4,238.0" fill="#e2dccd"/><polygon points="129.0,221.0 85.7,246.0 85.7,252.0 129.0,227.0" fill="#cfc7b4"/><polygon points="104.7,207.0 129.0,221.0 85.7,246.0 61.4,232.0" fill="#fffdf6"/></g><g class=""><polygon points="94.3,251.0 118.6,265.0 118.6,271.0 94.3,257.0" fill="#e2dccd"/><polygon points="161.9,240.0 118.6,265.0 118.6,271.0 161.9,246.0" fill="#cfc7b4"/><polygon points="137.6,226.0 161.9,240.0 118.6,265.0 94.3,251.0" fill="#fffdf6"/></g><g class=""><polygon points="127.3,270.0 151.5,284.0 151.5,290.0 127.3,276.0" fill="#e2dccd"/><polygon points="194.8,259.0 151.5,284.0 151.5,290.0 194.8,265.0" fill="#cfc7b4"/><polygon points="170.6,245.0 194.8,259.0 151.5,284.0 127.3,270.0" fill="#fffdf6"/></g></g><line x1="139.4" y1="293.0" x2="156.7" y2="303.0" stroke="#1c1e54" stroke-width="4" stroke-linecap="round"/><line x1="139.4" y1="197.0" x2="156.7" y2="207.0" stroke="#1c1e54" stroke-width="4" stroke-linecap="round"/></svg></div></div></div></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 20px; align-items: stretch">
+<div style="background: #fff; border: 1px solid #e3e8ee; border-radius: 20px; padding: 26px">
+<div class="mono">The nesting</div>
+<div style="margin-top: 16px; border: 2px solid #1c1e54; border-radius: 14px; padding: 14px">
+<div style="display: flex; justify-content: space-between; font-size: 15px"><b>Short payment UB-2041</b><span class="num" style="color: #64748d">₹68,000.00</span></div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px">
+<div style="border: 2px solid #533afd; border-radius: 10px; padding: 10px; background: #f8f7ff"><div style="font-size: 13px; font-weight: 600">D1 Quality</div><div style="margin-top: 8px; display: flex; flex-direction: column; gap: 5px">
+<span class="chip" style="background: #eeedff; color: #4434d4">Claims</span><span class="chip" style="background: #e3f6ea; color: #0b7a43">Evidence</span><span class="chip" style="background: #f1f3f6">Tasks</span><span class="chip" style="background: #ffd0ec; color: #1c1e54">Resolution</span></div></div>
+<div style="border: 1px solid #c9c3ff; border-radius: 10px; padding: 10px"><div style="font-size: 13px; font-weight: 600">D2 Late delivery</div><div style="margin-top: 8px; font-size: 12px; color: #64748d">same four</div></div>
+<div style="border: 1px solid #c9c3ff; border-radius: 10px; padding: 10px"><div style="font-size: 13px; font-weight: 600">D3 TDS</div><div style="margin-top: 8px; font-size: 12px; color: #64748d">same four</div></div>
+<div style="border: 1px dashed #e5484d; border-radius: 10px; padding: 10px"><div style="font-size: 13px; font-weight: 600">D4 Unexplained</div><div style="margin-top: 8px; font-size: 12px; color: #b4232c">claims: none yet</div></div>
+</div></div>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: #1c1e54; color: #fff"><b style="font-size: 13px">Short payment</b><span style="font-size: 12px; opacity: .85">UB-2041 · ₹68,000 gap</span></span><span style="display: inline-flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: #533afd; color: #fff"><b style="font-size: 13px">Deduction</b><span style="font-size: 12px; opacity: .85">D1–D4, the unit of work</span></span><span style="display: inline-flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: #eeedff; color: #4434d4"><b style="font-size: 13px">Buyer claim</b><span style="font-size: 12px; opacity: .85">What Northline says</span></span><span style="display: inline-flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: #e3f6ea; color: #0b7a43"><b style="font-size: 13px">Evidence</b><span style="font-size: 12px; opacity: .85">Documents and the fields read from them</span></span><span style="display: inline-flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: #fff1e6; color: #a14a00"><b style="font-size: 13px">Finding</b><span style="font-size: 12px; opacity: .85">Observed, suggested, confirmed or unknown</span></span><span style="display: inline-flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: #f1f3f6; color: #273951"><b style="font-size: 13px">Task</b><span style="font-size: 12px; opacity: .85">A question for a colleague</span></span><span style="display: inline-flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: #ffd0ec; color: #1c1e54"><b style="font-size: 13px">Resolution</b><span style="font-size: 12px; opacity: .85">The decision and the response pack</span></span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="tile" style="padding: 22px; position: relative; overflow: hidden">
+<div class="mono">Relationship status</div>
+<div style="margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600"><span class="chip" style="background: #533afd; color: #fff; font-size: 13px">Deduction</span><span style="color: #ff8a5c; animation: nudge 1.6s ease-in-out infinite">⇄</span><span class="chip" style="background: #eeedff; color: #4434d4; font-size: 13px">Buyer claim</span></div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.45; color: #273951">Many to many. One debit note can cover two deductions; one deduction can cite two notes.</p>
+
+</div>
+<div class="tile lite" style="padding: 22px; background: #1c1e54; border-color: #1c1e54; color: #fff">
+<div class="mono" style="color: #b9b9f9">Two doors in</div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<div style="background: rgba(255,255,255,.08); border-radius: 10px; padding: 12px"><div style="font-weight: 600">Finance</div><div style="margin-top: 6px; font-size: 13px; color: #c9c3ff">Queue, cases, every tab, approvals</div></div>
+<div style="background: rgba(255,255,255,.08); border-radius: 10px; padding: 12px; position: relative"><div style="font-weight: 600">Contributor</div><div style="margin-top: 6px; font-size: 13px; color: #c9c3ff">One task, the shared files. No amounts.</div></div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+<section id="ai" aria-labelledby="a-h" style="padding: 96px 0 120px; border-top: 1px solid #dcdcdc">
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">AI strategy</div>
+<h2 id="a-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">The intern, <span style="color: #8a94a6">not the boss.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 560px">AI reads fast and drafts well. It never does the maths, never decides and never talks to the buyer.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="A friendly box robot with an intern name tag"><defs><pattern id="c3inh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1c1e54" stroke-width="1.4"/></pattern></defs><ellipse cx="200" cy="330" rx="120" ry="32" fill="#000" opacity=".08"/><g class="u-bob1"><g class=""><polygon points="113.4,210.0 200.0,260.0 200.0,350.0 113.4,300.0" fill="#7d6dff"/><polygon points="286.6,210.0 200.0,260.0 200.0,350.0 286.6,300.0" fill="#533afd"/><polygon points="286.6,210.0 200.0,260.0 200.0,350.0 286.6,300.0" fill="url(#c3inh)"/><polygon points="200.0,160.0 286.6,210.0 200.0,260.0 113.4,210.0" fill="#c9c3ff"/></g><g class=""><polygon points="130.7,140.0 200.0,180.0 200.0,244.0 130.7,204.0" fill="#e3e8ee"/><polygon points="269.3,140.0 200.0,180.0 200.0,244.0 269.3,204.0" fill="#c9d1dc"/><polygon points="200.0,100.0 269.3,140.0 200.0,180.0 130.7,140.0" fill="#ffffff"/></g><ellipse class="u-blink" style="transform-origin:146px 174px" cx="146.3" cy="174.0" rx="6" ry="8" fill="#1c1e54"/><ellipse class="u-blink" style="transform-origin:181px 194px" cx="180.9" cy="194.0" rx="6" ry="8" fill="#1c1e54"/><path d="M163.6 205.0 q14 10 26 -8" fill="none" stroke="#1c1e54" stroke-width="3" stroke-linecap="round" transform="translate(-13 0)"/><line x1="200.0" y1="140.0" x2="200.0" y2="110.0" stroke="#1c1e54" stroke-width="3"/><circle class="u-ink" cx="200.0" cy="106.0" r="7" fill="#ff8a5c"/><g transform="translate(130.7 250.0) skewY(30)"><rect x="0" y="-12" width="62" height="22" rx="3" fill="#fffdf6" stroke="#1c1e54" stroke-width="1.5"/><text x="31" y="4" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="#1c1e54">INTERN</text></g></g><g class="u-fly"><rect x="282" y="120" width="54" height="68" rx="4" fill="#fff" stroke="#1c1e54" stroke-width="2" transform="rotate(10 309 154)"/><line x1="292" y1="138" x2="326" y2="144" stroke="#c9c3ff" stroke-width="3"/><line x1="290" y1="150" x2="324" y2="156" stroke="#c9c3ff" stroke-width="3"/><text x="300" y="178" font-family="Caveat,cursive" font-size="16" fill="#e5484d" transform="rotate(10 309 170)">draft</text></g></svg></div></div></div></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 20px; align-items: start">
+<div class="paper" style="padding: 26px; font-size: 13px; line-height: 1.6">
+<div style="font-weight: 600; font-size: 15px; letter-spacing: 1px">NOW HIRING · AI INTERN</div>
+<div style="margin-top: 14px; border-top: 1px dashed #bbb; padding-top: 12px"><b>You will</b><br>Read every document, fast.<br>Point at what's missing.<br>Write first drafts nobody has to keep.</div>
+<div style="margin-top: 12px"><b>You will not</b><br>Do sums. Approve things.<br>Talk to the buyer.<br>Use the word "guaranteed".</div>
+<div style="margin-top: 12px; border-top: 1px dashed #bbb; padding-top: 12px">Perks: every output wears a badge saying you made it.</div>
+<div style="position: absolute; right: 18px; top: 18px; padding: 5px 9px; border: 3px solid #533afd; color: #533afd; font: 700 14px/1 'IBM Plex Mono', monospace; border-radius: 4px; transform: rotate(8deg)">SUPERVISED</div>
+</div>
+<div style="background: #fff; border: 1px solid #e3e8ee; border-radius: 16px; padding: 22px 24px">
+<div class="mono">Where AI is allowed</div>
+<div style="margin-top: 8px"><div style="display: grid; grid-template-columns: minmax(0,1.4fr) 90px minmax(0,1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #eef1f5; font-size: 15px"><span>Read documents, extract fields</span><span class="chip" style="background: #e3f6ea; color: #0b7a43; text-align: center; font-weight: 600">Yes</span><span style="font-size: 13px; color: #64748d">with source page and confidence</span></div><div style="display: grid; grid-template-columns: minmax(0,1.4fr) 90px minmax(0,1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #eef1f5; font-size: 15px"><span>Spot unsupported parts of a claim</span><span class="chip" style="background: #eeedff; color: #4434d4; text-align: center; font-weight: 600">Suggests</span><span style="font-size: 13px; color: #64748d">labelled, a person confirms</span></div><div style="display: grid; grid-template-columns: minmax(0,1.4fr) 90px minmax(0,1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #eef1f5; font-size: 15px"><span>Draft a question to a colleague</span><span class="chip" style="background: #eeedff; color: #4434d4; text-align: center; font-weight: 600">Drafts</span><span style="font-size: 13px; color: #64748d">always editable</span></div><div style="display: grid; grid-template-columns: minmax(0,1.4fr) 90px minmax(0,1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #eef1f5; font-size: 15px"><span>Calculate amounts and caps</span><span class="chip" style="background: #fdecef; color: #b4232c; text-align: center; font-weight: 600">Never</span><span style="font-size: 13px; color: #64748d">rules do arithmetic</span></div><div style="display: grid; grid-template-columns: minmax(0,1.4fr) 90px minmax(0,1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #eef1f5; font-size: 15px"><span>Accept, contest or approve</span><span class="chip" style="background: #fdecef; color: #b4232c; text-align: center; font-weight: 600">Never</span><span style="font-size: 13px; color: #64748d">a named person decides</span></div><div style="display: grid; grid-template-columns: minmax(0,1.4fr) 90px minmax(0,1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #eef1f5; font-size: 15px"><span>Email the buyer, post to Tally</span><span class="chip" style="background: #fdecef; color: #b4232c; text-align: center; font-weight: 600">Never</span><span style="font-size: 13px; color: #64748d">not even if asked nicely</span></div></div>
+</div>
+</div>
+<div style="margin-top: 20px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px">
+<div class="tile" style="padding: 22px">
+<div class="mono">Confidence, shown not hidden</div>
+<div style="position: relative; margin-top: 14px; background: #fffdf8; border: 1px solid #e2dccd; border-radius: 8px; padding: 14px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; overflow: hidden">
+<div>GRN 40817 · p.1</div>
+<div style="margin-top: 8px; display: flex; justify-content: space-between"><span>Qty received</span><b>400</b></div>
+<div style="margin-top: 6px; display: flex; justify-content: space-between"><span>Date received</span><b>21.10.2026</b></div>
+<div style="margin-top: 6px; display: flex; justify-content: space-between"><span>Received by</span><b style="color: #a14a00">Illegible</b></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #533afd; box-shadow: 0 0 12px #533afd; animation: scan 3s ease-in-out infinite"></div>
+</div>
+<div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap"><span class="chip" style="background: #e3f6ea; color: #0b7a43">2 fields · high confidence</span><span class="chip" style="background: #fff1e6; color: #a14a00">1 field · needs a person</span></div>
+</div>
+<div class="tile" style="padding: 22px">
+<div class="mono">The badge on every AI output</div>
+<div style="margin-top: 14px; border: 1px solid #e3e8ee; border-radius: 10px; padding: 14px 16px">
+<div style="display: flex; gap: 8px; align-items: center"><span class="chip" style="border: 1px solid #c9c3ff; color: #4434d4">AI-generated</span><span class="chip" style="background: #f1f3f6">Human decision required</span></div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.45">3 parts of the claim have no matching record yet: condition on arrival, the buyer's inspection report, and the sampling method.</p>
+</div>
+<div style="margin-top: 12px; position: relative; height: 22px; font-size: 14px"><span style="position: absolute; animation: flip 6s infinite; color: #b4232c; text-decoration: line-through">"You will recover ₹42,480"</span><span style="position: absolute; animation: flip2 6s infinite; color: #0b7a43">"Here's what is still unproven"</span></div>
+
+</div>
+</div>
+
+</section>
+</div><div class="chapter" id="ch4">
+<section id="walkthrough" aria-labelledby="k-h" style="padding: 64px 0 96px">
+<div class="chlabel"><span>Chapter 04</span><b>The experience</b></div>
+<div style="height: 28px"></div>
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Product walkthrough</div>
+<h2 id="k-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">Five screens. <span style="color: #8a94a6">One short payment, start to finish.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 560px">Follow UB-2041 from the bank statement to a decision someone signs.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Paper plane carrying a request"><defs></defs><g class="u-fly"><polygon points="70,230 330,110 190,250" fill="#ffffff"/><polygon points="190,250 330,110 230,300" fill="#c9c3ff"/><polygon points="190,250 230,300 205,262" fill="#7d6dff"/><polygon points="70,230 190,250 160,268" fill="#e7e4ff"/></g><path d="M60 280 q-30 20 -10 50" fill="none" stroke="#1c1e54" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg></div></div></div></div>
+<div class="stack" style="margin-top: 56px; display: flex; flex-direction: column; gap: 40px"><div style="display: grid; grid-template-columns: 600px minmax(0,1fr); gap: 40px"><div class="frame"><img src="img/q1.jpg" alt="Short payments queue" loading="lazy" style="display:block;width:100%;height:auto"></div><div style="align-self: center"><div class="num" style="font-size: 44px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">01</div><h3 style="margin: 6px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -0.4px">Start from the money</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #273951">The queue sorts by deadline, not by who shouted loudest.</p></div></div><div style="display: grid; grid-template-columns: minmax(0,1fr) 600px; gap: 40px"><div style="align-self: center"><div class="num" style="font-size: 44px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">02</div><h3 style="margin: 6px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -0.4px">See the whole gap</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #273951">Four deductions add up to ₹68,000.00, shown, so nobody re-checks it in Excel.</p></div><div class="frame"><img src="img/s1.jpg" alt="Case overview with deductions table" loading="lazy" style="display:block;width:100%;height:auto"></div></div><div style="display: grid; grid-template-columns: 600px minmax(0,1fr); gap: 40px"><div class="frame"><img src="img/r1.jpg" alt="Document review of GRN 40817 with extracted fields" loading="lazy" style="display:block;width:100%;height:auto"></div><div style="align-self: center"><div class="num" style="font-size: 44px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">03</div><h3 style="margin: 6px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -0.4px">Trace any fact</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #273951">Click a number, see the page it came from. Shaky reads wait for a person.</p></div></div><div style="display: grid; grid-template-columns: minmax(0,1fr) 600px; gap: 40px; align-items: center">
+<div><div class="num" style="font-size: 44px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">04</div><h3 style="margin: 6px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -0.4px">Ask Quality, on their phone</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #273951">Meena gets one question and three files. She answers from the shop floor.</p></div>
+<div style="display: flex; justify-content: center; align-items: center; gap: 24px; height: 420px; border-radius: 16px; background: #d6f2e1">
+<div style="width: 234px; height: 506px; transform: scale(.78); border: 10px solid #1c1e54; border-radius: 36px; overflow: hidden; background: #fff"><img src="img/o6.jpg" alt="Quality answer on a phone" loading="lazy" style="display:block;width:100%;height:auto"></div>
+</div></div><div style="display: grid; grid-template-columns: minmax(0,1fr) 600px; gap: 40px"><div style="align-self: center"><div class="num" style="font-size: 44px; font-weight: 600; letter-spacing: -1.5px; color: #c9c3ff">05</div><h3 style="margin: 6px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -0.4px">Decide with eyes open</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #273951">Priya drafts, Anita approves. The three unknowns stay on screen while she does.</p></div><div class="frame"><img src="img/x2.jpg" alt="Resolution for D1 awaiting approval" loading="lazy" style="display:block;width:100%;height:auto"></div></div></div>
+</section>
+<section id="matrix" aria-labelledby="m-h" style="padding: 96px 0; border-top: 1px solid #dcdcdc">
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Signature interaction</div>
+<h2 id="m-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">The Claim-to-Evidence Matrix. <span style="color: #8a94a6">Their story, our proof, side by side.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 560px">Seven parts of Northline's claim, each set against Apex's own records. Three settled, four still open, and it says so.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Grid of evidence tiles with one missing"><defs><pattern id="c4mxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-width="1.4"/></pattern></defs><ellipse cx="200" cy="330" rx="160" ry="40" fill="#000" opacity=".08"/><g class=""><polygon points="9.5,236.0 200.0,346.0 200.0,360.0 9.5,250.0" fill="#d9dbe8"/><polygon points="390.5,236.0 200.0,346.0 200.0,360.0 390.5,250.0" fill="#c3c7dc"/><polygon points="200.0,126.0 390.5,236.0 200.0,346.0 9.5,236.0" fill="#ffffff"/></g><g class="u-pop0"><polygon points="151.5,142.0 200.0,170.0 200.0,192.0 151.5,164.0" fill="#533afd"/><polygon points="248.5,142.0 200.0,170.0 200.0,192.0 248.5,164.0" fill="#3b25d8"/><polygon points="248.5,142.0 200.0,170.0 200.0,192.0 248.5,164.0" fill="url(#c4mxh)"/><polygon points="200.0,114.0 248.5,142.0 200.0,170.0 151.5,142.0" fill="#7d6dff"/></g><g class="u-pop1"><polygon points="212.1,177.0 260.6,205.0 260.6,227.0 212.1,199.0" fill="#533afd"/><polygon points="309.1,177.0 260.6,205.0 260.6,227.0 309.1,199.0" fill="#3b25d8"/><polygon points="309.1,177.0 260.6,205.0 260.6,227.0 309.1,199.0" fill="url(#c4mxh)"/><polygon points="260.6,149.0 309.1,177.0 260.6,205.0 212.1,177.0" fill="#7d6dff"/></g><g class=""><polygon points="272.7,230.0 321.2,258.0 321.2,262.0 272.7,234.0" fill="#e3a92f"/><polygon points="369.7,230.0 321.2,258.0 321.2,262.0 369.7,234.0" fill="#c98f1c"/><polygon points="321.2,202.0 369.7,230.0 321.2,258.0 272.7,230.0" fill="#ffcf5c"/></g><g class="u-pop1"><polygon points="90.9,177.0 139.4,205.0 139.4,227.0 90.9,199.0" fill="#533afd"/><polygon points="187.9,177.0 139.4,205.0 139.4,227.0 187.9,199.0" fill="#3b25d8"/><polygon points="187.9,177.0 139.4,205.0 139.4,227.0 187.9,199.0" fill="url(#c4mxh)"/><polygon points="139.4,149.0 187.9,177.0 139.4,205.0 90.9,177.0" fill="#7d6dff"/></g><polygon points="200.0,206.0 248.5,234.0 200.0,262.0 151.5,234.0" fill="none" stroke="#ff6b6b" stroke-width="2.5" stroke-dasharray="6 5"/><g class="u-pop0"><polygon points="212.1,247.0 260.6,275.0 260.6,297.0 212.1,269.0" fill="#533afd"/><polygon points="309.1,247.0 260.6,275.0 260.6,297.0 309.1,269.0" fill="#3b25d8"/><polygon points="309.1,247.0 260.6,275.0 260.6,297.0 309.1,269.0" fill="url(#c4mxh)"/><polygon points="260.6,219.0 309.1,247.0 260.6,275.0 212.1,247.0" fill="#7d6dff"/></g><g class=""><polygon points="30.3,230.0 78.8,258.0 78.8,262.0 30.3,234.0" fill="#e3a92f"/><polygon points="127.3,230.0 78.8,258.0 78.8,262.0 127.3,234.0" fill="#c98f1c"/><polygon points="78.8,202.0 127.3,230.0 78.8,258.0 30.3,230.0" fill="#ffcf5c"/></g><g class="u-pop0"><polygon points="90.9,247.0 139.4,275.0 139.4,297.0 90.9,269.0" fill="#533afd"/><polygon points="187.9,247.0 139.4,275.0 139.4,297.0 187.9,269.0" fill="#3b25d8"/><polygon points="187.9,247.0 139.4,275.0 139.4,297.0 187.9,269.0" fill="url(#c4mxh)"/><polygon points="139.4,219.0 187.9,247.0 139.4,275.0 90.9,247.0" fill="#7d6dff"/></g><g class="u-pop1"><polygon points="151.5,282.0 200.0,310.0 200.0,332.0 151.5,304.0" fill="#533afd"/><polygon points="248.5,282.0 200.0,310.0 200.0,332.0 248.5,304.0" fill="#3b25d8"/><polygon points="248.5,282.0 200.0,310.0 200.0,332.0 248.5,304.0" fill="url(#c4mxh)"/><polygon points="200.0,254.0 248.5,282.0 200.0,310.0 151.5,282.0" fill="#7d6dff"/></g></svg></div></div></div></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: 590px minmax(0,1fr); gap: 32px; align-items: start">
+<div style="position: relative"><div class="frame"><img src="img/matrix.jpg" alt="Claim-to-Evidence Matrix for D1" loading="lazy" style="display:block;width:100%;height:auto"></div><span class="pin" style="left: 70px; top: 155px; animation-delay: 0.0s">1</span><span class="pin" style="left: 200px; top: 155px; animation-delay: 0.3s">2</span><span class="pin" style="left: 340px; top: 155px; animation-delay: 0.6s">3</span><span class="pin" style="left: 460px; top: 198px; animation-delay: 0.9s">4</span><span class="pin" style="left: 460px; top: 725px; animation-delay: 1.2s">5</span></div>
+<div style="display: flex; flex-direction: column; gap: 22px; padding-top: 8px"><div style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px"><span style="width: 24px; height: 24px; border-radius: 9999px; background: #533afd; color: #fff; font: 600 12px/24px Inter, sans-serif; text-align: center">1</span><div><div style="font-size: 16px; font-weight: 600">Their words</div><div style="margin-top: 3px; font-size: 14px; line-height: 1.45; color: #273951">Each row is one thing Northline claims, in plain language.</div></div></div><div style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px"><span style="width: 24px; height: 24px; border-radius: 9999px; background: #533afd; color: #fff; font: 600 12px/24px Inter, sans-serif; text-align: center">2</span><div><div style="font-size: 16px; font-weight: 600">Our records</div><div style="margin-top: 3px; font-size: 14px; line-height: 1.45; color: #273951">Every reference is a link to the page it came from.</div></div></div><div style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px"><span style="width: 24px; height: 24px; border-radius: 9999px; background: #533afd; color: #fff; font: 600 12px/24px Inter, sans-serif; text-align: center">3</span><div><div style="font-size: 16px; font-weight: 600">How we know</div><div style="margin-top: 3px; font-size: 14px; line-height: 1.45; color: #273951">The finding says what kind of check it was.</div></div></div><div style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px"><span style="width: 24px; height: 24px; border-radius: 9999px; background: #533afd; color: #fff; font: 600 12px/24px Inter, sans-serif; text-align: center">4</span><div><div style="font-size: 16px; font-weight: 600">A status, not a verdict</div><div style="margin-top: 3px; font-size: 14px; line-height: 1.45; color: #273951">Verified means on file. It does not mean Northline is wrong.</div></div></div><div style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px"><span style="width: 24px; height: 24px; border-radius: 9999px; background: #533afd; color: #fff; font: 600 12px/24px Inter, sans-serif; text-align: center">5</span><div><div style="font-size: 16px; font-weight: 600">Gaps are rows</div><div style="margin-top: 3px; font-size: 14px; line-height: 1.45; color: #273951">Missing evidence gets a row and an action, not a footnote.</div></div></div>
+<div class="paper" style="padding: 14px 16px; margin-top: 8px">Rule we never broke: "Verified" is about our records, never about whether the buyer is right.</div>
+</div>
+</div>
+<div style="margin-top: 40px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px">
+<div class="tile" style="padding: 24px">
+<div class="mono">One row, three lives</div>
+<div style="margin-top: 16px; display: grid; grid-template-columns: minmax(0,1fr) 170px; gap: 12px; align-items: center; border: 1px solid #e3e8ee; border-radius: 10px; padding: 14px 16px">
+<div><div class="mono" style="font-size: 10px">Batch quality</div><div style="margin-top: 4px; font-size: 15px">Batch B-1187 met spec</div></div>
+<div style="position: relative; height: 26px">
+<span class="chip" style="position: absolute; right: 0; background: #fff1e6; color: #a14a00; animation: s1 7.5s infinite">Inconclusive</span>
+<span class="chip" style="position: absolute; right: 0; background: #f1f3f6; color: #273951; animation: s2 7.5s infinite">Asked Meena · due 12 Dec</span>
+<span class="chip" style="position: absolute; right: 0; background: #e3f6ea; color: #0b7a43; animation: s3 7.5s infinite">Confirmed by Meena</span>
+</div></div>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #273951">The row changes; who changed it and why stays attached. Confirmed still says nothing about condition on arrival.</p>
+</div>
+<div class="tile lite" style="padding: 24px; background: #1c1e54; border-color: #1c1e54; color: #fff">
+<div class="mono" style="color: #b9b9f9">Why a matrix, not a folder</div>
+<div style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div style="background: rgba(255,255,255,.07); border-radius: 10px; padding: 14px"><div class="mono" style="color: #ff8f93; font-size: 10px">A folder asks</div><div style="margin-top: 6px; font-size: 18px; font-weight: 500">"What do we have?"</div></div>
+<div style="background: #533afd; border-radius: 10px; padding: 14px"><div class="mono" style="color: #e7e4ff; font-size: 10px">A matrix asks</div><div style="margin-top: 6px; font-size: 18px; font-weight: 500">"What does each claim rest on?"</div></div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="edges" aria-labelledby="e-h" style="padding: 96px 0 120px; border-top: 1px solid #dcdcdc">
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Interaction and edge cases</div>
+<h2 id="e-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">Where it gets messy. <span style="color: #8a94a6">Which is to say, real.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 560px">Happy paths are easy to design. These six are where trust is won or lost.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="A box tipping over the edge of a block, a safety net below"><defs><pattern id="c4edh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1c1e54" stroke-width="1.4"/></pattern></defs><ellipse cx="190" cy="330" rx="140" ry="36" fill="#000" opacity=".07"/><g class=""><polygon points="52.8,205.0 182.7,280.0 182.7,340.0 52.8,265.0" fill="#d9dbe8"/><polygon points="286.6,220.0 182.7,280.0 182.7,340.0 286.6,280.0" fill="#c3c7dc"/><polygon points="286.6,220.0 182.7,280.0 182.7,340.0 286.6,280.0" fill="url(#c4edh)"/><polygon points="156.7,145.0 286.6,220.0 182.7,280.0 52.8,205.0" fill="#ffffff"/></g><g class="u-tip" style="transform-origin:235px 250px"><g class=""><polygon points="191.3,195.0 234.6,220.0 234.6,270.0 191.3,245.0" fill="#e36d3f"/><polygon points="277.9,195.0 234.6,220.0 234.6,270.0 277.9,245.0" fill="#c95a30"/><polygon points="234.6,170.0 277.9,195.0 234.6,220.0 191.3,195.0" fill="#ff8a5c"/></g></g><g class="u-bob2"><circle cx="300" cy="120" r="22" fill="#fff" stroke="#1c1e54" stroke-width="2"/><text x="300" y="129" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="24" fill="#e5484d">!</text></g><path d="M250 300 q40 30 90 0" fill="none" stroke="#1c1e54" stroke-width="2.5" stroke-dasharray="4 6"/></svg></div></div></div></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px"><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div><h3 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.2px">The ₹7,170 nobody explained</h3><div style="margin-top: 4px; font-size: 14px; line-height: 1.4; color: #64748d">No debit note, no claim, no clue.</div></div>
+<div style="background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 12px 14px"><div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip" style="background: #eeedff; color: #4434d4">D1 ₹42,480</span><span class="chip" style="background: #eeedff; color: #4434d4">D2 ₹18,000</span><span class="chip" style="background: #f1f3f6">D3 ₹350</span><span class="chip" style="border: 1px dashed #e5484d; color: #b4232c; animation: pulse 1.8s infinite">D4 ₹7,170 · no claim yet</span></div></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #273951">It stays a deduction called Unexplained, with one action: ask the buyer. Nobody guesses a reason, including the AI.</p>
+</article><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div><h3 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.2px">The buyer goes quiet</h3><div style="margin-top: 4px; font-size: 14px; line-height: 1.4; color: #64748d">The inspection report never arrives.</div></div>
+<div style="background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 12px 14px"><div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span>Northline inspection report</span><span class="chip" style="background: #fdecef; color: #b4232c">Missing</span></div><div class="mono" style="margin-top: 8px; font-size: 10px">Requested 2 Dec · no reply · <span style="animation: pulse 1.4s infinite">●</span> waiting</div></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #273951">The row stays Missing and travels into approval as an acknowledged unknown. You can still decide; you just cannot pretend.</p>
+</article><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div><h3 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.2px">Quality is not sure</h3><div style="margin-top: 4px; font-size: 14px; line-height: 1.4; color: #64748d">"I can't confirm" is a real answer.</div></div>
+<div style="background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 12px 14px"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px"><label style="display: flex; gap: 8px; align-items: center"><span style="width: 14px; height: 14px; border-radius: 9999px; border: 1.5px solid #7c8ba1"></span>I can confirm it</label><label style="display: flex; gap: 8px; align-items: center"><span style="width: 14px; height: 14px; border-radius: 9999px; border: 4px solid #533afd"></span>I'm not sure</label><label style="display: flex; gap: 8px; align-items: center"><span style="width: 14px; height: 14px; border-radius: 9999px; border: 1.5px solid #7c8ba1"></span>I can't confirm it</label></div></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #273951">Meena can say no or not sure. The row stays Inconclusive with her note, instead of forcing a fake yes.</p>
+</article><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div><h3 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.2px">The AI misreads a scan</h3><div style="margin-top: 4px; font-size: 14px; line-height: 1.4; color: #64748d">Handwriting wins again.</div></div>
+<div style="background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 12px 14px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; display: flex; justify-content: space-between; align-items: center; background: #fffdf8; border: 1px solid #e2dccd; border-radius: 6px; padding: 8px 10px; outline: 2px solid transparent; outline-offset: 2px; animation: outline 3s infinite"><span>Received by</span><b style="color: #a14a00">Illegible</b></div><div style="margin-top: 8px"><span class="chip" style="background: #fff1e6; color: #a14a00">Needs a person</span></div></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #273951">Low-confidence fields are held as Needs a person. Nothing feeds a check until someone confirms it.</p>
+</article><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div><h3 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.2px">The deadline is close</h3><div style="margin-top: 4px; font-size: 14px; line-height: 1.4; color: #64748d">And it is a sample date.</div></div>
+<div style="background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 12px 14px"><div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span>Reply to DN-5531</span><span class="chip" style="background: #fff1e6; color: #a14a00; animation: pulse 1.6s infinite">in 7 days</span></div><div class="mono" style="margin-top: 8px; font-size: 10px">16 Dec 2026 · Contractual, cl. 14 · Sample date</div></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #273951">Every date shows its source and whether it applies. Illustrative dates say so, in the UI, not in a footnote.</p>
+</article><article class="tile" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div><h3 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.2px">Quality asks about the money</h3><div style="margin-top: 4px; font-size: 14px; line-height: 1.4; color: #64748d">"How much is this for?"</div></div>
+<div style="background: #fbfcfe; border: 1px solid #eef1f5; border-radius: 10px; padding: 12px 14px"><div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span>Deducted amount</span><span style="padding: 2px 10px; border-radius: 4px; background: repeating-linear-gradient(45deg,#e3e8ee 0 6px,#f1f3f6 6px 12px); color: transparent">₹42,480</span></div><div class="mono" style="margin-top: 8px; font-size: 10px">Hidden for contributors · ask Anita Rao</div></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #273951">Contributors never see amounts. The task explains why and who to ask. Fewer opinions, faster answers.</p>
+</article></div>
+<div style="margin-top: 40px; display: flex; align-items: baseline; justify-content: space-between"><div class="mono">Small interactions, big trust</div></div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px"><div style="border-top: 2px solid #0d253d; padding-top: 12px"><div style="font-size: 16px; font-weight: 600">Hover a reference</div><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #273951">The matching field lights up on the page.</p></div><div style="border-top: 2px solid #0d253d; padding-top: 12px"><div style="font-size: 16px; font-weight: 600">Change a status</div><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #273951">Name, time and reason are recorded with it.</p></div><div style="border-top: 2px solid #0d253d; padding-top: 12px"><div style="font-size: 16px; font-weight: 600">Approve</div><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #273951">Only after ticking that you have read the unknowns.</p></div></div>
+
+</section>
+</div><div class="chapter" id="ch5">
+<section id="measure" aria-labelledby="ms-h" style="padding: 64px 0 96px">
+<div class="chlabel"><span>Chapter 05</span><b>The outcome</b></div>
+<div style="height: 28px"></div>
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Measuring success</div>
+<h2 id="ms-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">Nothing has shipped. <span style="color: #8a94a6">So no fake "43% faster".</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 560px">Here is what we would count, what must never happen, and how we would find out.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Bar chart growing, with a question mark over the tallest bar"><defs><pattern id="c5brh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1c1e54" stroke-width="1.4"/></pattern></defs><ellipse cx="200" cy="330" rx="150" ry="38" fill="#000" opacity=".07"/><g class=""><polygon points="26.8,270.0 217.3,380.0 217.3,390.0 26.8,280.0" fill="#d9dbe8"/><polygon points="373.2,290.0 217.3,380.0 217.3,390.0 373.2,300.0" fill="#c3c7dc"/><polygon points="182.7,180.0 373.2,290.0 217.3,380.0 26.8,270.0" fill="#ffffff"/></g><g class="u-grow0" style="transform-origin:157px 235px"><g class=""><polygon points="113.4,200.0 148.0,220.0 148.0,260.0 113.4,240.0" fill="#a99fff"/><polygon points="182.7,200.0 148.0,220.0 148.0,260.0 182.7,240.0" fill="#7d6dff"/><polygon points="148.0,180.0 182.7,200.0 148.0,220.0 113.4,200.0" fill="#c9c3ff"/></g></g><g class="u-grow1" style="transform-origin:209px 265px"><g class=""><polygon points="165.4,200.0 200.0,220.0 200.0,290.0 165.4,270.0" fill="#533afd"/><polygon points="234.6,200.0 200.0,220.0 200.0,290.0 234.6,270.0" fill="#3b25d8"/><polygon points="234.6,200.0 200.0,220.0 200.0,290.0 234.6,270.0" fill="url(#c5brh)"/><polygon points="200.0,180.0 234.6,200.0 200.0,220.0 165.4,200.0" fill="#7d6dff"/></g></g><g class="u-grow2" style="transform-origin:261px 295px"><g class=""><polygon points="217.3,200.0 252.0,220.0 252.0,320.0 217.3,300.0" fill="#e3a92f"/><polygon points="286.6,200.0 252.0,220.0 252.0,320.0 286.6,300.0" fill="#c98f1c"/><polygon points="252.0,180.0 286.6,200.0 252.0,220.0 217.3,200.0" fill="#ffcf5c"/></g></g><g class="u-bob2"><circle cx="269.3" cy="160.0" r="22" fill="#fff" stroke="#1c1e54" stroke-width="2"/><text x="269.3" y="168.0" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#1c1e54">?</text></g></svg></div></div></div></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 20px; align-items: stretch">
+<div style="background: #fff; border: 2px solid #1c1e54; border-radius: 20px; padding: 28px; position: relative; overflow: hidden">
+<div class="mono" style="color: #4434d4">North star metric</div>
+<p style="margin: 12px 0 0; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.7px">Deductions decided before their deadline, with every claim part evidenced or openly marked unknown.</p>
+<div style="margin-top: 22px; display: flex; align-items: center; gap: 18px">
+<div style="position: relative; width: 120px; height: 64px; overflow: hidden"><div style="position: absolute; inset: 0; border-radius: 120px 120px 0 0; border: 10px solid #eeedff; border-bottom: none"></div><div style="position: absolute; left: 58px; bottom: 0; width: 4px; height: 52px; background: #1c1e54; border-radius: 4px; transform-origin: bottom center; animation: needle 4s ease-in-out infinite"></div><div style="position: absolute; left: 52px; bottom: -8px; width: 16px; height: 16px; border-radius: 9999px; background: #1c1e54"></div></div>
+
+</div>
+</div>
+<div class="lite" style="background: #1c1e54; color: #fff; border-radius: 20px; padding: 24px 26px">
+<div class="mono" style="color: #ff8f93">Guardrails · these never move</div>
+<div style="margin-top: 8px"><div style="display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.12)"><span style="color: #ff8f93; font-weight: 700">!</span><div><div style="font-size: 15px; font-weight: 600">Unknowns acknowledged at approval</div><div style="margin-top: 2px; font-size: 13px; color: #c9c3ff">Must be 100%. A blind approval is a bug.</div></div></div><div style="display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.12)"><span style="color: #ff8f93; font-weight: 700">!</span><div><div style="font-size: 15px; font-weight: 600">Actions taken by Unblock on its own</div><div style="margin-top: 2px; font-size: 13px; color: #c9c3ff">Must be zero. Forever.</div></div></div><div style="display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.12)"><span style="color: #ff8f93; font-weight: 700">!</span><div><div style="font-size: 15px; font-weight: 600">Contributors who saw an amount</div><div style="margin-top: 2px; font-size: 13px; color: #c9c3ff">Must be zero. Meena stays out of it.</div></div></div></div>
+</div>
+</div>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px"><div class="tile" style="padding: 18px"><div style="font-size: 16px; font-weight: 600">Time to first decision</div><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #273951">From payment logged to accept, contest or write-off.</p><div class="mono" style="margin-top: 10px; font-size: 10px">Measured from · Event timestamps</div><div class="num" style="margin-top: 10px; font-size: 28px; font-weight: 600; color: #c9d1dc">—</div></div><div class="tile" style="padding: 18px"><div style="font-size: 16px; font-weight: 600">Claim rows with a linked record</div><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #273951">Share of matrix rows backed by a source page.</p><div class="mono" style="margin-top: 10px; font-size: 10px">Measured from · Matrix data</div><div class="num" style="margin-top: 10px; font-size: 28px; font-weight: 600; color: #c9d1dc">—</div></div><div class="tile" style="padding: 18px"><div style="font-size: 16px; font-weight: 600">Contributor reply time</div><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #273951">From question sent to Quality's answer.</p><div class="mono" style="margin-top: 10px; font-size: 10px">Measured from · Task timestamps</div><div class="num" style="margin-top: 10px; font-size: 28px; font-weight: 600; color: #c9d1dc">—</div></div><div class="tile" style="padding: 18px"><div style="font-size: 16px; font-weight: 600">AI drafts kept vs rewritten</div><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #273951">How often people edit what the AI wrote.</p><div class="mono" style="margin-top: 10px; font-size: 10px">Measured from · Edit diffs</div><div class="num" style="margin-top: 10px; font-size: 28px; font-weight: 600; color: #c9d1dc">—</div></div></div>
+<div class="hand" style="margin: 12px 0 0 auto; width: max-content; font-size: 22px">empty on purpose. a dash beats a made-up 43%.</div>
+<div style="margin-top: 48px"><div style="display: flex; align-items: center; gap: 12px"><div class="mono">How we'd find out</div><span class="mono" style="padding: 3px 8px; border-radius: 4px; background: #eeedff; color: #4434d4">Plan, not results</span></div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px"><div style="border-top: 2px solid #0d253d; padding-top: 12px"><div class="mono" style="color: #4434d4">1 · Interview</div><div style="margin-top: 8px; font-size: 15px; font-weight: 500">5 to 8 finance teams at small suppliers</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.45; color: #64748d">Is evidence-gathering really the slow part?</div></div><div style="border-top: 2px solid #0d253d; padding-top: 12px"><div class="mono" style="color: #4434d4">2 · Prototype test</div><div style="margin-top: 8px; font-size: 15px; font-weight: 500">Find why ₹42,480 was deducted, using the matrix</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.45; color: #64748d">Can people tell "on file" from "proven"?</div></div><div style="border-top: 2px solid #0d253d; padding-top: 12px"><div class="mono" style="color: #4434d4">3 · Phone test</div><div style="margin-top: 8px; font-size: 15px; font-weight: 500">Quality answers one question on a phone</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.45; color: #64748d">Under two minutes, without a call to finance?</div></div><div style="border-top: 2px solid #0d253d; padding-top: 12px"><div class="mono" style="color: #4434d4">4 · Pilot</div><div style="margin-top: 8px; font-size: 15px; font-weight: 500">Two to three suppliers, real short payments</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.45; color: #64748d">Does anyone come back next month?</div></div></div></div>
+</section>
+<section id="reflect" aria-labelledby="rf-h" style="padding: 96px 0 120px; border-top: 1px solid #dcdcdc">
+<div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: end"><div>
+<div class="eyebrow">Reflection and next steps</div>
+<h2 id="rf-h" style="margin: 16px 0 0; font-size: 52px; line-height: 1.02; font-weight: 600; letter-spacing: -1.8px; max-width: 860px">What I learned, <span style="color: #8a94a6">and what I would steal from myself next time.</span></h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #273951; max-width: 560px">Three lessons, three regrets, and a roadmap that still says no to things.</p></div><div style="width: 300px"><div style="position: relative; width: 100%; height: 300px; border-radius: 20px; background: #efeff1; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0px"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="A ball hopping up three steps toward a flag"><defs><pattern id="c5sth" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1c1e54" stroke-width="1.4"/></pattern></defs><ellipse cx="200" cy="330" rx="150" ry="38" fill="#000" opacity=".07"/><g class=""><polygon points="78.8,240.0 126.4,267.5 126.4,297.5 78.8,270.0" fill="#d9dbe8"/><polygon points="213.0,217.5 126.4,267.5 126.4,297.5 213.0,247.5" fill="#c3c7dc"/><polygon points="165.4,190.0 213.0,217.5 126.4,267.5 78.8,240.0" fill="#ffffff"/></g><g class=""><polygon points="126.4,232.5 174.0,260.0 174.0,325.0 126.4,297.5" fill="#c9c3ff"/><polygon points="260.6,210.0 174.0,260.0 174.0,325.0 260.6,275.0" fill="#a99fff"/><polygon points="213.0,182.5 260.6,210.0 174.0,260.0 126.4,232.5" fill="#e7e4ff"/></g><g class=""><polygon points="174.0,225.0 221.7,252.5 221.7,352.5 174.0,325.0" fill="#533afd"/><polygon points="308.3,202.5 221.7,252.5 221.7,352.5 308.3,302.5" fill="#3b25d8"/><polygon points="308.3,202.5 221.7,252.5 221.7,352.5 308.3,302.5" fill="url(#c5sth)"/><polygon points="260.6,175.0 308.3,202.5 221.7,252.5 174.0,225.0" fill="#7d6dff"/></g><circle class="u-hop" cx="146.3" cy="215.0" r="14" fill="#ff8a5c" stroke="#1c1e54" stroke-width="2"/><rect x="286.3" y="171.0" width="4" height="70" fill="#1c1e54"/><path class="u-wave" style="transform-origin:288px 171px" d="M290.3 171.0 h44 l-10 14 l10 14 h-44z" fill="#ffcf5c" stroke="#1c1e54" stroke-width="2"/></svg></div></div></div></div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px"><article class="tile" style="padding: 22px"><div class="num" style="font-size: 36px; font-weight: 600; color: #c9c3ff; letter-spacing: -1px">01</div><h3 style="margin: 8px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.3px">Name the states before the screens</h3><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #273951">"Verified" meant three things until we wrote it down. Then the matrix designed itself.</p></article><article class="tile" style="padding: 22px"><div class="num" style="font-size: 36px; font-weight: 600; color: #c9c3ff; letter-spacing: -1px">02</div><h3 style="margin: 8px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.3px">Restraint is a feature</h3><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #273951">Every "Unblock does it for you" idea made trust worse. Saying no shaped the product more than any yes.</p></article><article class="tile" style="padding: 22px"><div class="num" style="font-size: 36px; font-weight: 600; color: #c9c3ff; letter-spacing: -1px">03</div><h3 style="margin: 8px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.3px">Design the one-step user</h3><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #273951">Meena touches one screen. It got as much care as the matrix, and it is probably the reason anyone would answer.</p></article></div>
+<div style="margin-top: 20px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 20px; align-items: start">
+<div style="background: #fff; border: 1px solid #e3e8ee; border-radius: 16px; padding: 22px 24px"><div class="mono">If I did it again</div><ul style="list-style: none; margin: 10px 0 0; padding: 0"><li style="padding: 12px 0; border-top: 1px solid #e3e8ee"><div style="font-size: 16px; font-weight: 600">Talk to suppliers first</div><div style="margin-top: 3px; font-size: 14px; color: #273951">I would trade two weeks of screens for five real interviews.</div></li><li style="padding: 12px 0; border-top: 1px solid #e3e8ee"><div style="font-size: 16px; font-weight: 600">Test the copy earlier</div><div style="margin-top: 3px; font-size: 14px; color: #273951">Neutral AI language took more rounds than any layout.</div></li><li style="padding: 12px 0; border-top: 1px solid #e3e8ee"><div style="font-size: 16px; font-weight: 600">Build the edge cases sooner</div><div style="margin-top: 3px; font-size: 14px; color: #273951">They changed the data model, not just the UI.</div></li></ul></div>
+<div><div class="mono">What comes next</div><div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px"><div style="border-radius: 16px; background: #533afd; color: #fff; padding: 20px" data-now="1"><div class="mono" style="color: inherit; opacity: .8">Now</div><ul style="margin: 12px 0 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.7"><li>Supplier interviews</li><li>Usability test of the matrix</li><li>Fix what breaks</li></ul></div><div style="border-radius: 16px; background: #eeedff; color: #1c1e54; padding: 20px"><div class="mono" style="color: inherit; opacity: .8">Next</div><ul style="margin: 12px 0 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.7"><li>Tally import of invoices and ledgers</li><li>Debit note reading for top buyers</li><li>Weekly deadline digest</li></ul></div><div style="border-radius: 16px; background: #f1f3f6; color: #273951; padding: 20px"><div class="mono" style="color: inherit; opacity: .8">Later</div><ul style="margin: 12px 0 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.7"><li>Patterns across buyers</li><li>Response pack templates per buyer</li><li>Maybe: a buyer-side view, if they ever want one</li></ul></div></div>
+</div>
+</div>
+<div style="margin-top: 80px; border-radius: 28px; background: #1c1e54; color: #fff; padding: 56px; position: relative; overflow: hidden">
+<div class="mono" style="color: #b9b9f9">That's the case</div>
+<div style="margin-top: 14px; font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -2.4px; max-width: 760px">Thanks for reading.<br><span style="font-style: italic; font-weight: 500; color: #c9c3ff">Now go find that ₹7,170.</span></div>
+<div style="margin-top: 40px; max-width: 580px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 24px"><div><div class="num" data-count="15" style="font-size: 44px; font-weight: 600; letter-spacing: -1.5px">15</div><div style="margin-top: 2px; font-size: 14px; color: #c9c3ff">sections</div></div><div><div class="num" data-count="11" style="font-size: 44px; font-weight: 600; letter-spacing: -1.5px">11</div><div style="margin-top: 2px; font-size: 14px; color: #c9c3ff">prototype screens</div></div><div><div class="num" data-count="0" style="font-size: 44px; font-weight: 600; letter-spacing: -1.5px">0</div><div style="margin-top: 2px; font-size: 14px; color: #c9c3ff">invented quotes</div></div><div><div class="num" data-count="1" style="font-size: 44px; font-weight: 600; letter-spacing: -1.5px">1</div><div style="margin-top: 2px; font-size: 14px; color: #c9c3ff">very patient, entirely fictional finance team</div></div></div>
+<div style="margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap">
+<a href="mailto:nikhilmadhusoodanan@gmail.com" style="padding: 14px 22px; border-radius: 9999px; background: #ffcf5c; color: #1c1e54; text-decoration: none; font-weight: 600">Say hello →</a>
+<a href="#top" style="padding: 14px 22px; border-radius: 9999px; border: 1px solid rgba(255,255,255,.3); color: #fff; text-decoration: none">Read it again from 01</a>
+<a href="/#works" style="padding: 14px 22px; border-radius: 9999px; border: 1px solid rgba(255,255,255,.3); color: #fff; text-decoration: none">All work</a>
+</div>
+<div aria-hidden="true" style="position: absolute; right: -10px; bottom: -30px; width: 300px; height: 300px; opacity: .95"><svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Coin stack with coins missing"><defs></defs><ellipse cx="190" cy="318" rx="120" ry="34" fill="#000" opacity=".07"/><g class=""><rect x="124.0" y="300.0" width="92.0" height="10.0" fill="#e3a92f"/><ellipse cx="170.0" cy="310.0" rx="46.0" ry="23.0" fill="#e3a92f"/><ellipse cx="170.0" cy="300.0" rx="46.0" ry="23.0" fill="#ffd76a"/><ellipse cx="170.0" cy="300.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"/><text x="170.0" y="553.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="288.0" width="92.0" height="10.0" fill="#e3a92f"/><ellipse cx="170.0" cy="298.0" rx="46.0" ry="23.0" fill="#e3a92f"/><ellipse cx="170.0" cy="288.0" rx="46.0" ry="23.0" fill="#ffd76a"/><ellipse cx="170.0" cy="288.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"/><text x="170.0" y="531.6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="276.0" width="92.0" height="10.0" fill="#e3a92f"/><ellipse cx="170.0" cy="286.0" rx="46.0" ry="23.0" fill="#e3a92f"/><ellipse cx="170.0" cy="276.0" rx="46.0" ry="23.0" fill="#ffd76a"/><ellipse cx="170.0" cy="276.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"/><text x="170.0" y="509.8" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="264.0" width="92.0" height="10.0" fill="#e3a92f"/><ellipse cx="170.0" cy="274.0" rx="46.0" ry="23.0" fill="#e3a92f"/><ellipse cx="170.0" cy="264.0" rx="46.0" ry="23.0" fill="#ffd76a"/><ellipse cx="170.0" cy="264.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"/><text x="170.0" y="488.0" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="252.0" width="92.0" height="10.0" fill="#e3a92f"/><ellipse cx="170.0" cy="262.0" rx="46.0" ry="23.0" fill="#e3a92f"/><ellipse cx="170.0" cy="252.0" rx="46.0" ry="23.0" fill="#ffd76a"/><ellipse cx="170.0" cy="252.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"/><text x="170.0" y="466.2" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="240.0" width="92.0" height="10.0" fill="#e3a92f"/><ellipse cx="170.0" cy="250.0" rx="46.0" ry="23.0" fill="#e3a92f"/><ellipse cx="170.0" cy="240.0" rx="46.0" ry="23.0" fill="#ffd76a"/><ellipse cx="170.0" cy="240.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"/><text x="170.0" y="444.4" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class=""><rect x="124.0" y="228.0" width="92.0" height="10.0" fill="#e3a92f"/><ellipse cx="170.0" cy="238.0" rx="46.0" ry="23.0" fill="#e3a92f"/><ellipse cx="170.0" cy="228.0" rx="46.0" ry="23.0" fill="#ffd76a"/><ellipse cx="170.0" cy="228.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"/><text x="170.0" y="422.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class="u-float"><rect x="124.0" y="172.0" width="92.0" height="10.0" fill="#e3a92f"/><ellipse cx="170.0" cy="182.0" rx="46.0" ry="23.0" fill="#e3a92f"/><ellipse cx="170.0" cy="172.0" rx="46.0" ry="23.0" fill="#ffd76a"/><ellipse cx="170.0" cy="172.0" rx="38.0" ry="19.0" fill="none" stroke="#e3a92f" stroke-width="2"/><text x="170.0" y="320.7" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#e3a92f" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class="u-drop1"><rect x="254.0" y="250.0" width="72.0" height="8.0" fill="#7d6dff"/><ellipse cx="290.0" cy="258.0" rx="36.0" ry="18.0" fill="#7d6dff"/><ellipse cx="290.0" cy="250.0" rx="36.0" ry="18.0" fill="#c9c3ff"/><ellipse cx="290.0" cy="250.0" rx="28.0" ry="14.0" fill="none" stroke="#7d6dff" stroke-width="2"/><text x="290.0" y="462.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#7d6dff" transform="scale(1,0.55) translate(0,0.0)">₹</text></g><g class="u-drop2"><rect x="280.0" y="300.0" width="60.0" height="7.0" fill="#7d6dff"/><ellipse cx="310.0" cy="307.0" rx="30.0" ry="15.0" fill="#7d6dff"/><ellipse cx="310.0" cy="300.0" rx="30.0" ry="15.0" fill="#c9c3ff"/><ellipse cx="310.0" cy="300.0" rx="22.0" ry="11.0" fill="none" stroke="#7d6dff" stroke-width="2"/></g><path d="M116 150 q-10 -22 6 -36" fill="none" stroke="#1c1e54" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/></svg></div>
+</div>
+</section>
+</div></main>
+</div>
+</div>
+<footer class="foot"><div class="fin"><div class="soc"><a href="https://linkedin.com/in/nikhil-krishna-2321701b2" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:nikhilmadhusoodanan@gmail.com">Email</a></div><div class="fcr"><a href="/#works">Work</a><span>/</span><span>Unblock</span></div><img src="img/logo.png" alt="Unblock" class="flogo"></div></footer>
+<script>{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const main=document.querySelector('main');
+const head=document.querySelector('header.top'),bar=document.querySelector('.prog i');
+/* word reveal on headings */
+main.querySelectorAll('h1,h2').forEach(h=>{h.classList.add('wr');let i=0;
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(h)});
+/* reveal targets with sibling stagger */
+const targets=main.querySelectorAll('section>div,section>a,.tile,.paper,.frame,.marq');
+targets.forEach(el=>{if(el.querySelector('h1')||el.matches('.wr'))return;el.classList.add('rv')});
+main.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.setProperty('--d',Math.min(sib.indexOf(el),6)*0.08+'s')});
+const count=el=>{const n=+el.dataset.count;if(R||!n){el.textContent=n;return}let t0;const st=t=>{t0??=t;const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)};el.textContent='0';requestAnimationFrame(st)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;if(!e.isIntersecting){if(e.boundingClientRect.top>0)t.classList.remove('in');return}if(t.classList.contains('in'))return;t.classList.add('in');if(t.dataset.count)count(t)}),{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+main.querySelectorAll('.rv,.wr,[data-count]').forEach(el=>io.observe(el));
+/* hero frame 3D settle */
+const hero=document.querySelector('#hero img')?.closest('div[style*="border-radius: 14px"]');if(hero)hero.classList.add('h3d');
+/* parallax on illustration art */
+const arts=[...main.querySelectorAll('svg[role=img]')].map(s=>s.parentElement).filter(p=>p.style.position==='absolute');arts.forEach(a=>a.classList.add('pl'));
+/* stacking walkthrough cards + scroll-scrubbed statement */
+const stacks=[...main.querySelectorAll('.stack>div')];stacks.forEach((s,i)=>s.style.setProperty('--k',i));
+const scrubs=[...main.querySelectorAll('.scrub')];scrubs.forEach(sc=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='sw';s.textContent=t;f.append(s)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(sc)});
+/* toc */
+const secs=[...main.querySelectorAll('section[id]')],links={};
+document.querySelectorAll('.toc a').forEach(a=>links[a.dataset.s]=a);
+const ind=document.querySelector('.ind'),tl=document.querySelector('.tline i'),totop=document.querySelector('.totop');let cur=null,tick=false;
+const frame=()=>{tick=false;const y=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight-vh;
+ const p=H>0?y/H:0;bar.style.transform='scaleX('+p+')';tl.style.setProperty('--p',p);head.classList.toggle('sc',y>8);totop.classList.toggle('vis',y>vh);
+ let s=secs[0];for(const x of secs){if(x.getBoundingClientRect().top<=vh*0.35)s=x;else break}
+ if(s!==cur){cur&&links[cur.id]?.classList.remove('on');cur=s;const a=links[s.id];if(a){a.classList.add('on');ind.style.setProperty('--y',(a.offsetTop+a.offsetHeight/2-4)+'px')}}
+ stacks.forEach((el,i)=>{const nx=stacks[i+1];if(!nx){el.style.setProperty('--s',1);return}const a=el.getBoundingClientRect(),n=nx.getBoundingClientRect();const p=Math.max(0,Math.min(1,(a.bottom-n.top)/a.height));el.style.setProperty('--s',(1-p*0.05).toFixed(3))});
+ scrubs.forEach(sc=>{const r=sc.getBoundingClientRect();const p=Math.max(0,Math.min(1,(vh*0.85-r.top)/(vh*0.5)));const ws=sc.querySelectorAll('.sw');ws.forEach((w,k)=>{w.style.opacity=R?1:(k/ws.length<p?1:0.22)})});
+ if(R)return;
+ if(hero){const q=Math.min(1,y/520);hero.style.setProperty('--rx',(1-q)*16+'deg');hero.style.setProperty('--sc',(0.93+0.07*q).toFixed(3))}
+ arts.forEach(a=>{const r=a.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2)/vh;a.style.translate='0 '+(c*-14).toFixed(1)+'px'})};
+/* captions under key visuals */
+const capAfter=(el,t)=>{if(!el)return;const p=document.createElement('p');p.className='cap';p.textContent=t;el.after(p)};
+
+capAfter(document.querySelector('#complexity [style*="height: 560px"]'),'Where the evidence for one deduction actually lives.');
+capAfter(document.querySelector('#matrix .frame'),'The matrix for D1: three checks settled, four still open.');
+capAfter(document.querySelector('#walkthrough [style*="background: #d6f2e1"]'),'Meena answers on her phone, with no amounts shown.');
+const onScroll=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
+/* ink-in notes, drawn chapter lines, decoding labels */
+const CH='abcdefghijklmnopqrstuvwxyz0123456789';
+const scr=el=>{if(R||el.children.length)return;const t=el.textContent;el.setAttribute('aria-label',t);let f=0;const st=()=>{f++;const k=Math.floor(f/2);el.textContent=[...t].map((c,i)=>i<k||c===' '?c:CH[Math.random()*CH.length|0]).join('');if(k<t.length)requestAnimationFrame(st);else el.textContent=t};st()};
+
+const io2=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;if(!e.isIntersecting){if(e.boundingClientRect.top>0)t.classList.remove('in');return}if(t.classList.contains('in'))return;t.classList.add('in');}),{rootMargin:'0px 0px -10% 0px'});
+main.querySelectorAll('.hand,.chlabel,.eyebrow').forEach(el=>io2.observe(el));
+}
+
+/* hero flow motion */
+{const fl=document.querySelector('.flow');if(fl){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const imgs={};fl.querySelectorAll('.fs').forEach(i=>imgs[i.dataset.k]=i);
+const cur=fl.querySelector('.fcur'),ring=fl.querySelector('.fring'),url=document.querySelector('.furl'),bar=document.querySelector('.fsteps');
+const S=[
+ {k:'q',x:23.4,y:46.5,w:90,l:'Open the short payment',u:'short-payments'},
+ {k:'s',x:27.9,y:54.2,w:150,l:'Start with the biggest deduction',u:'short-payments/UB-2041'},
+ {k:'w',x:68.1,y:56.9,w:96,l:'Ask Quality about the batch',u:'short-payments/UB-2041/D1/matrix'},
+ {k:'w',ph:1,x:78.3,y:87.2,w:150,l:'Meena confirms on her phone',u:'tasks/VR-118'},
+ {k:'w2',x:59.2,y:56.5,w:110,noclick:1,l:'The row turns Confirmed',u:'short-payments/UB-2041/D1/matrix'},
+ {k:'x',x:86.3,y:54.5,w:170,l:'Approve the decision',u:'short-payments/UB-2041/D1/resolution'}];
+bar.innerHTML=S.map((s,i)=>'<button type="button" role="tab"><b>0'+(i+1)+'</b>'+s.l+'</button>').join('');
+const btns=[...bar.children];let i=0,t1,t2,t3,run=true;const D=3400;
+const pos=(x,y)=>{const r=fl.getBoundingClientRect();return [x/100*r.width,y/100*r.height]};
+const show=n=>{clearTimeout(t1);clearTimeout(t2);clearTimeout(t3);i=n;const s=S[i];
+ Object.values(imgs).forEach(m=>m.classList.toggle('on',m.dataset.k===s.k));fl.classList.toggle('ph',!!s.ph);ring.classList.remove('on');
+ if(url)url.textContent='app.unblock.in/'+s.u;
+ btns.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);b.setAttribute('aria-selected',j===i)});
+ btns[i].style.setProperty('--dur',D+'ms');btns[i].classList.remove('on');void btns[i].offsetWidth;btns[i].classList.add('on');
+ if(RM)return;
+ t1=setTimeout(()=>{const [x,y]=pos(s.x,s.y);cur.style.setProperty('--cx',x+'px');cur.style.setProperty('--cy',y+'px');
+  ring.style.width=s.w+'px';ring.style.marginLeft=(-s.w/2)+'px';ring.style.setProperty('--rx2',x+'px');ring.style.setProperty('--ry2',y+'px')},s.ph?700:350);
+ t2=setTimeout(()=>{ring.classList.add('on');if(!s.noclick){cur.classList.remove('dn');void cur.offsetWidth;cur.classList.add('dn');setTimeout(()=>cur.classList.remove('dn'),220)}},1550);
+ t3=setTimeout(()=>{if(run)show((i+1)%S.length)},D)};
+btns.forEach((b,j)=>b.addEventListener('click',()=>show(j)));
+const vio=new IntersectionObserver(es=>es.forEach(e=>{run=e.isIntersecting;if(run)show(i);else{clearTimeout(t1);clearTimeout(t2);clearTimeout(t3)}}),{threshold:.2});vio.observe(fl);
+addEventListener('resize',()=>{const s=S[i];const [x,y]=pos(s.x,s.y);cur.style.setProperty('--cx',x+'px');cur.style.setProperty('--cy',y+'px');ring.style.setProperty('--rx2',x+'px');ring.style.setProperty('--ry2',y+'px')});
+show(0)}}
+
+/* summary slides + full case study toggle */
+{
+const full=document.getElementById('full'),dots=document.querySelector('.sdots'),slides=[...document.querySelectorAll('.sl')];
+slides.forEach(sl=>sl.querySelectorAll('.a').forEach((a,i)=>a.style.setProperty('--n',i)));
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
+slides.forEach(sl=>sio.observe(sl));
+const dl=[...dots.querySelectorAll('a')];
+const open=(to)=>{if(!full.classList.contains('open')){full.classList.add('open');document.querySelectorAll('.go').forEach(b=>b.firstChild.textContent='Continue to the full case study ');dispatchEvent(new Event('resize'))}
+ const t=document.getElementById(to)||full;requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth',block:'start'}))};
+document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();const h=(el.getAttribute('href')||'').slice(1);open(el.dataset.to||h||'full');if(h)history.replaceState(null,'','#'+h)}));
+document.querySelectorAll('.tosum').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('summary').scrollIntoView({behavior:'smooth'})}));
+const h=location.hash.slice(1);if(h&&(h==='full'||full.querySelector('#'+CSS.escape(h))))open(h);
+let ti=false;const spy=()=>{ti=false;const vh=innerHeight;let cur=0;slides.forEach((sl,i)=>{if(sl.getBoundingClientRect().top<vh*.5)cur=i});
+ dl.forEach((d,i)=>d.classList.toggle('on',i===cur));const last=slides[slides.length-1].getBoundingClientRect();dots.classList.toggle('off',last.bottom<vh*.4);
+ const mx=document.querySelector('.mx');if(mx){const r=mx.getBoundingClientRect(),img=mx.querySelector('img');const over=img.offsetHeight-mx.clientHeight;if(over>0){const p=Math.max(0,Math.min(1,(vh*.75-r.top)/(vh*.9)));img.style.setProperty('--my',(-over*p)+'px')}}};
+addEventListener('scroll',()=>{if(!ti){ti=true;requestAnimationFrame(spy)}},{passive:true});spy();
+dl.forEach((d,i)=>d.addEventListener('click',e=>{e.preventDefault();slides[i].scrollIntoView({behavior:'smooth'})}));
+document.querySelectorAll('.snext').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();slides[1].scrollIntoView({behavior:'smooth'})}));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,button,[contenteditable]'))return;const vh=innerHeight;const last=slides[slides.length-1].getBoundingClientRect();if(last.bottom<vh*.5)return;
+ let cur=0;slides.forEach((sl,i)=>{if(sl.getBoundingClientRect().top<vh*.5)cur=i});
+ if(e.key==='ArrowDown'||e.key==='PageDown'){if(cur<slides.length-1){e.preventDefault();slides[cur+1].scrollIntoView({behavior:'smooth'})}}
+ else if(e.key==='ArrowUp'||e.key==='PageUp'){if(cur>0&&slides[cur].getBoundingClientRect().top>-20){e.preventDefault();slides[cur-1].scrollIntoView({behavior:'smooth'})}}});
+}
+</script>
+</body>
+</html>

@@ -823,7 +823,7 @@ const P=[
   s:[['Overview','Modern millet, told well.',TODO('Add more on the brief and the audience.')],['What I did','Media strategy and design.',TODO('Walk through the campaigns and content.')]]}
 ];
 const INTRO={
- unblock:{title:'Unblock',sub:'B2B invoice disputes',ov:'Big buyers pay suppliers less than the invoice and explain later. Unblock helps a small finance team prove, or accept, each deduction, with every fact traced to its source.',svc:'Product design / B2B fintech',yr:'2026',tl:'3 weeks',about:'The evidence layer for B2B invoice disputes. A solo concept project, taken from research to prototype: each disputed line on an invoice sits beside the documents that prove or disprove it, so the team can answer every deduction with confidence.',link:'https://nikhilkrishnam.framer.website/unblock',linkLabel:'Full case study',deep:1},
+ unblock:{title:'Unblock',sub:'B2B invoice disputes',ov:'Big buyers pay suppliers less than the invoice and explain later. Unblock helps a small finance team prove, or accept, each deduction, with every fact traced to its source.',svc:'Product design / B2B fintech',yr:'2026',tl:'3 weeks',about:'The evidence layer for B2B invoice disputes. A solo concept project, taken from research to prototype: each disputed line on an invoice sits beside the documents that prove or disprove it, so the team can answer every deduction with confidence.',link:'/work/unblock/',linkLabel:'Full case study',deep:1},
  surreal:{title:'Surreal',sub:'Building a sensory lifestyle brand',ov:'Surreal is a contemporary candle brand created around a simple idea: a fragrance can be more than a scent. It can become a memory, a mood, a place, or a moment.',svc:'Product design / Website / Branding',yr:'2026',tl:'6 weeks',about:'Surreal is a contemporary candle brand built around the idea that fragrance can become a feeling, memory, or imagined moment. The project involved creating the brand from the ground up, from strategy and visual identity to candle packaging, product art direction, photography, and a fully developed WooCommerce e-commerce experience.',link:'https://surrealsensorycandles.framer.website/',live:'https://surrealsensorycandles.framer.website/',web:'https://surrealstudios.in/'},
  payloop:{title:'Payloop',sub:'Web3',ov:'Payloop is a crypto bill-splitting and payout app that helps teams, DAOs, and communities manage shared expenses and payments with ease.',svc:'Product design / Web3 / crypto',yr:'2026',tl:'6 weeks',about:'Splitting payments in crypto is painful: unpredictable gas fees, lack of recurring payment support, and clunky DAO team payouts. Existing solutions are either too technical or lack clarity on wallet balances and execution flows.',link:'/work/payloop/',linkLabel:'Full case study'},
  myfuse:{title:'MyFuse',sub:'AI resume builder',ov:'We partnered with MyFuse, an AI-powered and ATS-friendly resume builder, to create a custom website that communicates its value to job seekers. Our role covered full-stack web design and development, blending a functional user experience with emotional engagement.',svc:'Web design / Branding',yr:'2026',tl:'4 weeks',about:'Our design work focused on specific outcomes to strengthen MyFuse’s web presence and user engagement. Each goal was shaped to address user needs and drive business objectives.',link:'https://different-journey-285823.framer.app/'},
@@ -892,7 +892,7 @@ try{if(window.Lenis&&!reduce)lenis=new Lenis({lerp:.09})}catch(e){lenis=null}
 const goY=(y,imm)=>{if(lenis)lenis.scrollTo(y,{immediate:!!imm,duration:1.2});else window.scrollTo({top:y,behavior:imm||reduce?'auto':'smooth'})};
 
 /* ---------- home: pinned hero, statement, the whole loop ---------- */
-const UNB='https://nikhilkrishnam.framer.website/unblock';
+const UNB='/work/unblock/';
 const hcl=x=>Math.max(0,Math.min(1,x)),hsm=x=>x*x*(3-2*x);
 const pinP=el=>{const r=el.getBoundingClientRect();return hcl(-r.top/Math.max(1,el.offsetHeight-innerHeight))};
 const bubble=$('#bubble');
@@ -955,7 +955,7 @@ function djLinesDraw(){if(djS<2)return;const sr=djStage.getBoundingClientRect();
   p.setAttribute('d',`M${x1.toFixed(1)} ${y1.toFixed(1)}C${mx.toFixed(1)} ${y1.toFixed(1)} ${mx.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`)})}
 /* selected work list removed */
 if(0){const hwList=null,hprev=null,hpImg=null;
-hwList.innerHTML=P.map(p=>{const d=INTRO[p.id];const ext=p.id==='unblock';return `<a class="wr" data-id="${p.id}" href="${ext?UNB:p.id==='payloop'?'/work/payloop/':'#work-'+p.id}"${ext?' target="_blank" rel="noopener"':''}><span class="wn">${esc(d.title)}</span><span class="ws">${esc(d.sub)}</span><span class="wc">${esc(d.svc)}</span><span class="wy">${esc(d.yr)} <i>${ext?'↗':'→'}</i></span></a>`}).join('');
+hwList.innerHTML=P.map(p=>{const d=INTRO[p.id];const ext=p.id==='unblock';return `<a class="wr" data-id="${p.id}" href="${ext?UNB:p.id==='payloop'?'/work/payloop/':'#work-'+p.id}"><span class="wn">${esc(d.title)}</span><span class="ws">${esc(d.sub)}</span><span class="wc">${esc(d.svc)}</span><span class="wy">${esc(d.yr)} <i>${ext?'↗':'→'}</i></span></a>`}).join('');
 const pv={x:0,y:0,tx:0,ty:0};
 $$('.wr').forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;hpImg.src=img(a.dataset.id);if(!hprev.classList.contains('v')){pv.x=e.clientX;pv.y=e.clientY}hprev.classList.add('v')});
  a.addEventListener('pointerleave',()=>hprev.classList.remove('v'))});
@@ -1131,7 +1131,7 @@ function renderProject(p){const d=INTRO[p.id];
   <div class="pcover"><img src="${d.gal&&d.gal.hero?esc(FR(d.gal.hero)):img(p.id)}" alt="${esc(d.title)} screens"></div>
   <div class="pabout"><div class="prv">${d.about?`<h4>About</h4><p>${esc(d.about)}</p>`:''}<div class="pbtns">${ext(d.web,'Website','solid')}${ext(d.link,d.linkLabel||'Project link',d.web?'soft':'solid')}${ext(d.live,'Live project','soft')}</div></div></div>${d.gal?galHTML(d):''}`;
  const i=P.indexOf(p),nx=P[(i+1)%P.length],pv=P[(i-1+P.length)%P.length];
- const lk=q=>q.id==='unblock'?`href="${UNBLOCK_URL}" target="_blank" rel="noopener"`:`href="#work-${q.id}"`;
+ const lk=q=>q.id==='unblock'?`href="/work/unblock/"`:`href="#work-${q.id}"`;
  $('#pnav').innerHTML=`<a class="nx" ${lk(nx)}>${esc(INTRO[nx.id].title)} <span>–</span> ${esc(INTRO[nx.id].sub)} ›</a><a class="pv" ${lk(pv)}>‹ ${esc(INTRO[pv.id].title)} <span>–</span> ${esc(INTRO[pv.id].sub)}</a>`;
  const rv=[...$('#pintro').querySelectorAll('.prv,.pcover')];rv.forEach((el,k)=>{el.classList.remove('v');setTimeout(()=>el.classList.add('v'),reduce?0:120+k*110)});
  $('#deep').style.display=d.deep?'':'none';
@@ -1200,12 +1200,12 @@ addEventListener('hashchange',()=>{if(location.hash!=='#playground'&&bfOn){bfOn=
 /* ---------- router + transitions ---------- */
 const pages=Object.fromEntries($$('.page').map(p=>[p.dataset.page,p]));
 let cur=null,firstLoad=true;
-/* Unblock opens its full case study on Framer, with no intro page in between */
-const UNBLOCK_URL='https://nikhilkrishnam.framer.website/unblock';
+/* Unblock opens its full case study page on this site, like Payloop */
+const UNBLOCK_URL='/work/unblock/';
 function openExt(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
-function go(h){if(h==='work-payloop'){location.href='/work/payloop/';return}if(h==='work-unblock'){openExt(UNBLOCK_URL);setTimeout(()=>{$$('#board .loose,#board .hole').forEach(x=>x.remove());$$('.entry').forEach(c=>{c.classList.remove('tear');const pn=c.querySelector('.pin');if(pn)pn.style.visibility=''})},700);return}location.hash=h}
+function go(h){if(h==='work-payloop'){location.href='/work/payloop/';return}if(h==='work-unblock'){location.href=UNBLOCK_URL;return}location.hash=h}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target);}}),{threshold:.15});
-function route(){let h=(location.hash||'#home').slice(1);if(h==='work-payloop'){location.replace('/work/payloop/');return}if(h==='work-unblock'){h='works';try{history.replaceState(null,'','#works')}catch(e){}}let key=h,p=null;
+function route(){let h=(location.hash||'#home').slice(1);if(h==='work-payloop'){location.replace('/work/payloop/');return}if(h==='work-unblock'){location.replace('/work/unblock/');return}let key=h,p=null;
  if(h.startsWith('work-')&&byId[h.slice(5)]){key='project';p=byId[h.slice(5)]}else if(!pages[h])key='home';
  const next=pages[key];
  $$('.nl').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===key||(key==='project'&&a.dataset.r==='works')));
