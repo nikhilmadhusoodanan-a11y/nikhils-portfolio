@@ -883,7 +883,7 @@ addEventListener('pointerdown',e=>{if(!e.target.closest('.stamp,.icon,a,button,t
 const markSVG=`<svg viewBox="0 0 150 150" fill="none" stroke="currentColor"><circle cx="58" cy="75" r="44" stroke-width="3"/><circle cx="58" cy="75" r="36" stroke-width="1.5"/><text x="58" y="70" text-anchor="middle" font-family="Geist,Arial" font-size="11" font-weight="600" fill="currentColor" stroke="none">NIKHIL K.</text><text x="58" y="86" text-anchor="middle" font-family="Geist,Arial" font-size="9" fill="currentColor" stroke="none">${new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()}</text>${[0,1,2,3,4].map(i=>`<path d="M100 ${55+i*10} q8 -6 16 0 t16 0 t16 0" stroke-width="3"/>`).join('')}</svg>`;
 const lines=['hey there!','that tickles','postmarked ✓','let’s build something','okay, one more','check out my work →'];let li=0;
 const stamps=$$('[data-stamp]').map(el=>({el,card:el.querySelector('.card'),rx:0,ry:0}));
-stamps.forEach(s=>{const hit=e=>{s.el.classList.remove('hit');void s.el.offsetWidth;s.el.classList.add('hit');
+stamps.forEach(s=>{const hit=e=>{if(s.el.closest('.home')&&e&&e.detail&&e.pointerType==='mouse'&&!tkIn)return;s.el.classList.remove('hit');void s.el.offsetWidth;s.el.classList.add('hit');
   const r=s.el.getBoundingClientRect();const x=e&&e.clientX?e.clientX:r.left+r.width/2,y=e&&e.clientY?e.clientY:r.top+r.height/2;
   /* the dated postmark is left off the home face: clicking it there only makes him laugh */
   if(!s.el.closest('.home')){const m=document.createElement('div');m.className='mark';m.innerHTML=markSVG;m.style.left=(x-r.left)+'px';m.style.top=(y-r.top)+'px';m.style.setProperty('--r',(Math.random()*40-20)+'deg');s.el.appendChild(m);setTimeout(()=>m.remove(),2700)}
@@ -977,14 +977,18 @@ GLYPHS.forEach((g,i)=>{const L=i%3,s=document.createElement('span');if(g[1])s.cl
 function glyphFrame(){const gx=ptr.moved?ptr.x/innerWidth-.5:0,gy=ptr.moved?ptr.y/innerHeight-.5:0;glyphLayers.forEach((g,i)=>{g.style.transform=`translate3d(${(-gx*(i+1)*12).toFixed(1)}px,${(-gy*(i+1)*8).toFixed(1)}px,0)`})}
 /* hover or tap the portrait: it laughs, and the bubble says so */
 const dhFaceEl=$('#dhFace'),homeStamp=dhFaceEl.querySelector('.stamp');let laughT=0;
-function setBub(t){if(bubble.textContent===t)return;bubble.classList.remove('v');setTimeout(()=>{bubble.textContent=t;bubble.classList.add('v')},110)}
+let bubT=0,bubWant='';function setBub(t){if(t===bubWant)return;bubWant=t;clearTimeout(bubT);if(bubble.textContent===t){bubble.classList.add('v');return}bubble.classList.remove('v');bubT=setTimeout(()=>{bubble.textContent=t;bubble.classList.add('v')},110)}
 function laughOn(){clearTimeout(laughT);if(!dhFaceEl.classList.contains('laugh')){dhFaceEl.classList.add('laugh');setBub('that tickles')}}
 function laughOff(){clearTimeout(laughT);if(dhFaceEl.classList.contains('laugh')){dhFaceEl.classList.remove('laugh');setBub(tkNear?'hmm… don’t you dare':'hey there!')}}
 /* phones keep :hover stuck after a tap, so only a real mouse can hold the laugh */
 const canHover=matchMedia('(hover:hover)').matches;let tkTouchT=0;
-function laugh(ms){laughOn();laughT=setTimeout(()=>{if(!(canHover&&homeStamp.matches(':hover')))laughOff()},ms)}
-homeStamp.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')laughOn()});
-homeStamp.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')laughOff()});
+function laugh(ms){laughOn();laughT=setTimeout(()=>{if(!(canHover&&tkIn))laughOff()},ms)}
+/* only his drawn outline counts as "on him": the see-through corners of the square don't */
+const tkMask={d:null,n:96};(()=>{const im=homeStamp.querySelector('.tk-idle');const go=()=>{try{const c=document.createElement('canvas');c.width=c.height=tkMask.n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,tkMask.n,tkMask.n);tkMask.d=x.getImageData(0,0,tkMask.n,tkMask.n).data}catch(e){}};im.complete&&im.naturalWidth?go():im.addEventListener('load',go,{once:true})})();
+const tkOn=e=>{const d=tkMask.d;if(!d)return true;const r=homeStamp.getBoundingClientRect(),n=tkMask.n,x=Math.floor((e.clientX-r.left)/r.width*n),y=Math.floor((e.clientY-r.top)/r.height*n);return x>=0&&y>=0&&x<n&&y<n&&d[(y*n+x)*4+3]>40};
+let tkIn=false;
+homeStamp.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const i=tkOn(e);homeStamp.style.cursor=i?'':'default';if(i===tkIn)return;tkIn=i;if(i){laughOn();if(!reduce){tkKick(9);T.shake=Math.max(T.shake,.6)}}else{laughOff();T.tx=T.ty=0;T.lt=0;tkKick(-5)}});
+homeStamp.addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;if(tkIn){tkIn=false;laughOff()}});
 /* on touch he laughs while the finger is on him and stops shortly after it lifts */
 homeStamp.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){tkTouchT=performance.now();laughOn()}});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>homeStamp.addEventListener(t,e=>{if(e.pointerType!=='touch')return;tkTouchT=performance.now();clearTimeout(laughT);laughT=setTimeout(laughOff,300)}));
@@ -993,18 +997,11 @@ const tkHead=homeStamp.querySelector('.tk-head'),tkIdle=tkHead.querySelector('.t
 const T={tx:0,ty:0,lx:0,ly:0,vx:0,vy:0,h:0,hv:0,sq:0,sqv:0,shake:0,dom:'center',lpx:0,lpy:0,lt:0,prev:0},TW={center:1,left:0,right:0,up:0,down:0};
 const tkKick=a=>{T.sqv+=a},tkc=v=>Math.max(-1,Math.min(1,v));
 const tkLocal=e=>{const r=homeStamp.getBoundingClientRect();T.tx=tkc(((e.clientX-r.left)/r.width-.5)/.38);T.ty=tkc(((e.clientY-r.top)/r.height-.48)/.38)};
-homeStamp.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;tkKick(9);T.shake=Math.max(T.shake,.6)});
-homeStamp.addEventListener('pointermove',e=>{tkLocal(e);const n=performance.now();if(T.lt){const sp=Math.hypot(e.clientX-T.lpx,e.clientY-T.lpy)/Math.max(8,n-T.lt);if(sp>2.2){T.shake=Math.min(1.4,T.shake+.25);tkKick(-3)}}T.lpx=e.clientX;T.lpy=e.clientY;T.lt=n});
+homeStamp.addEventListener('pointermove',e=>{tkLocal(e);if(e.pointerType!=='touch'&&!tkIn)return;const n=performance.now();if(T.lt){const sp=Math.hypot(e.clientX-T.lpx,e.clientY-T.lpy)/Math.max(8,n-T.lt);if(sp>2.2){T.shake=Math.min(1.4,T.shake+.25);tkKick(-3)}}T.lpx=e.clientX;T.lpy=e.clientY;T.lt=n});
 homeStamp.addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;T.tx=T.ty=0;T.lt=0;tkKick(-5)});
-homeStamp.addEventListener('pointerdown',e=>{tkLocal(e);if(e.pointerType==='touch'){T.tx*=.6;T.ty*=.6}T.shake=1.5;tkKick(14)});
-/* when the cursor comes close but hasn't touched him yet, he peers over his sunglasses at it */
-let tkNear=false;const tkPeek=tkHead.querySelector('.tk-peek');
-const tkNearSet=n=>{if(n===tkNear)return;tkNear=n;if(!dhFaceEl.classList.contains('laugh')){setBub(n?'hmm… don’t you dare':'hey there!');if(!reduce){tkKick(n?7:-4);T.shake=Math.max(T.shake,n?.35:0)}}};
-addEventListener('pointermove',e=>{if(e.pointerType==='touch'||cur!==pages.home)return;const r=homeStamp.getBoundingClientRect();
- const dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom),dd=Math.hypot(dx,dy);
- T.px=tkc((e.clientX-(r.left+r.width/2))/(r.width*1.4));T.py=tkc((e.clientY-(r.top+r.height/2))/(r.height*1.4));
- tkNearSet(dd>0&&dd<Math.max(140,r.width*.9))},{passive:true});
-document.documentElement.addEventListener('mouseleave',()=>tkNearSet(false));
+homeStamp.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&!tkIn)return;tkLocal(e);if(e.pointerType==='touch'){T.tx*=.6;T.ty*=.6}T.shake=1.5;tkKick(14)});
+/* he reacts only once the cursor is on him: nothing happens when it just comes close */
+const tkNear=false,tkPeek=tkHead.querySelector('.tk-peek');
 function tkFrame(){const now=performance.now(),dt=Math.min(.033,T.prev?(now-T.prev)/1000:.016);T.prev=now;const t=now/1000;
  const on=dhFaceEl.classList.contains('laugh'),sp=(x,v,g,k,d)=>{v+=(-k*(x-g)-d*v)*dt;return[x+v*dt,v]};
  const k=reduce?400:85,d=reduce?40:10,oly=T.ly;
